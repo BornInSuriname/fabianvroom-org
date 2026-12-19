@@ -8,7 +8,7 @@ for route in ('','over-mij','fromu','mifamiribuku','familiekring','maatschappij'
  s=re.sub(r'(href|src)="/(?!/)', lambda m: m[1]+'="'+pre,s)
  if route=='contact':
   i=s.index('</main>')
-  s=s[:i]+'<p class="wrap">Zoek je het eerdere contactformulier voor het archief? <a href="https://mifamiribuku.fabianvroom.org/contact">Contact over Mi Famiri Buku</a>.</p>'+s[i:]
+  s=s[:i]+'<p class="wrap">Zoek je het contact over het familiearchief? <a href="#erfgoed-contact">Naar contact over Mi Famiri Buku</a>.</p>'+s[i:]
  f.write_text(s)
 arch='https://mifamiribuku.fabianvroom.org'
 def redirect_html(route):

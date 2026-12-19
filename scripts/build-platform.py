@@ -37,12 +37,12 @@ def wrap(label,body,slug,title,tag,lead,redirect=None,noindex=False):
 </body></html>
 ''',encoding='utf-8')
 def grid(cards):return '<div class="grid">'+''.join(cards)+'</div>'
-opening=grid([
+opening='<div class="grid themes" aria-label="Vier hoofdthema’s">'+''.join([
 card('FROMU','Music & Creativity','Hiphop, gospel, dancehall, reggae en soul. Muziek over geloof, liefde en identiteit.','/fromu/','Ontdek FROMU','♫',''),
-card('Mi Famiri Buku','Wi Rutu, Wi Tori','Een openbaar Surinaams familiearchief met verhalen, historische bronnen en familieverbanden.','/mifamiribuku/','Naar het familiearchief','✦','green'),
+card('Mi Famiri Buku','Wi Rutu, Wi Tori','Onze Surinaamse wortels, de verhalen die we bewaren en het familieboek.','/mifamiribuku/','Ontdek Mi Famiri Buku','✦','green'),
 card('Familiekring','Verbonden door familie','Een besloten plek waar familieleden de voor hen vrijgegeven stamboom kunnen bekijken.','/familiekring/','Naar Familiekring','◎','sand'),
-card('Maatschappij & Politiek','Betrokkenheid & verandering','Mijn werk in Amsterdam Zuidoost, met openbare bijdragen en het campagne­archief.','/maatschappij/','Bekijk mijn maatschappelijke werk','+','')])
-wrap('Persoonlijk platform','<section aria-labelledby="werelden"><div class="intro"><p class="eyebrow">Suriname · Amsterdam Zuidoost</p><h2 id="werelden">Vier kanten van mijn verhaal</h2></div>'+opening+'<div class="buttons bridge" id="projecten"><a id="over-mij" class="action" href="/over-mij/">Meer over mij en mijn digitale projecten</a><a id="themas" class="action" href="/maatschappij/">Mijn maatschappelijke thema’s</a></div></section>' , '', 'Fabian Vroom','Mijn roots. Mijn verhaal. Mijn bijdrage.','Muziek, familiegeschiedenis, cultuur en betrokkenheid bij Amsterdam Zuidoost.')
+card('Maatschappij','Betrokkenheid & verandering','Mijn werk in Amsterdam Zuidoost, met openbare bijdragen en het campagnemateriaal.','/maatschappij/','Bekijk mijn maatschappelijke werk','+','')])+'</div>'
+wrap('Persoonlijk platform','<section aria-labelledby="werelden"><div class="intro"><p class="eyebrow">Suriname · Amsterdam Zuidoost</p><h2 id="werelden">Vier kanten van mijn verhaal</h2></div>'+opening+'<div class="buttons bridge" id="projecten"><a id="over-mij" class="action" href="/over-mij/">Meer over mij en mijn digitale projecten</a><a id="themas" class="action" href="/maatschappij/">Mijn maatschappelijke thema’s</a></div></section>' , '', 'Fabian Vroom','Suriname · Amsterdam','Mijn roots. Mijn verhaal. Mijn bijdrage.')
 wrap('Over mij','''<div class="about"><div class="reading"><h2>Van Paramaribo naar Zuidoost</h2><p>Ik ben geboren in Paramaribo, Suriname, en woon sinds 2002 in Nederland. Amsterdam Zuidoost is mijn thuis. Ik werk als trambestuurder, maak muziek als FROMU en leg met Mi Famiri Buku onze familiegeschiedenis vast.</p><p>In Zuidoost komen mijn werk en betrokkenheid bij de buurt samen. Mijn bestuurlijke bijdragen en het campagnearchief hebben hier een eigen plek.</p>'''+link('/maatschappij/','Lees over mijn maatschappelijke werk')+'''</div><aside class="card"><p class="eyebrow">Ook op deze site</p><h2>Wat ik maak</h2><p>Naast muziek en familiegeschiedenis bouw en verken ik praktische digitale hulpmiddelen.</p>'''+link('https://borninsuriname.github.io/ai-automation-lab/','Open het Fabian AI Command Center')+'''<br>'''+link('https://github.com/BornInSuriname','Bekijk mijn openbare repositories')+'''</aside></div>''','over-mij','Over mij','Achtergrond & biografie','Geboren in Suriname. Thuis in Amsterdam Zuidoost.')
 tracks=[
 ('Alles In Mij','0Qqn8uSjLWUZCSGk1wewQx','alles-in-mij','41y0aa4XfHk'),
@@ -52,10 +52,51 @@ tracks=[
 trackcards=''.join(f'<article class="card"><img class="cover" src="/assets/{art}.webp" width="300" height="300" loading="lazy" alt=""><p class="eyebrow">Release · 2026</p><h3>{escape(name)}</h3><div class="buttons">{link("https://open.spotify.com/track/"+sid,"Luister naar "+name+" op Spotify")}{link("https://www.youtube.com/watch?v="+yid,"Bekijk op YouTube")}</div></article>' for name,sid,art,yid in tracks)
 videos=grid([card('Suriname, mijn medicijn','Video','Een muzikale ode aan Suriname.','https://www.youtube.com/watch?v=8AWkbqavQt4','Bekijk Suriname, mijn medicijn'),card('More Than the Blessings','Video','Surinaamse gospel en dancehall.','https://www.youtube.com/watch?v=4Fp0vPYaqWQ','Bekijk More Than the Blessings')])
 wrap('FROMU','''<section class="reading"><h2>Music &amp; Creativity</h2><p>FROMU (uitgesproken als FROH-MOE) is het artiestenproject van Fabian Vroom, geboren in Suriname en gevestigd in Amsterdam. De muziek brengt hiphop, gospel, dancehall, reggae en soul samen. In het Nederlands, Engels en Sranantongo vertelt FROMU over geloof, liefde, identiteit en het leven.</p><div class="buttons">'''+link(SPOT,'Spotify','btn')+link(YT,'YouTube','btn')+link(TIK,'TikTok','btn')+'''</div></section><section aria-labelledby="releases"><h2 class="intro" id="releases">Releases</h2><div class="grid">'''+trackcards+'''</div></section><section class="reading" aria-labelledby="video"><h2 class="intro" id="video">Video’s</h2></section>'''+videos,'fromu','FROMU','Artiestenplatform','Muziek over geloof, liefde, identiteit en het leven.')
-wrap('Mi Famiri Buku','<div class="reading"><h2>Het openbare familiearchief</h2><p>Doorzoek de openbare stamboom, bekijk de tijdlijn en lees over het genealogisch onderzoek. Het archief en Familiekring zijn afzonderlijke websites.</p>'+link(ARCHIVE,'Open het openbare familiearchief','btn')+'</div>','mifamiribuku','Mi Famiri Buku','Wi Rutu, Wi Tori','Onze wortels, ons verhaal, onze familie.')
+heritage='''<div class="heritage-stack">
+<section class="about" aria-labelledby="erfgoed">
+  <div class="reading">
+    <p class="eyebrow">Suriname · Coronie · Paramaribo</p>
+    <h2 id="erfgoed">Van een naam naar een verhaal</h2>
+    <p><cite>Mi Famiri Buku</cite> betekent ‘mijn familieboek’. <span lang="srn">Wi Rutu, Wi Tori</span> staat voor onze wortels en ons verhaal. Dit project brengt de geschiedenis van onze familie samen en bewaart die voor volgende generaties.</p>
+    <p>Coronie en Paramaribo zijn terugkerende plekken in het onderzoek. Familiepapieren, archiefakten en herinneringen helpen ons te begrijpen waar mensen vandaan kwamen en hoe hun levens met elkaar verbonden waren.</p>
+  </div>
+  <aside class="card heritage-book" data-tone="sand" aria-labelledby="familieboek">
+    <img class="heritage-emblem" src="/assets/mi-famiri-buku-embleem.webp" alt="" width="160" height="160">
+    <div><p class="eyebrow">Het familieboek</p><h2 id="familieboek">Op papier voor later</h2></div>
+    <p>Het boek brengt familieverhalen, historische context, stamboomschema’s en bronverwijzingen bij elkaar. De volledige familieversie staat hier niet openbaar.</p>
+    <a class="action" href="#bijdragen">Vraag naar het familieboek</a>
+  </aside>
+</section>
+<section class="reading" aria-labelledby="bronnen">
+  <p class="eyebrow">Genealogisch onderzoek</p>
+  <h2 id="bronnen">Wat een bron wel en niet vertelt</h2>
+  <p>Een naam kan op meerdere manieren gespeld zijn. Daarom vergelijken we niet alleen namen, maar ook datums, plaatsen en andere gegevens uit de oorspronkelijke stukken. Een bronvermelding vertelt waar iets vandaan komt; ze bewijst niet automatisch een familieband.</p>
+  <p>We houden vastgelegde gegevens, familieherinneringen en open vragen uit elkaar. Een kind dat niet in een register is gevonden, is bijvoorbeeld geen bewijs dat het er niet was.</p>
+  <ul class="heritage-sources">
+    <li><a href="https://www.nationaalarchief.nl/onderzoeken/zoekhulpen/suriname-slavenregisters-1816-1863">Nationaal Archief: Surinaamse slavenregisters</a></li>
+    <li><a href="https://www.nationaalarchief.nl/onderzoeken/zoekhulpen/suriname-en-de-nederlandse-antillen-vrijverklaarde-slaafgemaakten">Nationaal Archief: emancipatie in 1863</a></li>
+    <li><a href="https://www.nationaalarchief.nl/onderzoeken/index/nt00453">Nationaal Archief: Surinaamse volkstelling van 1921</a></li>
+  </ul>
+</section>
+<section class="grid heritage-actions" aria-label="Bijdragen en Familiekring">
+  <article class="card" data-tone="sand" id="bijdragen">
+    <p class="eyebrow">Aanvullingen, bronnen en correcties</p>
+    <h2>Heb je iets dat helpt?</h2>
+    <p>Een oude brief, foto, akte of herinnering kan een verhaal aanvullen. Noem liefst de datum, plaats en vindplaats, of van wie je het verhaal hoorde. Vermeld geen gevoelige gegevens in je eerste bericht.</p>
+    <a class="action" href="/contact/#erfgoed-contact">Geef een aanvulling of correctie door</a>
+  </article>
+  <article class="card" data-tone="green">
+    <p class="eyebrow">Besloten toegang</p>
+    <h2>Familiekring</h2>
+    <p>Familieleden met toegang kunnen de voor hen vrijgegeven stamboom en profielen bekijken. De uitgebreide interactieve stamboom hoort thuis in deze besloten omgeving.</p>
+    <a class="btn" href="/familiekring/">Naar Familiekring</a>
+  </article>
+</section>
+</div>'''
+wrap('Mi Famiri Buku',heritage,'mifamiribuku','Mi Famiri Buku','Wi Rutu, Wi Tori','Surinaamse wortels, familieverhalen en onderzoek. Voor wie wil weten waar we vandaan komen.')
 wrap('Familiekring','<div class="reading"><h2>Inloggen bij Familiekring</h2><p>Familiekring is besloten. Je ziet alleen de gegevens die voor jouw account zijn vrijgegeven. Gebruik je bestaande inlogmethode op de vertrouwde Familiekring-omgeving.</p>'+link(FAMILY,'Naar de huidige Familiekring-inlog','btn')+'</div>','familiekring','Familiekring','Verbonden door familie','Een besloten plek voor de familie. Inloggen is vereist.',noindex=True)
 pol=grid([card('Stadsdeelcommissie Zuidoost','Officiële rol','Lid van de stadsdeelcommissie Amsterdam Zuidoost voor BIJ1. Voor de actuele samenstelling en officiële contactgegevens:','https://www.amsterdam.nl/stadsdelen/zuidoost/bestuur/samenstelling-stadsdeelcommissie/','Bekijk Gemeente Amsterdam'),card('BIJ1 Amsterdam','Partijbron','Voor officiële partijstandpunten en de vertegenwoordiging van BIJ1. Verkiezingsteksten zijn geen actuele toezeggingen. ',BIJ,'Naar BIJ1 Amsterdam',tone='sand'),card('Campagnewebsite 2026','Historisch archief','De oorspronkelijke campagnepagina blijft intact. Speerpunten, steminformatie en bijdragen zijn te lezen in hun oorspronkelijke context.',CAMP,'Open het campagnearchief'),card('Openbare bijdragen en dossiers','Bestuurlijke bron','Raadpleeg gepubliceerde stukken en vergaderingen via het bestuurlijke informatiesysteem van de gemeente.', 'https://amsterdam.raadsinformatie.nl/','Zoek openbare vergaderstukken',tone='green')])
 wrap('Maatschappij & Politiek','''<section id="themas"><div class="intro"><h2>Betrokkenheid &amp; verandering</h2><p class="note">Dit is een persoonlijke website, geen partijkanaal. Officiële stukken, partijbronnen en historische campagne-inhoud staan daarom apart.</p></div>'''+pol+'''</section><section class="reading" id="projecten"><h2>Openbare projecten</h2>'''+link('https://borninsuriname.github.io/ai-automation-lab/','Fabian AI Command Center')+'''<br>'''+link('https://github.com/BornInSuriname/Fabian-Zuidoost','Oudere campagnerepository')+'''</section>''','maatschappij','Maatschappij & Politiek','Amsterdam Zuidoost','Mijn maatschappelijke betrokkenheid, bestuurlijk werk en openbare publicaties.')
-wrap('Contact','<div class="grid">'+card('Contact en samenwerking','Algemeen','Voor vragen over muziek, cultuur en digitale projecten kun je me benaderen via mijn openbare profiel.',LINKED,'Contact via LinkedIn',tone='green')+card('Vragen over stadsdeelwerk','Maatschappij & Politiek','Voor bestuurlijke vragen gebruik je de officiële contactgegevens zoals vermeld door de gemeente.','https://www.amsterdam.nl/stadsdelen/zuidoost/bestuur/samenstelling-stadsdeelcommissie/','Bekijk de officiële contactgegevens')+'</div>','contact','Contact','Contact en samenwerking','Neem contact met me op via het kanaal dat bij je vraag past.')
+wrap('Contact','<div class="grid">'+card('Contact en samenwerking','Algemeen','Voor vragen over muziek, cultuur en digitale projecten kun je me benaderen via mijn openbare profiel.',LINKED,'Contact via LinkedIn',tone='green')+card('Vragen over stadsdeelwerk','Maatschappij & Politiek','Voor bestuurlijke vragen gebruik je de officiële contactgegevens zoals vermeld door de gemeente.','https://www.amsterdam.nl/stadsdelen/zuidoost/bestuur/samenstelling-stadsdeelcommissie/','Bekijk de officiële contactgegevens')+'</div><section class="reading heritage-contact" id="erfgoed-contact"><h2>Mi Famiri Buku</h2><p>Wil je een historische bron, familieverhaal of correctie doorgeven of iets vragen over het familieboek? Stuur een privébericht via mijn openbare profiel. Omschrijf eerst kort waar het over gaat; stuur geen gevoelige gegevens in je eerste bericht.</p>'+link(LINKED,'Stuur Fabian een bericht op LinkedIn','btn')+'</section>','contact','Contact','Contact en samenwerking','Neem contact met me op via het kanaal dat bij je vraag past.')
 Path('robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: '+BASE+'/sitemap.xml\n')
 Path('sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{BASE}{path(r)}</loc></url>' for r in routes if r!='familiekring')+'</urlset>\n')

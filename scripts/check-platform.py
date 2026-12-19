@@ -32,8 +32,22 @@ try:
      page.locator('footer').scroll_into_view_if_needed()
      for img in page.locator('.cover').all(): img.scroll_into_view_if_needed();img.evaluate('e=>e.decode()')
      assert page.locator('.cover').count()==4
-    if p in ('/mifamiribuku/','/familiekring/'):
-     assert page.locator('main a.btn').get_attribute('href')==({'/mifamiribuku/':'https://mifamiribuku.fabianvroom.org','/familiekring/':'https://familiekring-productie.fvroom.workers.dev'}[p])
+    if p=='/':
+     assert page.locator('h1').inner_text()=='Fabian Vroom'
+     assert page.locator('.hero .eyebrow').inner_text()=='Suriname · Amsterdam'
+     assert page.locator('.hero p:not(.eyebrow)').inner_text()=='Mijn roots. Mijn verhaal. Mijn bijdrage.'
+     assert page.locator('.themes article h3').all_text_contents()==['FROMU','Mi Famiri Buku','Familiekring','Maatschappij']
+     assert page.get_by_role('navigation',name='Hoofdnavigatie').get_by_role('link',name='Familiekring',exact=True).count()==1
+    if p=='/mifamiribuku/':
+     assert page.locator('main a.btn').get_attribute('href')=='../familiekring/'
+     assert page.locator('#bijdragen a').get_attribute('href')=='../contact/#erfgoed-contact'
+     page.locator('.heritage-emblem').evaluate('e=>e.decode()')
+     assert page.locator('.heritage-sources a').count()==3
+     assert page.locator('a[href*="/persoon/"], a[href*="workers.dev"]').count()==0
+    if p=='/contact/':
+     assert page.locator('#erfgoed-contact a.btn').get_attribute('href')=='https://www.linkedin.com/in/fabian-vroom/'
+    if p=='/familiekring/':
+     assert page.locator('main a.btn').get_attribute('href')=='https://familiekring-productie.fvroom.workers.dev'
     assert not (outbound or failures or errors),(outbound,failures,errors)
     if p=='/' and viewport in (360,1440):
      page.evaluate('document.activeElement.blur();window.scrollTo(0,0)')

@@ -7,3 +7,5 @@ header{border-bottom:1px solid var(--line)}.bar{min-height:77px;display:flex;ali
 @media(max-width:720px){.hero-inner{grid-template-columns:1fr;gap:1.45rem}.mark{display:none}.bar{align-items:flex-start;display:block}.wrap{width:calc(100% - 2rem)}nav{gap:0 .9rem;padding-bottom:.25rem}.grid,.about{grid-template-columns:1fr}.sections{padding-block:2.3rem 3rem}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 .bridge{margin-top:1.3rem;gap:.45rem 1.4rem}
+.themes .card{display:flex;flex-direction:column;align-items:flex-start}.themes .topline{width:100%}.themes .action{margin-top:auto}
+.heritage-stack{display:grid;gap:clamp(2rem,6vw,4rem)}.heritage-emblem{width:6.25rem;height:auto;display:block;margin-bottom:1.15rem;border-radius:.75rem}.heritage-book .eyebrow{margin-bottom:.55rem}.heritage-sources{padding-inline-start:1.25rem;margin-bottom:0}.heritage-sources li+li{margin-top:.6rem}.heritage-contact{margin-top:2.5rem}.heritage-actions .card{scroll-margin-top:1.5rem}
