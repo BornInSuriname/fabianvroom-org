@@ -6,7 +6,7 @@ Zeven statische routes voor het persoonlijke platform. Geen tracking, externe le
 
 `python3 scripts/build-platform.py` genereert de pagina's, sitemap en robots.txt. `python3 -m http.server 8768` serveert de site lokaal. De zeven hoofdpagina’s werken zonder JavaScript. Oude archieflinks gebruiken een kleine, begrensde doorverwijzing met een handmatige uitwijklink. Lokale kwaliteitscontrole: `python3 scripts/check-platform.py` (Python Playwright en Chromium).
 
-De huidige GitHub Pages-site is beschikbaar via https://borninsuriname.github.io/. De releasebranch is geen domeinpublicatie. `fabianvroom.org` en `www` sturen op het gecontroleerde uitgangspunt nog naar het openbare familiearchief. De DNS-zone gebruikt Name.com. Raadpleeg de verantwoordelijke voor het domein vóór een omschakeling. Behoud de afzonderlijke familiearchiefhost, mail- en verificatierecords. Herstel bij problemen de oorspronkelijke DNS-/forwardingconfiguratie en, als de GitHub Pages-bron is gewijzigd, het oude websitecommit.
+De projectsite staat op https://borninsuriname.github.io/fabianvroom-org/ (branch `release/fabianvroom-org-2.0`). Op 19 december 2026 verwezen `fabianvroom.org` en `www` nog naar het openbare familiearchief. Controleer vóór een omschakeling eerst of Lovable de beheerde webrecords afzonderlijk kan vrijgeven en herstellen. Behoud de afzonderlijke familiearchiefhost, mail- en verificatierecords. Herstel bij problemen de oorspronkelijke DNS-/forwardingconfiguratie en, als de GitHub Pages-bron is gewijzigd, het oude websitecommit.
 
 ## Bronnen en behoud
 

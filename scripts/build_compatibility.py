@@ -7,8 +7,12 @@ for route in ('','over-mij','fromu','mifamiribuku','familiekring','maatschappij'
  pre='../' if route else './'
  s=re.sub(r'(href|src)="/(?!/)', lambda m: m[1]+'="'+pre,s)
  if route=='contact':
-  i=s.index('</main>')
-  s=s[:i]+'<p class="wrap">Zoek je het contact over het familiearchief? <a href="#erfgoed-contact">Naar contact over Mi Famiri Buku</a>.</p>'+s[i:]
+  # Remove legacy copies before adding one shortcut above the contact options.
+  old='<p class="wrap">Zoek je het contact over het familiearchief? <a href="#erfgoed-contact">Naar contact over Mi Famiri Buku</a>.</p>'
+  shortcut='<p><a href="#erfgoed-contact">Een familieverhaal of correctie doorgeven</a></p>'
+  s=s.replace(old,'').replace(shortcut,'')
+  i=s.index('<div class="grid">')
+  s=s[:i]+shortcut+s[i:]
  f.write_text(s)
 arch='https://mifamiribuku.fabianvroom.org'
 def redirect_html(route):
