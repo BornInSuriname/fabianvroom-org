@@ -47,7 +47,9 @@ try:
      assert page.locator('.heritage-sources a').count()==3
      assert page.locator('a[href*="/persoon/"], a[href*="workers.dev"]').count()==0
     if p=='/contact/':
-     assert page.locator('#erfgoed-contact a.btn').get_attribute('href')=='https://wa.me/31619299232'
+     for contact_section in ('#algemeen-contact','#erfgoed-contact'):
+      assert page.locator(contact_section+' a.btn').evaluate_all('(links)=>links.map(a=>a.getAttribute("href"))')==['https://wa.me/31619299232','mailto:fabianvroom@outlook.com']
+     assert page.locator('a[href*="amsterdam.nl/stadsdelen/zuidoost/bestuur/samenstelling-stadsdeelcommissie"]').count()==1
      assert page.locator('main a[href="https://wa.me/31619299232"]').count()==2
      assert page.locator('main a[href*=linkedin]').count()==0
     if p=='/familiekring/':
