@@ -45,7 +45,9 @@ try:
      assert page.locator('.heritage-sources a').count()==3
      assert page.locator('a[href*="/persoon/"], a[href*="workers.dev"]').count()==0
     if p=='/contact/':
-     assert page.locator('#erfgoed-contact a.btn').get_attribute('href')=='https://www.linkedin.com/in/fabian-vroom/'
+     assert page.locator('#erfgoed-contact a.btn').get_attribute('href')=='https://wa.me/31619299232'
+     assert page.locator('main a[href="https://wa.me/31619299232"]').count()==2
+     assert page.locator('main a[href*=linkedin]').count()==0
     if p=='/familiekring/':
      assert page.locator('main a.btn').get_attribute('href')=='https://familiekring-productie.fvroom.workers.dev'
     assert not (outbound or failures or errors),(outbound,failures,errors)
