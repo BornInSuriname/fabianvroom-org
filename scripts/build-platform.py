@@ -38,7 +38,7 @@ def wrap(label,body,slug,title,tag,lead,redirect=None,noindex=False):
         cta='<div class="start">'+link(GEM,'Neem contact op','official')+link('#themas','Mijn inzet','more')+'</div>'
     if slug=='over-mij':
         hero_art='<img class="portrait" src="/assets/fabian-vroom-portret.webp" width="150" height="200" alt="Fabian Vroom">'
-    description=lead if slug else "Ontdek de muziek van FROMU, mijn Surinaamse familiegeschiedenis en mijn werk als stadsdeelcommissielid in Amsterdam Zuidoost."
+    description=lead if slug else "Fabian Vroom, trambestuurder bij GVB, familieman en stadsdeelcommissielid in Amsterdam Zuidoost. Ik verdiep me in mijn Surinaamse roots en schrijf muziek als hobby."
     schema=''
     if slug in ('','over-mij','fromu'):
         person={'@context':'https://schema.org','@type':'Person','@id':BASE+'/#fabian','name':'Fabian Vroom','alternateName':'FROMU','url':BASE+'/','sameAs':[SPOT,YT,TIK]}
@@ -67,20 +67,22 @@ def wrap(label,body,slug,title,tag,lead,redirect=None,noindex=False):
 ''',encoding='utf-8')
 def grid(cards):return '<div class="grid">'+''.join(cards)+'</div>'
 opening='<div class="grid themes" aria-label="Vier hoofdthema’s">'+''.join([
-card('FROMU','Muziek','Ik schrijf over geloof, liefde en de plekken die ik thuis noem.','/fromu/','Luister naar FROMU','♫',''),
+card('FROMU','Muziek','Muziek schrijven is mijn hobby. Ik schrijf over geloof, liefde en de plekken die ik thuis noem.','/fromu/','Luister naar FROMU','♫',''),
 card('Mi Famiri Buku','Wi Rutu, Wi Tori','Ik zoek uit waar onze familie vandaan komt en leg vast wat anders verloren kan gaan.','/mifamiribuku/','Ontdek Mi Famiri Buku','✦','green'),
 card('Familiekring','Verbonden door familie','Voor familie: bekijk de stamboom en de profielen waarvoor je toegang hebt.','/familiekring/','Naar Familiekring','◎','sand'),
 card('Maatschappij','Amsterdam Zuidoost','Lees waar ik me als stadsdeelcommissielid in Zuidoost voor inzet en bekijk het campagnearchief.','/maatschappij/','Mijn werk in Zuidoost','+','')])+'</div>'
-wrap('Paramaribo en Amsterdam','<section id="onderwerpen" aria-labelledby="werelden"><div class="intro"><p class="eyebrow">Muziek, familie en Zuidoost</p><h2 id="werelden">Wat mij bezighoudt</h2><p>Geboren in Paramaribo, thuis in Amsterdam Zuidoost. Hier deel ik mijn muziek, onze familiegeschiedenis en mijn werk in de buurt.</p></div>'+opening+'</section>' , '', 'Fabian Vroom','PARAMARIBO • AMSTERDAM','Mijn roots. Mijn verhaal. Mijn bijdrage.')
+wrap('Paramaribo en Amsterdam','<section id="onderwerpen" aria-labelledby="werelden"><div class="intro"><p class="eyebrow">Muziek, familie en Zuidoost</p><h2 id="werelden">Wat mij bezighoudt</h2><p>Geboren in Paramaribo, thuis in Amsterdam Zuidoost. Ik verdiep me in mijn Surinaamse roots, schrijf muziek in mijn vrije tijd en zet me in voor mijn buurt.</p></div>'+opening+'</section>' , '', 'Fabian Vroom','PARAMARIBO • AMSTERDAM','Mijn roots. Mijn verhaal. Mijn bijdrage.')
 wrap('Over mij','''<div class="about bio"><section class="reading">
+<h2>Mijn gezin en mijn roots</h2>
+<p>Ik ben geboren in Paramaribo. Sinds 2002 woon ik in Nederland. Mijn thuis is Amsterdam Zuidoost. Mijn partner en mijn zoon zijn een belangrijk deel van mijn leven.</p>
+<p>Ik verdiep me in mijn Surinaamse roots. Waar woonden mijn voorouders? Hoe zag hun dagelijks leven eruit? Met <a href="/mifamiribuku/">Mi Famiri Buku</a> leg ik onze familiegeschiedenis vast. Zo kan ik mijn zoon later de verhalen achter de namen in onze stamboom vertellen.</p>
 <h2>Onderweg door Amsterdam</h2>
-<p>Ik ben trambestuurder bij GVB in Amsterdam. Vanuit de cabine zie ik hoe de stad in de loop van de dag verandert. Mijn eigen buurt is Amsterdam Zuidoost. Daar ben ik ook lid van de stadsdeelcommissie namens BIJ1.</p>
-<p>Een vast moment in mijn week is basketbal met vrienden. Daar draait het voor mij om het spel én om de tijd die we samen doorbrengen.</p>
-<h2>Wat ik wil doorgeven</h2>
-<p>Als <a href="/fromu/">FROMU</a> schrijf ik in het Nederlands, Engels en Sranantongo. In mijn muziek kan ik vertellen wat het voor me betekent om hier te wonen en tegelijk naar Suriname te verlangen.</p>
-<p>Met <a href="/mifamiribuku/">Mi Famiri Buku</a> wil ik dat de volgende generatie weet wie de mensen achter de namen in onze stamboom waren.</p></section>
+<p>Ik werk als trambestuurder bij GVB in Amsterdam. In Zuidoost, waar ik zelf woon, ben ik namens BIJ1 lid van de stadsdeelcommissie.</p>
+<h2>In mijn vrije tijd</h2>
+<p>Elke week speel ik basketbal met vrienden. Het spel en de tijd die we samen doorbrengen zijn me allebei dierbaar.</p>
+<p>Muziek schrijven is mijn hobby. Soms probeer ik in een paar regels te vangen hoe het voelt om hier thuis te zijn en tegelijk naar Suriname te verlangen. Onder de naam <a href="/fromu/">FROMU</a> deel ik wat ik schrijf.</p></section>
 <aside class="card" data-tone="sand"><p class="eyebrow">Mijn tijdlijn</p><h2>Van daar naar hier</h2>
-<ol class="timeline"><li><strong>1979 · Paramaribo</strong>Geboren in Suriname.</li><li><strong>2002 · Nederland</strong>Ik verhuis naar Nederland.</li><li><strong>2026 · Zuidoost</strong>Ik word lid van de stadsdeelcommissie.</li></ol><a class="action" href="/maatschappij/">Mijn werk in Zuidoost</a></aside></div>''','over-mij','Over mij','Paramaribo • Amsterdam','Trambestuurder bij GVB, artiest en stadsdeelcommissielid in Amsterdam Zuidoost.')
+<ol class="timeline"><li><strong>1979 · Paramaribo</strong>Geboren in Suriname.</li><li><strong>2002 · Nederland</strong>Ik verhuis naar Nederland.</li><li><strong>2026 · Zuidoost</strong>Ik word lid van de stadsdeelcommissie.</li></ol><a class="action" href="/maatschappij/">Mijn werk in Zuidoost</a></aside></div>''','over-mij','Over mij','Paramaribo • Amsterdam','Trambestuurder bij GVB, familieman en stadsdeelcommissielid in Amsterdam Zuidoost.')
 tracks=[
 ('Alles In Mij','0Qqn8uSjLWUZCSGk1wewQx','alles-in-mij','41y0aa4XfHk'),
 ('Bij U Hoef Ik Niet Sterk Te Zijn','44jyHwauKoHs1BiSMYdrrR','bij-u','bMuVjKJ1YMA'),
@@ -88,7 +90,7 @@ tracks=[
 ('Ik Loop Niet Alleen','0kkQbEDLcNCA8iI4bGnTbp','ik-loop','fWUhFLnntqA')]
 trackcards=''.join(f'<article class="card"><img class="cover" src="/assets/{art}.webp" width="300" height="300" loading="lazy" alt=""><p class="eyebrow">Release · 2026</p><h3>{escape(name)}</h3><div class="buttons">{link("https://open.spotify.com/track/"+sid,"Luister naar "+name+" op Spotify")}<a class="action" href="https://www.youtube.com/watch?v={yid}" aria-label="Bekijk op YouTube: {escape(name)}">Bekijk op YouTube</a></div></article>' for name,sid,art,yid in tracks)
 videos=grid([card('Suriname, mijn medicijn','Video','Een muzikale ode aan Suriname.','https://www.youtube.com/watch?v=8AWkbqavQt4','Bekijk Suriname, mijn medicijn'),card('More Than the Blessings','Video','Surinaamse gospel en dancehall.','https://www.youtube.com/watch?v=4Fp0vPYaqWQ','Bekijk More Than the Blessings')])
-wrap('FROMU','''<section class="reading"><h2>Mijn muziek</h2><p>Je spreekt FROMU uit als FROH-MOE. Ik schrijf in het Nederlands, Engels en Sranantongo. Soms past een verhaal in een rap, soms hoor ik er dancehall of soul bij.</p><div class="buttons">'''+link(SPOT,'Spotify','btn')+link(YT,'YouTube','btn')+link(TIK,'TikTok','btn')+'''</div></section><section class="story" aria-labelledby="dosis"><p class="eyebrow">Achter het nummer</p><h2 id="dosis">Een Dosis Suriname</h2><blockquote>Ik schreef ‘Een Dosis Suriname’ omdat, ondanks alle negatieve berichten over mijn geboorteland, het verlangen naar huis nooit is verdwenen. Suriname is niet perfect, maar het is mijn land, mijn roots en een stukje van mijn hart dat ik elke dag mis.</blockquote></section><section aria-labelledby="releases"><h2 class="intro" id="releases">Mijn nummers</h2><div class="grid release-grid">'''+trackcards+'''</div></section><section aria-labelledby="video"><h2 class="intro" id="video">Video’s</h2>'''+videos+'</section>' ,'fromu','FROMU','Uitgelicht · Alles In Mij','Hiphop, gospel en reggae met mijn Surinaamse roots.')
+wrap('FROMU','''<section class="reading"><h2>Mijn muziek</h2><p>Muziek schrijven is mijn hobby. Ik schrijf in het Nederlands, Engels en Sranantongo. Soms past een verhaal in een rap, soms hoor ik er dancehall of soul bij.</p><div class="buttons">'''+link(SPOT,'Spotify','btn')+link(YT,'YouTube','btn')+link(TIK,'TikTok','btn')+'''</div></section><section class="story" aria-labelledby="dosis"><p class="eyebrow">Achter het nummer</p><h2 id="dosis">Een Dosis Suriname</h2><blockquote>Ik schreef ‘Een Dosis Suriname’ omdat, ondanks alle negatieve berichten over mijn geboorteland, het verlangen naar huis nooit is verdwenen. Suriname is niet perfect, maar het is mijn land, mijn roots en een stukje van mijn hart dat ik elke dag mis.</blockquote></section><section aria-labelledby="releases"><h2 class="intro" id="releases">Mijn nummers</h2><div class="grid release-grid">'''+trackcards+'''</div></section><section aria-labelledby="video"><h2 class="intro" id="video">Video’s</h2>'''+videos+'</section>' ,'fromu','FROMU','Uitgelicht · Alles In Mij','In mijn vrije tijd schrijf ik muziek. Ik deel mijn nummers onder de naam FROMU, uitgesproken als FROH-MOE.')
 heritage='''<div class="heritage-stack">
 <section class="about" aria-labelledby="erfgoed">
   <div class="reading">
