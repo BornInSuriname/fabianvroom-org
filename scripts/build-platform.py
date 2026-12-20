@@ -20,10 +20,11 @@ def card(title,tag,body,url=None,label=None,icon=None,tone=''):
     return f'<article class="card" data-tone="{tone}"><div class="topline"><p class="eyebrow">{escape(tag)}</p>{ico}</div><h3>{escape(title)}</h3><p>{body}</p>{link(url,label) if url else ""}</article>'
 def wrap(label,body,slug,title,tag,lead,redirect=None,noindex=False):
     hero_art={
-        '':'<img class="mark" src="/assets/roots.svg" alt="" width="320" height="320">',
+        '':'<img class="cities" src="/assets/twee-steden.svg" alt="" width="600" height="460">',
         'fromu':'<div class="fromu-visual"><span aria-hidden="true">F / M</span><img src="/assets/alles-in-mij.webp" alt="Cover van Alles In Mij" width="300" height="300"><p>Alles In Mij <small>FROMU</small></p></div>',
         'mifamiribuku':'<div class="emblem-stage"><img src="/assets/mi-famiri-buku-embleem.webp" alt="Officieel embleem van Mi Famiri Buku" width="160" height="160"></div>',
     }.get(slug,'')
+    cta = '<div class="start"><a href="#projecten">Ontdek mijn werk <span aria-hidden="true">↓</span></a><a href="/over-mij/">Over mij</a></div>' if not slug else ""
     section=f'<div class="sections wrap">{body}</div>'
     nav=''.join(f'<a href="{path(p)}"'+(' aria-current="page"' if p==slug else '')+f'>{escape(n)}</a>' for p,n in routes.items())
     file=f'{slug}/index.html' if slug else 'index.html'
@@ -34,22 +35,22 @@ def wrap(label,body,slug,title,tag,lead,redirect=None,noindex=False):
 <link rel="canonical" href="{BASE}{path(slug)}"><meta name="theme-color" content="#243A32">
 <meta property="og:type" content="website"><meta property="og:title" content="{escape(label,quote=True)} | Fabian Vroom"><meta property="og:description" content="{escape(lead,quote=True)}"><meta property="og:url" content="{BASE}{path(slug)}">
 {'<meta name="robots" content="noindex,follow">' if noindex else ''}
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="stylesheet" href="/assets/platform.css"><link rel="icon" href="/assets/fv.svg" type="image/svg+xml">
 </head><body data-page="{slug or 'home'}"><a class="skip" href="#inhoud">Direct naar de inhoud</a>
-<header><div class="bar wrap"><a class="brand" href="/"><img class="brand-portrait" src="/assets/fabian-vroom-portret.webp" width="38" height="38" alt=""> Fabian Vroom</a><nav aria-label="Hoofdnavigatie">{nav}</nav></div></header>
-<main id="inhoud" tabindex="-1"><section class="hero"><div class="hero-inner wrap{' sub' if slug and not hero_art else ''}"><div><p class="eyebrow">{escape(tag)}</p><h1>{escape(title)}</h1><p>{escape(lead)}</p></div>{hero_art}</div></section>{section}</main>
+<header><div class="bar wrap"><a class="brand" href="/"><img class="brand-portrait" src="/assets/fabian-vroom-portret.webp" width="38" height="38" alt=""> Fabian Vroom</a><button class="menu" type="button" aria-expanded="false" aria-controls="links" hidden>Menu</button><nav id="links" aria-label="Hoofdnavigatie">{nav}</nav></div></header><script src="/assets/menu.js"></script>
+<main id="inhoud" tabindex="-1"><section class="hero"><div class="hero-inner wrap{' sub' if slug and not hero_art else ''}"><div><p class="eyebrow">{escape(tag)}</p><h1>{escape(title)}</h1><p>{escape(lead)}</p>{cta}</div>{hero_art}</div></section>{section}</main>
 <footer class="bottom" id="contact"><div class="wrap"><p><strong>Fabian Vroom</strong><br>Paramaribo • Amsterdam</p><p><a href="/contact/">Contact en samenwerking</a><br><a href="/#projecten">Bekijk mijn projecten</a></p></div></footer>
 </body></html>
 ''',encoding='utf-8')
 def grid(cards):return '<div class="grid">'+''.join(cards)+'</div>'
 opening='<div class="grid themes" aria-label="Vier hoofdthema’s">'+''.join([
-card('FROMU','Music & Creativity','Als FROMU maak ik muziek over geloof, liefde en identiteit. Je hoort er hiphop, gospel, dancehall, reggae en soul in.','/fromu/','Ontdek FROMU','♫',''),
+card('FROMU','Muziek','Als FROMU maak ik muziek over geloof, liefde en identiteit. Je hoort er hiphop, gospel, dancehall, reggae en soul in.','/fromu/','Ontdek FROMU','♫',''),
 card('Mi Famiri Buku','Wi Rutu, Wi Tori','Ik zoek uit waar onze familie vandaan komt en leg vast wat anders verloren kan gaan.','/mifamiribuku/','Ontdek Mi Famiri Buku','✦','green'),
 card('Familiekring','Verbonden door familie','Voor familie: bekijk de stamboom en de profielen waarvoor je toegang hebt.','/familiekring/','Naar Familiekring','◎','sand'),
-card('Maatschappij','Betrokkenheid & verandering','Mijn bijdragen in Amsterdam Zuidoost, met een plek voor het campagnearchief.','/maatschappij/','Bekijk mijn maatschappelijke werk','+','')])+'</div>'
-wrap('Persoonlijk platform','<section aria-labelledby="werelden"><div class="intro"><p class="eyebrow">Muziek, familie en Zuidoost</p><h2 id="werelden">Waar ik aan werk</h2><p>Ik maak muziek als FROMU, leg onze familiegeschiedenis vast en zet me in voor Amsterdam Zuidoost. Hier zie je wat ik maak en waar ik aan werk.</p></div>'+opening+'<div class="buttons bridge" id="projecten"><a id="over-mij" class="action" href="/over-mij/">Meer over mij en mijn digitale projecten</a><a id="themas" class="action" href="/maatschappij/">Mijn maatschappelijke thema’s</a></div></section>' , '', 'Fabian Vroom','PARAMARIBO • AMSTERDAM','Mijn roots. Mijn verhaal. Mijn bijdrage.')
+card('Maatschappij','Betrokkenheid & verandering','Lees waar ik me als stadsdeelcommissielid in Zuidoost voor inzet en bekijk het campagnearchief.','/maatschappij/','Mijn werk in Zuidoost','+','')])+'</div>'
+wrap('Persoonlijk platform','<section id="projecten" aria-labelledby="werelden"><div class="intro"><p class="eyebrow">Muziek, familie en Zuidoost</p><h2 id="werelden">Waar ik aan werk</h2><p>Ik maak muziek als FROMU, leg onze familiegeschiedenis vast en zet me in voor Amsterdam Zuidoost.</p></div>'+opening+'<div class="buttons bridge"><a id="over-mij" class="action" href="/over-mij/">Meer over mij en mijn digitale projecten</a><a id="themas" class="action" href="/maatschappij/">Mijn maatschappelijke thema’s</a></div></section>' , '', 'Fabian Vroom','PARAMARIBO • AMSTERDAM','Mijn roots. Mijn verhaal. Mijn bijdrage.')
 wrap('Over mij','''<div class="about"><div class="reading"><h2>Van Paramaribo naar Zuidoost</h2><p>Ik ben geboren in Paramaribo. In 2002 kwam ik naar Nederland. Nu woon ik in Amsterdam Zuidoost en werk ik als trambestuurder.</p><p>Ik maak muziek als FROMU, in het Nederlands, Engels en Sranantongo. Met Mi Famiri Buku wil ik onze familiegeschiedenis doorgeven. Ik wil dat volgende generaties niet alleen de namen kennen, maar ook weten wie de mensen achter die namen waren.</p><p>Mijn bijdragen aan Zuidoost en mijn vroegere campagne vind je onder Maatschappij.</p>'''+link('/maatschappij/','Lees over mijn maatschappelijke werk')+'''</div><aside class="card"><p class="eyebrow">Ook op deze site</p><h2>Wat ik maak</h2><p>Naast muziek en familiegeschiedenis bouw en verken ik praktische digitale hulpmiddelen.</p>'''+link('https://borninsuriname.github.io/ai-automation-lab/','Open het Fabian AI Command Center')+'''<br>'''+link('https://github.com/BornInSuriname','Bekijk mijn openbare repositories')+'''</aside></div>''','over-mij','Over mij','Achtergrond & biografie','Geboren in Suriname. Thuis in Amsterdam Zuidoost.')
 tracks=[
 ('Alles In Mij','0Qqn8uSjLWUZCSGk1wewQx','alles-in-mij','41y0aa4XfHk'),

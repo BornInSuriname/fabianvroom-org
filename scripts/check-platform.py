@@ -40,7 +40,20 @@ try:
      assert page.locator('.hero .eyebrow').text_content()=='PARAMARIBO • AMSTERDAM'
      assert page.locator('.hero p:not(.eyebrow)').inner_text()=='Mijn roots. Mijn verhaal. Mijn bijdrage.'
      assert page.locator('.themes article h3').all_text_contents()==['FROMU','Mi Famiri Buku','Familiekring','Maatschappij']
-     assert page.get_by_role('navigation',name='Hoofdnavigatie').get_by_role('link',name='Familiekring',exact=True).count()==1
+     if viewport <= 1120:
+      menu=page.locator('.menu')
+      assert not page.locator('nav').is_visible()
+      menu.focus()
+      page.keyboard.press('Enter')
+      assert menu.get_attribute('aria-expanded')=='true'
+     assert page.get_by_role('navigation',name='Hoofdnavigatie').get_by_role('link',name='Familiekring',exact=True).is_visible()
+     if viewport <= 1120:
+      page.keyboard.press('Tab')
+      assert page.evaluate("document.activeElement.matches('nav a:focus-visible')")
+      page.keyboard.press('Escape')
+      assert menu.evaluate('el=>el===document.activeElement') and not page.locator('nav').is_visible()
+     page.emulate_media(reduced_motion='reduce')
+     assert page.evaluate("document.getAnimations().length===0")
     if p=='/mifamiribuku/':
      assert page.locator('main a.btn').get_attribute('href')=='../familiekring/'
      assert page.locator('#bijdragen a').get_attribute('href')=='../contact/#erfgoed-contact'

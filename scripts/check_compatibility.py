@@ -15,7 +15,7 @@ with sync_playwright() as pw:
    if file.is_dir():file=file/'index.html'
    status=200
    if not file.exists():file=ROOT/'404.html';status=404
-   ext={'.html':'text/html','.css':'text/css','.svg':'image/svg+xml','.webp':'image/webp'}
+   ext={'.js':'application/javascript','.html':'text/html','.css':'text/css','.svg':'image/svg+xml','.webp':'image/webp'}
    r.fulfill(status=status,content_type=ext[file.suffix],body=file.read_bytes())
   c.route('**/*',serve)
   p=c.new_page()
