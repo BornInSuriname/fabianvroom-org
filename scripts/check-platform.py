@@ -22,6 +22,8 @@ try:
     assert page.goto(base+p,wait_until='networkidle').status==200,p
     assert page.locator('h1').count()==1 and page.locator('main').count()==1,p
     assert page.locator('nav a[aria-current=page]').count()==1,p
+    assert page.locator('.brand').inner_text()=='Fabian Vroom',p
+    assert page.locator('.brand-portrait').evaluate("async img=>{await img.decode(); return img.naturalWidth>80&&img.getBoundingClientRect().width===38&&img.alt===''}"),p
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),(p,viewport)
     assert page.locator('link[rel=canonical]').get_attribute('href')=='https://fabianvroom.org'+p,p
     page.keyboard.press('Tab')

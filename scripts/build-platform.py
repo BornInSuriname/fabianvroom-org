@@ -36,7 +36,7 @@ def wrap(label,body,slug,title,tag,lead,redirect=None,noindex=False):
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="stylesheet" href="/assets/platform.css"><link rel="icon" href="/assets/fv.svg" type="image/svg+xml">
 </head><body data-page="{slug or 'home'}"><a class="skip" href="#inhoud">Direct naar de inhoud</a>
-<header><div class="bar wrap"><a class="brand" href="/"><span aria-hidden="true">FV</span> Fabian Vroom</a><nav aria-label="Hoofdnavigatie">{nav}</nav></div></header>
+<header><div class="bar wrap"><a class="brand" href="/"><img class="brand-portrait" src="/assets/fabian-vroom-portret.webp" width="38" height="38" alt=""> Fabian Vroom</a><nav aria-label="Hoofdnavigatie">{nav}</nav></div></header>
 <main id="inhoud" tabindex="-1"><section class="hero"><div class="hero-inner wrap{' sub' if slug and not hero_art else ''}"><div><p class="eyebrow">{escape(tag)}</p><h1>{escape(title)}</h1><p>{escape(lead)}</p></div>{hero_art}</div></section>{section}</main>
 <footer class="bottom" id="contact"><div class="wrap"><p><strong>Fabian Vroom</strong><br>Suriname · Amsterdam Zuidoost</p><p><a href="/contact/">Contact en samenwerking</a><br><a href="/#projecten">Bekijk mijn projecten</a></p></div></footer>
 </body></html>
