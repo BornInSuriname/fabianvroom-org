@@ -118,3 +118,96 @@ nav a:hover,.action:hover{text-underline-offset:.4em}
 }
 @media(max-width:480px){nav{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:no-preference){html:focus-within{scroll-behavior:smooth}}
+
+/* Twee steden */
+:root{--space:clamp(1.25rem,3vw,2.4rem)}
+.hero-inner,.hero-inner.sub{padding-block:clamp(2.4rem,5vw,4.6rem)}
+.hero-inner>div:first-child,.about>*{min-width:0}
+.hero h1{text-wrap:balance;hyphens:auto}
+.start{row-gap:.6rem}
+.start a:first-child,[data-page=fromu] .start a:first-child{color:#113b32;background:#f6cb86;border:0}
+.start a:first-child:hover{background:#ffdfaa}
+.start a:first-child:focus-visible{outline:3px solid white}
+.portrait{justify-self:center;width:150px;height:auto;border-radius:90px 90px .6rem .6rem;box-shadow:0 0 0 7px var(--hero),0 0 0 8px #d4ae70}
+.bio{align-items:start}
+.bio h2:not(:first-child),.references{margin-top:var(--space)}
+.timeline{list-style:none;padding:0 0 0 1.4rem;border-left:1px solid #977546;margin:1.75rem .4rem}
+.timeline li{position:relative;margin:0 0 1.5rem}
+.timeline li:before{content:"";position:absolute;left:-1.78rem;top:.5rem;width:.7rem;height:.7rem;background:#20483a;border-radius:50%}
+.timeline strong{display:block;color:#244739;margin-bottom:.3rem}
+[data-page=fromu] .fromu-visual{margin:0 auto;width:min(95%,18rem)}
+.fromu-visual img{box-shadow:0 14px 35px #0005}
+[data-page=fromu] .hero-inner{grid-template-columns:1.45fr 1fr}
+[data-page=fromu] .sections{padding-top:2rem}
+[data-page=fromu] .buttons .btn{border-radius:2rem}
+.release-grid .cover{width:100%;margin-inline:auto}
+.references{max-width:70ch;padding-top:var(--space)}
+.references .action{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:.75rem 0}
+.references .action:after{content:"";width:.55rem;height:.55rem;border-top:2px solid;border-right:2px solid;transform:rotate(45deg);margin:0 .6rem}
+details{border-block-start:1px solid var(--line)}
+summary{cursor:pointer;padding:1rem 0;font-weight:650}
+details[open] summary{color:#694022}
+details p{padding:0 1rem 1rem}
+[id]{scroll-margin-top:1.5rem}
+.heritage-sources a{display:inline-flex;align-items:center;min-height:44px}
+[data-page=contact] .sections{padding-top:1.5rem}
+[data-page=contact] .sections>p:first-child{margin:0 0 1rem}
+[data-page=contact] .sections>p:first-child a{display:inline-flex;align-items:center;min-height:44px}
+[data-page=contact] .buttons a{flex:1 1 11rem;text-align:center;border-radius:2rem}
+[data-page=contact] .buttons a+a{color:var(--green);background:transparent}
+[data-page=contact] .buttons a+a:hover{background:#fff}
+[data-page=home] .themes .card{min-height:0;padding:var(--space)}
+.themes .topline{margin-bottom:.55rem}
+.themes .topline p{margin:0}
+.themes .action{text-decoration-thickness:1px}
+[data-page=home] .hero-inner{padding-block:clamp(1.7rem,3.8vw,3.6rem)}
+[data-page=home] .sections{padding-top:clamp(1.6rem,4vw,3.1rem)}
+.bottom .wrap{align-items:center}
+@media(min-width:721px) and (max-width:980px){
+ .hero-inner{grid-template-columns:1.45fr 1fr}
+ [data-page=mifamiribuku] h1{font-size:6.4vw}
+ .about{grid-template-columns:1.2fr 1fr}
+}
+@media(max-width:720px){
+ .hero-inner,.hero-inner.sub{padding-block:2rem}
+ .hero .start{gap:.4rem 1rem}
+ .hero .sub h1{font-size:clamp(2.2rem,10vw,3.8rem)}
+ [data-page=home] .hero-inner{padding-block:1.6rem .6rem;gap:.95rem}
+ .cities{max-width:clamp(228px,72vw,330px)}
+ #onderwerpen .intro{margin-bottom:1.1rem}
+ #onderwerpen .intro>.eyebrow{display:none}
+ #onderwerpen .intro p:last-child{font-size:1rem;margin-top:.5rem}
+ .themes .card p:not(.eyebrow){margin:.4rem 0}
+ .themes .card .topline{margin:0}
+ .themes .icon{width:2rem;height:2rem}
+ .themes .card .eyebrow{font-size:.68rem}
+ [data-page=fromu] .hero-inner,[data-page=over-mij] .hero-inner,[data-page=mifamiribuku] .hero-inner{display:block;position:relative}
+ [data-page=fromu] .fromu-visual,.portrait,.emblem-stage{position:absolute;right:0;top:1.75rem;width:4.7rem;margin:0}
+ .emblem-stage{padding:.35rem}
+ [data-page=mifamiribuku] .hero h1{font-size:clamp(1.95rem,8vw,3rem)}
+ [data-page=fromu] .hero h1{font-size:clamp(3rem,13vw,4.5rem)}
+ [data-page=over-mij] .hero h1{margin-bottom:2.2rem}
+ [data-page=over-mij] .hero .eyebrow,[data-page=fromu] .hero .eyebrow,[data-page=mifamiribuku] .hero .eyebrow{max-width:calc(100% - 5.3rem);letter-spacing:.08em}
+ [data-page=over-mij] .hero .eyebrow:before,[data-page=fromu] .hero .eyebrow:before{display:none}
+ [data-page=over-mij] h1,[data-page=mifamiribuku] h1,[data-page=fromu] h1{max-width:calc(100% - 5.2rem)}
+ [data-page=mifamiribuku] h1{margin-bottom:1.7rem}
+ .sections{padding-block:1.8rem}
+ .release-grid .card{display:grid;grid-template-columns:5rem minmax(0,1fr);column-gap:1rem;align-items:center}
+ .release-grid .cover{grid-row:1/3;margin:0}
+ .release-grid .card .buttons{grid-column:1/-1}
+ .release-grid .card .eyebrow{margin:0}
+ .release-grid .card h3{font-size:1.45rem}
+}
+@media(prefers-reduced-motion:no-preference){
+ @view-transition{navigation:auto}
+ ::view-transition-old(root),::view-transition-new(root){animation-duration:.18s}
+ details[open]>*:not(summary){animation:arrive .2s ease-out}
+}
+@media(max-width:720px){
+ [data-page=home] .hero h1{font-size:clamp(2.6rem,14.4vw,5.25rem)}
+ [data-page=over-mij] .hero h1{font-size:clamp(2.2rem,10vw,3.8rem)}
+ [data-page=over-mij] .portrait{right:.55rem;width:4.2rem}
+ [data-page=over-mij] .hero .eyebrow{max-width:calc(100% - 5.4rem)}
+ [data-page=mifamiribuku] .hero .eyebrow:before{display:none}
+ [data-page=mifamiribuku] .hero .eyebrow{margin-bottom:1.05rem}
+}

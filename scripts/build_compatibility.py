@@ -20,6 +20,14 @@ def redirect_html(route):
  js="""(()=>{const prefix='/fabianvroom-org';let path=location.pathname;if(location.hostname==='borninsuriname.github.io'&&path.startsWith(prefix+'/'))path=path.slice(prefix.length);const known=KNOWN;if(known!==null)path=known;else if(!/^\\/persoon\\/[A-Za-z0-9._-]+\\/?$/.test(path))return;const to=new URL('https://mifamiribuku.fabianvroom.org');to.pathname=path.replace(/\\/$/,'');to.search=location.search;to.hash=location.hash;location.replace(to.href)})();""".replace('KNOWN',known)
  digest=base64.b64encode(hashlib.sha256(js.encode()).digest()).decode()
  fallback=arch+(route or '')
+ if route is None:
+  return f"""<!doctype html><html lang="nl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-{digest}'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Pagina niet gevonden | Fabian Vroom</title><meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="https://fabianvroom.org/assets/platform.css">
+<main class="hero"><div class="hero-inner wrap sub"><p class="eyebrow">Fabian Vroom · 404</p><h1>Pagina niet gevonden</h1><p>Misschien is de pagina verplaatst of klopt de link niet meer.</p><div class="start"><a href="https://fabianvroom.org/">Naar de startpagina</a><a href="https://fabianvroom.org/contact/">Contact</a></div></div></main>
+<div class="sections wrap"><a class="action" href="{arch}">Open het openbare familiearchief</a></div><script>{js}</script></html>"""
+
  return f"""<!doctype html>
 <html lang="nl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-{digest}'; base-uri 'none'; form-action 'none'">

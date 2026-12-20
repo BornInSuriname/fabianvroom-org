@@ -20,6 +20,11 @@ try:
     page.on('response', lambda r: failures.append(r.url) if r.status>=400 else None)
     page.on('pageerror',lambda e: errors.append(str(e)))
     assert page.goto(base+p,wait_until='networkidle').status==200,p
+    assert not page.locator('a[href*="github.com/"],a[href*="ai-automation-lab"]').count()
+    assert "openbare projecten" not in page.locator("body").inner_text().lower()
+    assert page.locator('meta[property="og:image"]').count()==1
+    if p in ('/fromu/', '/familiekring/','/mifamiribuku/'):
+     assert page.locator('.start a').first.bounding_box()['y'] < 680
     assert page.locator('h1').count()==1 and page.locator('main').count()==1,p
     assert page.locator('nav a[aria-current=page]').count()==1,p
     assert page.locator('footer .wrap p').first.inner_text().splitlines()[-1]=='Paramaribo • Amsterdam',p
@@ -64,7 +69,7 @@ try:
      for contact_section in ('#algemeen-contact','#erfgoed-contact'):
       assert page.locator(contact_section+' a.btn').all_text_contents()==['Contact via WhatsApp','Stuur een e-mail']
       assert page.locator(contact_section+' a.btn').evaluate_all('(links)=>links.map(a=>a.getAttribute("href"))')==['https://wa.me/31619299232','mailto:fabianvroom@outlook.com']
-     assert page.locator('a[href*="amsterdam.nl/stadsdelen/zuidoost/bestuur/samenstelling-stadsdeelcommissie"]').count()==1
+     assert page.locator('a[href*="amsterdam.nl/samenstelling-stadsdeelcommissie-zuidoost"]').count()==1
      assert page.locator('main a[href="https://wa.me/31619299232"]').count()==2
      assert page.locator('main a[href*=linkedin]').count()==0
     if p=='/familiekring/':
