@@ -30,6 +30,6 @@ with sync_playwright() as pw:
   p.get_by_role('navigation',name='Hoofdnavigatie').get_by_role('link',name='FROMU',exact=True).click()
   assert p.url=='https://'+host+prefix+'/fromu/'
   assert p.locator('h1').inner_text()=='FROMU'
-  assert p.evaluate("getComputedStyle(document.body).backgroundColor")=='rgb(247, 245, 240)'
+  assert p.evaluate("getComputedStyle(document.body).backgroundColor")=='rgb(21, 23, 24)'
   c.close()
  print('14 checks geslaagd: vijf archiefroutes, een 404 en navigatie+CSS op apex en GitHub-prefix.')

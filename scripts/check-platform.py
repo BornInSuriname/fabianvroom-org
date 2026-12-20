@@ -34,7 +34,7 @@ try:
      assert page.locator('.cover').count()==4
     if p=='/':
      assert page.locator('h1').inner_text()=='Fabian Vroom'
-     assert page.locator('.hero .eyebrow').inner_text()=='Suriname · Amsterdam'
+     assert page.locator('.hero .eyebrow').text_content()=='Suriname · Amsterdam'
      assert page.locator('.hero p:not(.eyebrow)').inner_text()=='Mijn roots. Mijn verhaal. Mijn bijdrage.'
      assert page.locator('.themes article h3').all_text_contents()==['FROMU','Mi Famiri Buku','Familiekring','Maatschappij']
      assert page.get_by_role('navigation',name='Hoofdnavigatie').get_by_role('link',name='Familiekring',exact=True).count()==1
