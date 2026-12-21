@@ -211,3 +211,19 @@ details p{padding:0 1rem 1rem}
  [data-page=mifamiribuku] .hero .eyebrow:before{display:none}
  [data-page=mifamiribuku] .hero .eyebrow{margin-bottom:1.05rem}
 }
+
+/* Roots, Identity & Community: hierarchy, section finding and source literacy. */
+[data-page=home] .hero p.identity-note{font-size:clamp(.98rem,1.65vw,1.08rem);line-height:1.55;max-width:39ch;margin-top:.85rem}
+.section-index{display:block;width:auto;border-block:1px solid var(--line);margin:0 0 2.2rem;padding-block:.3rem;animation:none}
+.section-index ul{display:flex;flex-wrap:wrap;gap:.1rem 1.3rem;list-style:none;padding:0;margin:0}
+.section-index a{border:0;text-decoration:underline;text-underline-offset:.2em;min-height:44px}
+.evidence-notes{display:grid;gap:.75rem;margin:1.35rem 0 1.5rem}
+.evidence-notes div{border-inline-start:3px solid #8a7047;padding:.7rem 1rem;background:#fffaf0}
+.evidence-notes dt{font-weight:730}
+.evidence-notes dd{margin:.26rem 0 0;color:var(--muted)}
+main :is(h2,h3)[id]:target{scroll-margin-block-start:1.25rem}
+.themes .action:after{content:none}
+.references .action:after{flex:none}
+summary:focus-visible,.menu:focus-visible{outline-offset:3px}
+@media(max-width:480px){.hero .eyebrow:before{width:1.4rem}.section-index ul{gap:.1rem .85rem}}
+@media(prefers-reduced-motion:reduce){html:focus-within{scroll-behavior:auto}}

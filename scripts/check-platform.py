@@ -26,7 +26,7 @@ try:
     if p in ('/fromu/', '/familiekring/','/mifamiribuku/'):
      assert page.locator('.start a').first.bounding_box()['y'] < 680
     assert page.locator('h1').count()==1 and page.locator('main').count()==1,p
-    assert page.locator('nav a[aria-current=page]').count()==1,p
+    assert page.locator('header nav a[aria-current=page]').count()==1,p
     assert page.locator('footer .wrap p').first.inner_text().splitlines()[-1]=='Paramaribo • Amsterdam',p
     assert page.locator('.brand').inner_text()=='Fabian Vroom',p
     assert page.locator('.brand-portrait').evaluate("async img=>{await img.decode(); return img.naturalWidth>80&&img.getBoundingClientRect().width===38&&img.alt===''}"),p
@@ -43,11 +43,11 @@ try:
     if p=='/':
      assert page.locator('h1').inner_text()=='Fabian Vroom'
      assert page.locator('.hero .eyebrow').text_content()=='PARAMARIBO • AMSTERDAM'
-     assert page.locator('.hero p:not(.eyebrow)').inner_text()=='Mijn roots. Mijn verhaal. Mijn bijdrage.'
+     assert page.locator('.hero p:not(.eyebrow)').first.inner_text()=='Mijn roots. Mijn verhaal. Mijn bijdrage.'
      assert page.locator('.themes article h3').all_text_contents()==['FROMU','Mi Famiri Buku','Familiekring','Maatschappij']
      if viewport <= 1120:
       menu=page.locator('.menu')
-      assert not page.locator('nav').is_visible()
+      assert not page.locator('header nav').is_visible()
       menu.focus()
       page.keyboard.press('Enter')
       assert menu.get_attribute('aria-expanded')=='true'
@@ -56,7 +56,7 @@ try:
       page.keyboard.press('Tab')
       assert page.evaluate("document.activeElement.matches('nav a:focus-visible')")
       page.keyboard.press('Escape')
-      assert menu.evaluate('el=>el===document.activeElement') and not page.locator('nav').is_visible()
+      assert menu.evaluate('el=>el===document.activeElement') and not page.locator('header nav').is_visible()
      page.emulate_media(reduced_motion='reduce')
      assert page.evaluate("document.getAnimations().length===0")
     if p=='/mifamiribuku/':
@@ -73,7 +73,7 @@ try:
      assert page.locator('main a[href="https://wa.me/31619299232"]').count()==2
      assert page.locator('main a[href*=linkedin]').count()==0
     if p=='/familiekring/':
-     assert page.locator('main a.btn').get_attribute('href')=='https://familiekring-productie.fvroom.workers.dev'
+     assert page.locator('main a.btn').get_attribute('href')=='https://familiekring.fabianvroom.org/'
     assert not (outbound or failures or errors),(outbound,failures,errors)
     if p=='/' and viewport in (360,1440):
      page.evaluate('document.activeElement.blur();window.scrollTo(0,0)')
