@@ -57,9 +57,23 @@ try:
       assert page.evaluate("document.activeElement.matches('nav a:focus-visible')")
       page.keyboard.press('Escape')
       assert menu.evaluate('el=>el===document.activeElement') and not page.locator('header nav').is_visible()
+      menu.click()
+      page.locator('h1').click()
+      assert not page.locator('header nav').is_visible()
      page.emulate_media(reduced_motion='reduce')
      assert page.evaluate("document.getAnimations().length===0")
+     for icon in page.locator('.themes .icon').all():
+      assert icon.evaluate('''e => {
+       e.scrollIntoView({block:"center", behavior:"instant"})
+       const r = e.getBoundingClientRect()
+       return document.elementFromPoint(r.x+r.width/2,r.y+r.height/2).closest("a") === e.closest("article").querySelector("a")
+      }''')
+    if p=='/over-mij/':
+     assert 'In 2010 raakte ik mijn woning kwijt' in page.locator('main').inner_text()
     if p=='/mifamiribuku/':
+     assert page.locator('.start a').first.get_attribute('href')=='https://mifamiribuku.fabianvroom.org/'
+     assert page.locator('#meer-dan-een-familienaam').is_visible()
+     assert page.locator('.emblem-stage img').evaluate('e=>e.getBoundingClientRect().right<=e.parentElement.getBoundingClientRect().right')
      assert page.locator('main a.btn').get_attribute('href')=='../familiekring/'
      assert page.locator('#bijdragen a').get_attribute('href')=='../contact/#erfgoed-contact'
      page.locator('.heritage-emblem').evaluate('e=>e.decode()')

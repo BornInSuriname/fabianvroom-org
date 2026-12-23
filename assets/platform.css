@@ -59,7 +59,7 @@ nav a{font-weight:620}.brand{white-space:nowrap;display:inline-flex;align-items:
 [data-page=familiekring] .sections section{margin-top:1.6rem}
 [data-page=familiekring] .btn{min-height:54px;padding-inline:1.4rem}
 @media(min-width:1000px){.release-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(max-width:720px){.hero-inner{padding-block:2.55rem}.wrap{width:calc(100% - 2rem)}nav{column-gap:.8rem}.themes .card{min-height:0}.fromu-visual{justify-self:start;margin-right:0;max-width:min(76%,15rem)}.emblem-stage{margin:0;justify-self:start;padding:.8rem}.emblem-stage img{width:5.25rem}}
+@media(max-width:720px){.hero-inner{padding-block:2.55rem}.wrap{width:calc(100% - 2rem)}nav{column-gap:.8rem}.themes .card{min-height:0}.fromu-visual{justify-self:start;margin-right:0;max-width:min(76%,15rem)}.emblem-stage{margin:0;justify-self:start;padding:.8rem}.emblem-stage img{width:100%}}
 @media(max-width:370px){nav{column-gap:.55rem}nav a{font-size:.83rem}.btn{white-space:normal}}
 
 /* Paramaribo • Amsterdam */
@@ -222,8 +222,17 @@ details p{padding:0 1rem 1rem}
 .evidence-notes dt{font-weight:730}
 .evidence-notes dd{margin:.26rem 0 0;color:var(--muted)}
 main :is(h2,h3)[id]:target{scroll-margin-block-start:1.25rem}
-.themes .action:after{content:none}
+.themes .card:focus-within{outline:3px solid #884617;outline-offset:3px}
 .references .action:after{flex:none}
 summary:focus-visible,.menu:focus-visible{outline-offset:3px}
 @media(max-width:480px){.hero .eyebrow:before{width:1.4rem}.section-index ul{gap:.1rem .85rem}}
 @media(prefers-reduced-motion:reduce){html:focus-within{scroll-behavior:auto}}
+
+/* Indicate the destination of each topic on hover and keyboard focus. */
+.themes .card:is(:hover,:focus-within) .icon{
+  background:var(--green);
+  color:var(--ivory);
+  border-color:var(--green)
+}
+.themes .card:is(:hover,:focus-within) .action{text-underline-offset:.4em}
+#onderwerpen{scroll-margin-top:1.5rem}

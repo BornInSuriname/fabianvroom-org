@@ -15,3 +15,9 @@ document.addEventListener('keydown', event => {
 });
 compact.addEventListener('change', () => setMenu(false));
 setMenu(false);
+
+document.addEventListener('click', event => {
+  if (compact.matches && !nav.hidden && !nav.contains(event.target) && !toggle.contains(event.target)) {
+    setMenu(false);
+  }
+});

@@ -24,15 +24,15 @@ def card(title,tag,body,url=None,label=None,icon=None,tone=''):
     return f'<article class="card" data-tone="{tone}"><div class="topline"><p class="eyebrow">{escape(tag)}</p>{ico}</div><h3>{escape(title)}</h3><p>{body}</p>{link(url,label) if url else ""}</article>'
 def wrap(label,body,slug,title,tag,lead,redirect=None,noindex=False):
     hero_art={
-        '':f'<img class="cities" src="{asset("twee-steden.svg")}" alt="" width="600" height="460">',
+        '':f'<img class="cities" src="{asset("twee-steden.svg")}" alt="" width="640" height="360">',
         'fromu':'<div class="fromu-visual"><img src="/assets/alles-in-mij.webp" alt="Cover van Alles In Mij" width="300" height="300"></div>',
         'mifamiribuku':'<div class="emblem-stage"><img src="/assets/mi-famiri-buku-embleem.webp" alt="Officieel embleem van Mi Famiri Buku" width="160" height="160"></div>',
     }.get(slug,'')
-    cta = '<div class="start"><a href="#onderwerpen">Ontdek meer <span aria-hidden="true">↓</span></a><a href="/over-mij/">Over mij</a></div>' if not slug else ""
+    cta = '<div class="start"><a href="#onderwerpen">Bekijk de thema’s <span aria-hidden="true">↓</span></a><a href="/over-mij/">Mijn verhaal</a></div>' if not slug else ""
     if slug=='fromu':
         cta='<div class="start">'+link('https://open.spotify.com/track/'+tracks[0][1],'Luister naar Alles In Mij','play')+link('#releases','Alle nummers','more')+'</div>'
     if slug=='mifamiribuku':
-        cta='<div class="start">'+link('/familiekring/','Naar Familiekring','btn')+link('#bijdragen','Verhaal delen','more')+'</div>'
+        cta='<div class="start">'+link(ARCHIVE+'/','Open het openbare archief','archive-link')+link('/familiekring/','Naar Familiekring','btn')+link('#bijdragen','Verhaal delen','more')+'</div>'
     if slug=='familiekring':
         cta='<div class="start">'+link(FAMILY,'Open Familiekring','btn')+link('#hulp','Hulp bij inloggen','more')+'</div>'
     if slug=='maatschappij':
@@ -65,7 +65,7 @@ def wrap(label,body,slug,title,tag,lead,redirect=None,noindex=False):
 {schema}
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="stylesheet" href="{asset("platform.css")}"><link rel="icon" href="/assets/fv.svg" type="image/svg+xml">
-</head><body data-page="{slug or 'home'}"><a class="skip" href="#inhoud">Direct naar de inhoud</a>
+{'<link rel="stylesheet" href="./reflectie.css">' + chr(10) if slug=='mifamiribuku' else ''}</head><body data-page="{slug or 'home'}"><a class="skip" href="#inhoud">Direct naar de inhoud</a>
 <header><div class="bar wrap"><a class="brand" href="/"><img class="brand-portrait" src="/assets/fabian-vroom-portret.webp" width="38" height="38" alt=""> Fabian Vroom</a><button class="menu" type="button" aria-expanded="false" aria-controls="links" hidden>Menu</button><nav id="links" aria-label="Hoofdnavigatie">{nav}</nav></div></header><script src="{asset("menu.js")}"></script>
 <main id="inhoud" tabindex="-1"><section class="hero"><div class="hero-inner wrap{' sub' if slug and not hero_art else ''}"><div><p class="eyebrow">{escape(tag)}</p><h1>{escape(title)}</h1><p>{escape(lead)}</p>{roles}{cta}</div>{hero_art}</div></section>{section}</main>
 <footer class="bottom" id="contact"><div class="wrap"><p><strong>Fabian Vroom</strong><br>Paramaribo • Amsterdam</p><p><a href="/contact/">Contact en samenwerking</a></p></div></footer>
@@ -73,20 +73,19 @@ def wrap(label,body,slug,title,tag,lead,redirect=None,noindex=False):
 ''',encoding='utf-8')
 def grid(cards):return '<div class="grid">'+''.join(cards)+'</div>'
 opening='<div class="grid themes" aria-label="Vier hoofdthema’s">'+''.join([
-card('FROMU','Muziek','Muziek schrijven is mijn hobby. Ik schrijf over geloof, liefde en de plekken die ik thuis noem.','/fromu/','Luister naar FROMU','♫',''),
-card('Mi Famiri Buku','Wi Rutu, Wi Tori','Ik zoek uit waar onze familie vandaan komt en leg vast wat anders verloren kan gaan.','/mifamiribuku/','Ontdek Mi Famiri Buku','✦','green'),
-card('Familiekring','Verbonden door familie','Voor familie: bekijk de stamboom en de profielen waarvoor je toegang hebt.','/familiekring/','Naar Familiekring','◎','sand'),
-card('Maatschappij','Amsterdam Zuidoost','Lees waar ik me als stadsdeelcommissielid in Zuidoost voor inzet en bekijk het campagnearchief.','/maatschappij/','Mijn werk in Zuidoost','+','')])+'</div>'
-wrap('Paramaribo en Amsterdam','<section id="onderwerpen" aria-labelledby="werelden"><div class="intro"><p class="eyebrow">Muziek, familie en Zuidoost</p><h2 id="werelden">Wat mij bezighoudt</h2><p>Geboren in Paramaribo, thuis in Amsterdam Zuidoost. Hier lees je wat ik schrijf, hoe ik onze familiegeschiedenis onderzoek en waar ik me in mijn buurt voor inzet.</p></div>'+opening+'</section>' , '', 'Fabian Vroom','PARAMARIBO • AMSTERDAM','Mijn roots. Mijn verhaal. Mijn bijdrage.')
+card('FROMU','Muziek','Onder de naam FROMU schrijf ik liedjes over geloof, liefde en heimwee naar Suriname.','/fromu/','Luister naar FROMU','♫',''),
+card('Mi Famiri Buku','Wi Rutu, Wi Tori','Wie waren de mensen achter de namen in onze stamboom? Lees de familieverhalen en bekijk het openbare archief.','/mifamiribuku/','Ontdek Mi Famiri Buku','✦','green'),
+card('Familiekring','Besloten voor familie','Log in om de stamboom en de familieprofielen te bekijken die met jou zijn gedeeld.','/familiekring/','Naar Familiekring','◎','sand'),
+card('Maatschappij','Amsterdam Zuidoost','Wat speelt er in jouw buurt? Lees wat ik in de stadsdeelcommissie doe voor wonen, onderwijs en veiligheid.','/maatschappij/','Mijn inzet voor Zuidoost','+','')])+'</div>'
+wrap('Paramaribo en Amsterdam','<section id="onderwerpen" aria-labelledby="werelden"><div class="intro"><p class="eyebrow">Muziek, familie en Zuidoost</p><h2 id="werelden">Wat mij bezighoudt</h2><p>Ik ben geboren in Paramaribo en woon in Amsterdam Zuidoost. Beide plekken komen terug in mijn muziek en in de verhalen die ik aan mijn zoon wil doorgeven.</p></div>'+opening+'</section>' , '', 'Fabian Vroom','PARAMARIBO • AMSTERDAM','Mijn roots. Mijn verhaal. Mijn bijdrage.')
 wrap('Over mij','''<div class="about bio"><section class="reading">
-<h2>Mijn gezin en mijn roots</h2>
-<p>Ik ben geboren in Paramaribo. Sinds 2002 woon ik in Nederland. Mijn thuis is Amsterdam Zuidoost. Mijn partner en mijn zoon zijn een belangrijk deel van mijn leven.</p>
-<p>Ik verdiep me in mijn Surinaamse roots. Waar woonden mijn voorouders? Hoe zag hun dagelijks leven eruit? Met <a href="/mifamiribuku/">Mi Famiri Buku</a> leg ik onze familiegeschiedenis vast. Zo kan ik mijn zoon later de verhalen achter de namen in onze stamboom vertellen.</p>
-<h2>Onderweg door Amsterdam</h2>
-<p>Ik werk als trambestuurder bij GVB in Amsterdam. In Zuidoost, waar ik zelf woon, ben ik namens BIJ1 lid van de stadsdeelcommissie.</p>
-<h2>In mijn vrije tijd</h2>
-<p>Elke week speel ik basketbal met vrienden. Het spel en de tijd die we samen doorbrengen zijn me allebei dierbaar.</p>
-<p>Muziek schrijven is mijn hobby. Soms probeer ik in een paar regels te vangen hoe het voelt om hier thuis te zijn en tegelijk naar Suriname te verlangen. Onder de naam <a href="/fromu/">FROMU</a> deel ik wat ik schrijf.</p></section>
+<h2>Tussen Paramaribo en Zuidoost</h2>
+<p>Ik ben geboren in Paramaribo en kwam in september 2002 naar Nederland. Nu woon ik met mijn gezin in Amsterdam Zuidoost. Dat is mijn thuis, maar het verlangen naar Suriname is nooit verdwenen. Daarover schreef ik <em>Een Dosis Suriname</em>. Onder de naam <a href="/fromu/">FROMU</a> deel ik mijn muziek. Schrijven doe ik voor mijn plezier. En elke week speel ik basketbal met vrienden.</p>
+<h2>Een eigen plek is niet vanzelfsprekend</h2>
+<p>In 2010 raakte ik mijn woning kwijt. Twee jaar lang sliep ik op banken bij anderen. Als het in de stadsdeelcommissie over wonen en bestaanszekerheid gaat, denk ik ook aan die tijd. Ik weet uit eigen ervaring hoe snel je de zekerheid van een eigen plek kunt verliezen.</p>
+<p>Als trambestuurder bij GVB zie ik Amsterdam door de ogen van reizigers. Ik zie waar het goed gaat en waar mensen vastlopen. Die blik neem ik mee naar mijn werk als stadsdeelcommissielid namens BIJ1 in Zuidoost. Als ik een plan lees, wil ik weten: wie heeft hier straks iets aan, en wie nog steeds niet?</p>
+<h2>De verhalen achter de namen</h2>
+<p>Met <a href="/mifamiribuku/">Mi Famiri Buku</a> zoek ik uit waar mijn familie vandaan komt. Een naam in een stamboom zegt nog weinig over iemands leven. Juist die verhalen wil ik bewaren, zodat ik ze later aan mijn zoon kan vertellen.</p></section>
 <aside class="card" data-tone="sand"><p class="eyebrow">Mijn tijdlijn</p><h2>Van daar naar hier</h2>
 <ol class="timeline"><li><strong>1979 · Paramaribo</strong>Geboren in Suriname.</li><li><strong>2002 · Nederland</strong>Ik verhuis naar Nederland.</li><li><strong>2026 · Zuidoost</strong>Ik word lid van de stadsdeelcommissie.</li></ol><a class="action" href="/maatschappij/">Mijn werk in Zuidoost</a></aside></div>''','over-mij','Over mij','Paramaribo • Amsterdam','Trambestuurder bij GVB, familieman en stadsdeelcommissielid in Amsterdam Zuidoost.')
 tracks=[
@@ -111,6 +110,21 @@ heritage='''<div class="heritage-stack">
     <p>In het boek staan verhalen naast stamboomschema’s en bronverwijzingen. Zo kun je lezen over familieleden én zelf terugvinden waar een gegeven vandaan komt. De volledige familieversie staat niet openbaar.</p>
     <a class="action" href="/contact/#erfgoed-contact">Vraag naar het familieboek</a>
   </aside>
+</section>
+<section class="heritage-reflection" aria-labelledby="meer-dan-een-familienaam">
+  <div class="heritage-reflection__body">
+    <h2 id="meer-dan-een-familienaam">Meer dan een familienaam</h2>
+    <p class="heritage-reflection__lead"><strong>Een andere achternaam sluit bloedverwantschap niet uit, en dezelfde achternaam bewijst bloedverwantschap niet.</strong></p>
+    <p>Dezelfde achternaam in de Surinaamse slaventijd of bij de emancipatie van 1863 is geen bewijs van biologische verwantschap.</p>
+    <p>Door de geschiedenis van slavernij, kolonisatie en migratie dragen wij namen die niet altijd rechtstreeks onze biologische verwantschap weerspiegelen.</p>
+    <p>Dat maakt onze familienamen niet minder waardevol. Onze voorouders hebben deze namen gedragen, er betekenis aan gegeven en doorgegeven aan volgende generaties.</p>
+    <p class="heritage-reflection__thought"><strong>Een familienaam vertelt een deel van onze geschiedenis, maar niet het volledige verhaal van onze afkomst.</strong></p>
+    <p>Met Mi Famiri Buku zoek ik daarom verder dan namen alleen. Ik zoek naar de mensen achter die namen. Naar hun levens, hun verhalen, hun verbondenheid en hun nalatenschap.</p>
+    <p>Ik wil ontdekken wat de geschiedenis heeft vastgelegd, maar ook terugvinden wat door de geschiedenis verloren is gegaan.</p>
+    <p>Want onze identiteit begint niet bij een achternaam en eindigt daar ook niet.</p>
+    <p class="heritage-reflection__motto"><span lang="srn">Wi Rutu, Wi Tori</span> — Onze wortels, ons verhaal.</p>
+    <p class="heritage-reflection__signature">— Fabian Vroom</p>
+  </div>
 </section>
 <section class="reading" aria-labelledby="bronnen">
   <p class="eyebrow">Genealogisch onderzoek</p>
