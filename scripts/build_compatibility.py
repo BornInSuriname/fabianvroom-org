@@ -6,7 +6,7 @@ for route in ('','over-mij','fromu','mifamiribuku','familiekring','maatschappij'
  f=root/route/'index.html'; s=f.read_text()
  pre='../' if route else './'
  s=re.sub(r'(href|src)="/(?!/)', lambda m: m[1]+'="'+pre,s)
- if route=='contact':
+ if route=='contact' and 'studio.css' not in s:
   # Remove legacy copies before adding one shortcut above the contact options.
   old='<p class="wrap">Zoek je het contact over het familiearchief? <a href="#erfgoed-contact">Naar contact over Mi Famiri Buku</a>.</p>'
   shortcut='<p><a href="#erfgoed-contact">Een familieverhaal of correctie doorgeven</a></p>'

@@ -1,12 +1,18 @@
-# Fabian Vroom — persoonlijk platform 3.0
+# Fabian Vroom — Twee steden en FROMU
 
 Zeven statische routes voor het persoonlijke platform. Geen tracking, externe lettertypen, contactdatabase of privéfamiliegegevens. De twee familiepagina's verwijzen naar hun gescheiden diensten; het besloten platform is geen deel van deze repository.
 
+## Beheer
+
+Bewerk de bron in `scripts/templates/`. De kop en voet zijn gedeeld. De vormgeving staat in `assets/studio.css`, de menubediening in `assets/navigation.js`. De lettertypen zijn lokaal opgenomen met de licenties in `assets/fonts-OFL.txt`. De illustraties zijn speciaal voor de site gegenereerd. Het portret op de muziekpagina meet 1086 × 1448 pixels.
+
+Herstelpunt vóór de restyling is `9cb0575a799bc0af4648463968b509312958cb49`. Draai bij problemen alleen de nieuwe publicatiecommit terug en controleer de routes opnieuw.
+
 ## Bouwen en testen
 
-`python3 scripts/build-platform.py` genereert de pagina's, sitemap en robots.txt. `python3 -m http.server 8768` serveert de site lokaal. De zeven hoofdpagina’s werken zonder JavaScript. Oude archieflinks gebruiken een kleine, begrensde doorverwijzing met een handmatige uitwijklink. Lokale kwaliteitscontrole: `python3 scripts/check-platform.py` (Python Playwright en Chromium).
+`python3 scripts/build-platform.py` genereert zeven pagina’s op basis van `scripts/templates`. Bij nieuwe routes ook sitemap.xml en robots.txt controleren. `python3 -m http.server 8768` serveert de site lokaal. De zeven hoofdpagina’s werken zonder JavaScript. Oude archieflinks gebruiken een kleine, begrensde doorverwijzing met een handmatige uitwijklink. Lokale kwaliteitscontrole: `python3 scripts/check-platform.py` (Python Playwright en Chromium).
 
-Productie: https://fabianvroom.org via GitHub Pages op `release/fabianvroom-org-2.0`, met Cloudflare als DNS-beheer. Digital Identity 3.0 wijzigt geen DNS, domeinverificatie of authenticatie. Herstel een inhoudsroluit met een revert van de release-merge, of herstel de exacte broninhoud vanaf `checkpoint/digital-identity-3-prelaunch` (e8ff2c1). Behoud CNAME, de Pages-publicatiebron, HTTPS en de gekoppelde diensten.
+Productie: https://fabianvroom.org via GitHub Pages op `release/fabianvroom-org-2.0`, met Cloudflare als DNS-beheer. Deze versie wijzigt geen DNS, domeinverificatie of authenticatie. Herstel een inhoudsroluit met een revert van de release-merge, of herstel de exacte broninhoud vanaf `checkpoint/digital-identity-3-prelaunch` (e8ff2c1). Behoud CNAME, de Pages-publicatiebron, HTTPS en de gekoppelde diensten.
 
 Voor deze editie: `python3 scripts/build-platform.py && python3 scripts/build_compatibility.py .`. Test met `AXE_PATH=/pad/naar/axe.min.js CHROMIUM=/pad/naar/chromium python3 scripts/check-platform.py` en `CHROMIUM=/pad/naar/chromium python3 scripts/check_compatibility.py`. De persoonlijke pagina’s lekken geen stamboomgegevens en laden geen embeds, trackers of lettertypen van derden. Het verhaal bij Een Dosis Suriname is door Fabian zelf geschreven.
 

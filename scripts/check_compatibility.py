@@ -15,7 +15,7 @@ with sync_playwright() as pw:
    if file.is_dir():file=file/'index.html'
    status=200
    if not file.exists():file=ROOT/'404.html';status=404
-   ext={'.js':'application/javascript','.html':'text/html','.css':'text/css','.svg':'image/svg+xml','.webp':'image/webp'}
+   ext={'.js':'application/javascript','.html':'text/html','.css':'text/css','.svg':'image/svg+xml','.webp':'image/webp','.woff2':'font/woff2'}
    r.fulfill(status=status,content_type=ext[file.suffix],body=file.read_bytes())
   c.route('**/*',serve)
   p=c.new_page()
@@ -29,7 +29,7 @@ with sync_playwright() as pw:
   p.goto('https://'+host+prefix+'/')
   p.get_by_role('navigation',name='Hoofdnavigatie').get_by_role('link',name='FROMU',exact=True).click()
   assert p.url=='https://'+host+prefix+'/fromu/'
-  assert p.locator('h1').inner_text()=='FROMU'
-  assert p.evaluate("getComputedStyle(document.body).backgroundColor")=='rgb(21, 23, 24)'
+  assert p.locator('h1').inner_text()=='FROMU.'
+  assert p.evaluate("getComputedStyle(document.body).backgroundColor")=='rgb(13, 13, 12)'
   c.close()
  print('14 checks geslaagd: vijf archiefroutes, een 404 en navigatie+CSS op apex en GitHub-prefix.')
