@@ -41,7 +41,7 @@ h1 em{display:block;color:var(--hot);font-weight:400}
 .topics{border-top:1px solid var(--line);padding:36px 0 52px}
 .tag{gap:12px;color:var(--hot);margin-bottom:20px}
 .tag:before{content:'';width:30px;height:2px;background:currentColor}
-.items{display:grid;grid-template-columns:repeat(4,1fr)}
+.items{display:grid;grid-template-columns:repeat(3,1fr)}
 .item{align-items:flex-start;flex-direction:column;gap:14px;position:relative;padding:0 24px;border-left:1px solid var(--line)}
 .item:first-child{border:0;padding-left:0}
 .item>.symbol{width:40px;height:40px;stroke-width:1.25;color:var(--hot)}

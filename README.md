@@ -1,6 +1,6 @@
-# Fabian Vroom — Twee steden en FROMU
+# Fabian Vroom · Stamboom
 
-Zeven statische routes voor het persoonlijke platform. Geen tracking, externe lettertypen, contactdatabase of privéfamiliegegevens. De twee familiepagina's verwijzen naar hun gescheiden diensten; het besloten platform is geen deel van deze repository.
+De zes pagina’s hebben één gedeelde ingang voor de familiegeschiedenis op /stamboom/. De twee eerdere adressen verwijzen naar deze ingang. De openbare waaier leest alleen historie.js. Neem hier nooit een volledige export of privéatlas op. De aanmelding en toegang tot afgeschermde gegevens blijven bij de afzonderlijke familiedienst. Herstel de voorgaande website zo nodig met een revert van de stamboomwijziging. Herstelpunt 31890675b1b1f9d7c9ffc33824757c307bd29269.
 
 ## Beheer
 

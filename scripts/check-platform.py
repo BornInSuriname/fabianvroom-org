@@ -1,11 +1,11 @@
-"""Browser checks for the seven public routes. No external actions or sign-ins."""
+"""Browser checks for the six public routes. No external actions or sign-ins."""
 import os, threading, functools, json
 from pathlib import Path
 from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
 from playwright.sync_api import sync_playwright
 from urllib.parse import urlsplit
 root=Path(__file__).resolve().parents[1]
-routes=['/','/over-mij/','/fromu/','/mifamiribuku/','/familiekring/','/maatschappij/','/contact/']
+routes=['/','/over-mij/','/fromu/','/stamboom/','/maatschappij/','/contact/']
 live=os.environ.get('LIVE')=='1'
 origin='https://fabianvroom.org'
 class Quiet(SimpleHTTPRequestHandler):
@@ -38,7 +38,7 @@ with sync_playwright() as pw:
    assert p.evaluate('document.fonts.check("17px DM Sans")')
    assert p.locator('header nav').is_visible()==(width>1040)
    assert p.evaluate("!document.getAnimations().length")
-   if ix in (3,4,5,6):
+   if ix in (4,5):
     assert p.evaluate('getComputedStyle(document.querySelector(".panel"),"::before").backgroundImage.includes("verhalen.webp")')
    if os.getenv('CAPTURE') and width in (390,1440):
     p.screenshot(path=os.environ['CAPTURE']+'/'+str(width)+'-'+str(ix)+'.png',full_page=True)
@@ -52,7 +52,7 @@ with sync_playwright() as pw:
     p.keyboard.press('Escape');assert m.evaluate('e=>e===document.activeElement') and not n.is_visible()
     m.click();p.mouse.click(4,170);assert not n.is_visible()
    if ix==0:
-    assert p.locator('.item').count()==4
+    assert p.locator('.item').count()==3
     for icon in p.locator('.item .symbol').all():
      assert icon.evaluate('e=>{e.scrollIntoView({block:"center"});let r=e.getBoundingClientRect();return document.elementFromPoint(r.x+5,r.y+5).closest("a")===e.closest("a")}')
    if ix==1:assert 'In 2010 raakte ik mijn woning kwijt' in p.locator('main').inner_text()
@@ -62,11 +62,11 @@ with sync_playwright() as pw:
     for service in ('open.spotify.com/track','youtube.com/watch'):
      assert p.locator('.release-grid a[href*="'+service+'"]').count()==4
    if ix==3:
-    assert p.locator('.start a').first.get_attribute('href')=='https://mifamiribuku.fabianvroom.org/'
+    assert p.locator('.start a').first.get_attribute('href')=='https://familiekring.fabianvroom.org/'
     assert p.locator('#meer-dan-een-familienaam').is_visible() and p.locator('.heritage-sources a').count()==3
     assert p.locator('#bijdragen a').get_attribute('href')=='../contact/#erfgoed-contact'
-   if ix==4:assert p.locator('.start a').first.get_attribute('href')=='https://familiekring.fabianvroom.org/'
-   if ix==6:
+    assert p.frame_locator('iframe').locator('#wheel image').count()==1
+   if ix==5:
     for area in ['#algemeen-contact','#erfgoed-contact']:
      assert p.locator(area+' a.btn').evaluate_all('a=>a.map(e=>e.href)')==['https://wa.me/31619299232','mailto:fabianvroom@outlook.com']
    for s in p.locator('summary').all():
