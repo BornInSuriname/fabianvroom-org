@@ -1,0 +1,17 @@
+#maatschappij .start a[href="#buurtbericht"]::after{content:"↓"}
+#maatschappij .zo-blok{margin-top:clamp(36px,6vw,82px)}
+#maatschappij .zo-dossier{display:grid;grid-template-columns: minmax(190px,29%) minmax(0,1fr);gap:clamp(20px,4vw,70px);border-top:1px solid var(--line);margin-top:30px;padding-top:30px}
+#maatschappij .zo-dossier h3,#maatschappij #agenda h3{font:400 clamp(24px,2.4vw,38px)/1.16 var(--title);letter-spacing:-.03em;margin:0 0 15px;max-width:29ch}
+#maatschappij .zo-dossier .eyebrow{margin-bottom:5px}
+#maatschappij .zo-dossier time{display:block;font-size:16px}
+#maatschappij .zo-dossier span{display:inline-block;padding:6px 12px;border-radius:20px;margin-top:12px;background:#e2ebdb;font-size:14px;font-weight:700}
+#maatschappij .zo-dossier details{margin-bottom:8px}
+#maatschappij #agenda{border-block:1px solid var(--line);padding-block:36px}
+#maatschappij #agenda,#maatschappij #buurtbericht{gap:clamp(28px,6vw,85px)}
+#maatschappij #buurtbericht{padding:clamp(20px,4vw,55px);background:#e2ebdb;border-radius:12px;overflow-wrap:anywhere}
+#maatschappij #zo-concept label{font-weight:bold;display:block;margin-bottom:4px}
+#maatschappij #zo-concept :is(input,textarea){display:block;font:400 16px/1.5 var(--face);width:100%;margin-bottom:16px;resize:vertical;border-radius:8px;border:1px solid #6d8078;background:#fffdf6;padding:11px 12px;color:var(--ink)}
+#maatschappij #zo-concept button{display:inline-flex;font:700 15px/1.4 var(--face);min-height:44px;align-items:center;text-decoration:underline;cursor:pointer}
+#maatschappij #zo-concept #zo-open{background:var(--ink);color:var(--bg);padding:12px 19px;border-radius:44px;text-decoration:none}
+#maatschappij #zo-status:not(:empty){font-size:15px;margin-top:14px}
+@media(max-width:800px){#maatschappij .zo-dossier,#maatschappij .grid{grid-template-columns:1fr}#maatschappij .zo-dossier time{display:inline;margin-right:12px}#maatschappij .zo-dossier span{margin-top:3px}#maatschappij h1{overflow-wrap:anywhere}}

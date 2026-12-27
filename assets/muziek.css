@@ -1,0 +1,42 @@
+#fromu .spelerinfo{display:block;color:#dbd8d0;font-size:14px;max-width:38ch;margin-top:12px}
+#fromu [hidden]{display:none!important}
+#fromu .play:after,#fromu a[data-luister]:after{content:"▷";padding-left:9px}
+#fromu .filterrow,#fromu .regelm{display:flex;align-items:end;gap:14px}
+#fromu .regelm{justify-content:space-between;align-items:center;margin-bottom:12px}
+#fromu .filterrow label{min-width:0;flex:1;font-size:14px;font-weight:bold}
+#fromu :is(input,select,button){display:block;font:400 16px/1.35 "DM Sans",sans-serif;background:#1a1a19;color:#fff;border:1px solid #878781;border-radius:4px;padding:12px;min-height:48px}
+#fromu :is(input,select){margin-top:5px;width:100%;color-scheme:dark}
+#fromu input::placeholder{color:#c1bfb6}
+#fromu button{color:var(--hot);cursor:pointer;font-weight:bold}
+#fromu button:disabled{color:#aaa;cursor:default;border-color:#575755}
+#fromu .tracklijst{margin-top:36px}
+#fromu .tracklijst article{border-top:1px solid #565451}
+#fromu .tracklijst article:last-child{border-bottom:1px solid #565451}
+#fromu .tracklijst a{display:grid;grid-template-columns:1fr auto auto;gap:28px;align-items:center;text-decoration:none;padding:17px 4px;line-height:1.35}
+#fromu .tracklijst a:is(:hover,:focus-visible) h3{text-decoration:underline;text-underline-offset:4px}
+#fromu .tracklijst h3{font:700 clamp(17px,1.5vw,24px)/1.32 "DM Sans",sans-serif;margin:0 0 3px;color:#fcf9f0}
+#fromu .tracklijst span,#fromu #lijststatus{font-size:14px;color:#cdcbc5}
+#fromu #lijststatus{margin:14px 0 18px}
+#fromu .tracklijst strong{color:var(--hot);font-size:15px}
+#fromu .tracklijst .duur{font-variant-numeric:tabular-nums}
+#fromu #speler{scroll-margin:20px;padding:20px 0 28px;border-top:1px solid var(--line)}
+#fromu #speelvak iframe{width:100%;border:0;display:block;margin-bottom:12px}
+#fromu #speeltitel{font:700 21px/1.2 "DM Sans",sans-serif;letter-spacing:normal}
+#fromu #spotifyapp{color:var(--hot);font-weight:bold;text-decoration:underline}
+#fromu #sluitspeler{flex:none}
+#fromu .buttons+.grid{margin-top:18px}
+#fromu #video,#fromu #dosis,#fromu #releases{scroll-margin-top:22px}
+#fromu :is(.buttons a,.action):hover{text-decoration:underline}
+@media(max-width:740px){
+ #fromu .filterrow{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:end}
+ #fromu .filterrow label:first-child{grid-column:1/-1}
+ #fromu .tracklijst a{grid-template-columns:1fr auto;gap:3px 12px}
+ #fromu .tracklijst a div{grid-row:span 2}
+ #fromu .tracklijst a :is(.duur,strong){text-align:right;font-size:13px}
+ #fromu .release-grid{gap:20px 15px}
+ #fromu .release-grid .buttons{gap:0 12px}
+ #fromu .release-grid a{font-size:14px}
+ #fromu #sluitspeler{font-size:14px;padding:10px}
+ #fromu #speeltitel{font-size:18px}
+ #fromu .copy>.spelerinfo{font-size:13px}
+}
