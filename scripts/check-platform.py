@@ -65,7 +65,10 @@ with sync_playwright() as pw:
     assert p.frame_locator('iframe').locator('#wheel image').count()==1
    if ix==4:assert p.locator('#zo-open').is_visible()
    if ix==6:assert p.locator('.journal article').count()==4
-   if ix==7:assert not p.locator('#venster iframe').count()
+   if ix==7:
+    assert not p.locator('iframe,input[type=file]').count()
+    assert p.locator('#inloggen').get_attribute('href').startswith('https://script.google.com/macros/s/')
+    assert p.locator('#inloggen').is_visible()
    if ix==5:
     for area in ['#algemeen-contact','#erfgoed-contact']:
      assert p.locator(area+' a.btn').evaluate_all('a=>a.map(e=>e.href)')==['https://wa.me/31619299232','mailto:fabianvroom@outlook.com']

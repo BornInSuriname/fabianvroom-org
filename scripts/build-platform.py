@@ -20,7 +20,7 @@ def page(slug):
    title=re.search(pattern,(templates/(source+'.html')).read_text(),re.S)[1]
    main=main.replace('@@'+token+'@@',title)
  theme='dark' if slug=='fromu' else 'light'
- module={'maatschappij':'zuidoost','fromu':'muziek','toegang':'toegang'}.get(slug)
+ module={'maatschappij':'zuidoost','fromu':'muziek'}.get(slug)
  for css in ['studio','vijf']+([module] if module in ['muziek','zuidoost'] else []):
   head+=f'<link rel="stylesheet" href="{version("assets/"+css+".css")}">\n'
  if module:head+=f'<script defer src="{version("assets/"+module+".js")}"></script>\n'
