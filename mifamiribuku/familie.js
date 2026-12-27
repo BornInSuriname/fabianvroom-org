@@ -1,3 +1,4 @@
+geschiedenis.then(all=>{if(!all)return;
 'use strict';
 (() => {
 if(typeof all==='undefined'||typeof archiefTitels==='undefined'){
@@ -27,7 +28,7 @@ const routes={start:'Start',stamboom:'Stamboom',verhalen:'Verhalen',tijdlijn:'Ti
 const sides={V:'Vaderzijde',M:'Moederzijde'};
 const branchNames=['Vroom','Hasselbaïnk','Daniels','Sibelo'], kinNames=['Opa Brecht','Oma Marie','Opa Paul','Oma Lygia'];
 const line=k=>{while(k>7)k=Math.floor(k/2);return k;};
-const people=all.filter(p=>p.status);
+const people=all.filter(p=>p.status),pubIndex=new Map(people.map((v,i)=>[v,i]));
 const by={},unique=arr=>[...new Set(arr)];
 const records=people.map((p,j)=>{
  p.a.forEach(k=>by[k]=j);
@@ -45,7 +46,7 @@ const references=unique(people.flatMap(p=>p.links)).filter(url=>/^https:\/\/(ser
 const gens=Math.floor(Math.log2(Math.max(...Object.keys(by))))+1;
 const dates=p=>p.d||p.z?[p.b||'?',p.d||'†'].join(' – '):p.b?'Geb. '+p.b:'Datum onbekend';
 const initial=p=>p.n.trim().split(/\s+/).filter((v,i,a)=>i===0||i===a.length-1).map(s=>s[0]).join('').toUpperCase();
-const avatar=j=>`<span class="avatar tone${Math.max(0,line(people[j].a[0])-4)}">${html(initial(people[j]))}</span>`;
+const avatar=j=>`<span class="avatar tone${Math.max(0,line(people[j].a[0]||4)-4)}">${html(initial(people[j]))}</span>`;
 const row=(j,extra='')=>`<button class="linkrow" data-p="${j}">${avatar(j)}<span><b>${html(people[j].n)}</b><small>${html(extra||dates(people[j]))}</small></span>${ico('next')}</button>`;
 const input=(id,ph,val='')=>`<label class="field">${ico('search')}<input id="${id}" aria-label="${html(ph)}" placeholder="${html(ph)}" autocomplete="off" spellcheck="false" type="search" value="${html(val)}"></label>`;
 const select=(id,label,pairs,value='')=>`<select id="${id}" aria-label="${label}">${Object.entries(pairs).map(([v,t])=>`<option value="${html(v)}" ${v===value?'selected':''}>${html(t)}</option>`).join('')}</select>`;
@@ -105,17 +106,17 @@ function treeBody(){
   personResults();return;
  }
  if(view==='waaier'){
-  $('#tree').innerHTML=`<iframe class="fan" title="Historische waaier" src="../stamboom/waaier.html?v=1f8a312163" allowfullscreen></iframe><a class="read" href="../stamboom/waaier.html" target="_blank" rel="noopener noreferrer">${ico('expand')} Open in nieuw tabblad</a>`;
+  $('#tree').innerHTML=`<iframe class="fan" title="Historische waaier" src="../stamboom/waaier.html?v=bead604276" allowfullscreen></iframe><a class="read" href="../stamboom/waaier.html" target="_blank" rel="noopener noreferrer">${ico('expand')} Open in nieuw tabblad</a>`;
   return;
  }
  function node(k){
-  if(k===1)return '<div class="node"><span class="avatar"><img src="../stamboom/fabian.webp" alt=""></span><span class="name">Fabian Vroom</span><small>Startpunt</small></div>';
+  if(k===1)return '<div class="node"><span class="name">Startpunt</span><small>Privé</small></div>';
   const j=by[k],p=people[j];
   if(!p)return '<div class="gap">'+(k===3?'Moederzijde · privé':'Geen openbaar profiel')+'</div>';
   return `<button class="node tone${Math.max(0,line(k)-4)}" data-p="${j}">${avatar(j)}<span class="name">${html(p.n)}</span><small>${html(dates(p))}</small><small class="proof">${html(p.status)}</small></button>`;
  }
  const pairs=[2*center,2*center+1].map((k,i)=>`<section class="wing"><h3>${center===1?(i?'Moederzijde':'Vaderzijde'):'Ouderlijn '+(i+1)}</h3><div class="ancestors">${node(k*2)}${node(k*2+1)}</div><div class="parent">${node(k)}</div></section>`).join('');
- $('#tree').innerHTML=`<div class="board"><div class="wings">${pairs}</div><div class="self">${node(center)}</div></div><div class="bar after"><p>De oudste generatie staat bovenaan. Een vermelding bewijst op zichzelf geen biologische band.</p>${center!==1?'<button class="read" data-center="1">Terug naar Fabian</button>':'<a class="read" href="#verhalen">Lees ons verhaal '+ico('next')+'</a>'}</div>`;
+ $('#tree').innerHTML=`<div class="board"><div class="wings">${pairs}</div><div class="self">${node(center)}</div></div><div class="bar after"><p>De oudste generatie staat bovenaan. Een vermelding bewijst op zichzelf geen biologische band.</p>${center!==1?'<button class="read" data-center="1">Terug naar het begin</button>':'<a class="read" href="#verhalen">Lees ons verhaal '+ico('next')+'</a>'}</div>`;
 }
 function personResults(){
  const q=$('#query').value,s=$('#side').value;
@@ -208,7 +209,7 @@ function panelContent(type,id,q){
  if(type==='branch'){
   const i=id-4,group=records.filter(r=>r.branches.includes(id)).sort((a,b)=>Math.min(...people[a.j].a)-Math.min(...people[b.j].a));
   return `<div class="intro tone${i}"><span class="tag">${i<2?'Vaderzijde':'Moederzijde'}</span><h2>${branchNames[i]}</h2><p>${kinNames[i]}</p><span class="flower"></span></div>
-  ${row(by[id])}<div class="actions"><button data-center="${id}" class="btn">${ico('tree')}Volg deze tak</button></div>
+  ${by[id]==null?'':row(by[id])}<div class="actions"><button data-center="${id}" class="btn">${ico('tree')}Volg deze tak</button></div>
   <h3>Verder terug in de tijd</h3><p class="muted">De familielijn bevat ook mogelijke verwanten. Bekijk per profiel wat er bekend is.</p>${group.filter(r=>r.j!==by[id]).map(r=>row(r.j,dates(people[r.j])+' · '+people[r.j].status)).join('')}`;
  }
  if(type==='profile'){
@@ -219,9 +220,10 @@ function panelContent(type,id,q){
   };
   return `<div class="identity">${avatar(id)}<div><div class="tag">${records[id].label}</div><h2>${html(p.n)}</h2></div></div>
   <dl>${[['Geboorte',[p.b,p.bp].filter(Boolean).join(' · ')],['Overlijden',[p.d,p.dp].filter(Boolean).join(' · ')],['Vermelding',p.status]].map(([k,v])=>v?`<dt>${k}</dt><dd>${html(v)}</dd>`:'').join('')}</dl>
-  <button class="btn" data-center="${p.a[0]}">${ico('tree')}Zet centraal in de stamboom</button>
+  <button ${p.a.length?'':'hidden'} class="btn" data-center="${p.a[0]}">${ico('tree')}Zet centraal in de stamboom</button>
   ${group('Vorige generatie',p.a.flatMap(n=>[n*2,n*2+1]))}
   ${group('Volgende generatie',p.a.map(n=>Math.floor(n/2)))}
+  ${p.rel.filter(([t,m])=>!p.a.some(n=>[n*2,n*2+1,n>>1].some(q=>by[q]===pubIndex.get(all[m])))).map(([t,m])=>row(pubIndex.get(all[m]),t)).join('')}
   ${links?'<h3>Archiefstukken</h3>'+links:''}
   <p class="muted">Een vermelding bewijst op zichzelf geen biologische band.</p>`;
  }
@@ -322,3 +324,5 @@ $('#lock').insertAdjacentHTML('afterbegin',ico('lock'));
 $('#shut').innerHTML=ico('close');
 render();
 })();
+
+});

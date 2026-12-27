@@ -6,16 +6,16 @@
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#fcfaf4">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; frame-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://script.google.com https://script.googleusercontent.com; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Mi Famiri Buku · Familieatlas van Suriname</title>
 <link rel="icon" type="image/svg+xml" href="boom.svg">
 <link rel="preload" href="Fraunces-400-normal.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="letters.css">
 <link rel="stylesheet" href="boek.css">
 <link rel="stylesheet" href="familie.css">
-<script defer src="../stamboom/historie.js?v=65f9ce87ba"></script>
+<script defer src="../stamboom/historie.js?v=eef7806f13"></script>
 <script defer src="../stamboom/bronnen.js?v=db88c2672e"></script>
-<script defer src="familie.js"></script>
+<script defer src="familie.js?v=8f69603772"></script>
 </head>
 <body>
 <a class="skip" href="#inhoud">Ga naar de inhoud</a>
@@ -29,7 +29,11 @@
 </div>
 
 </div></header>
-<main id="inhoud" tabindex="-1"><noscript>Schakel JavaScript in voor de interactieve familieatlas. <a href="../stamboom/">Lees het familieverhaal</a>.</noscript></main>
+<main id="inhoud" tabindex="-1"><section class="hero"><div class="land"><img fetchpriority="high" src="oever.webp" alt="Illustratie van een kano en houten huizen tussen palmen aan een Surinaamse rivier"></div>
+ <div class="wrap"><div class="eyebrow">Wi rutu, wi tori</div>
+ <h1>Mi Famiri <em>Buku</em></h1>
+ <p>Van Coronie tot Paramaribo. Ontdek de mensen en verhalen achter onze Surinaamse stamboom.</p>
+ <div id="laad"></div></div></section><noscript>Schakel JavaScript in voor de interactieve familieatlas. <a href="../stamboom/">Lees het familieverhaal</a>.</noscript></main>
 <footer><div class="wrap"><a class="brand" href="#start"><img width="34" height="34" src="boom.svg" alt="">Mi Famiri Buku</a><a href="../">FabianVroom.org</a><a href="../contact/#erfgoed-contact">Deel een correctie</a><a id="lock" href="../toegang/">Inloggen voor familie</a></div></footer>
 <dialog id="panel" aria-labelledby="modalName"><div class="dhead"><button id="prev" hidden>Terug</button><span id="modalName"></span><button aria-label="Sluiten" id="shut">×</button></div><div id="body" tabindex="-1"></div></dialog>
 </body></html>

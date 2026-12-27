@@ -1,3 +1,4 @@
+geschiedenis.then(all=>{if(!all)return;
 ;(()=>{
 const portret='fabian.webp',esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''),stamp=v=>[v.b,v.d].filter(Boolean).join(' – '),displayName=j=>esc(all[j].n)+'<small>'+esc(stamp(all[j]))+'</small>',choice=(n,t)=>'<option value="'+n+'">'+t+'</option>'
 const el=id=>document.getElementById(id),sky=el('sky'),field=el('field'),wheel=el('wheel'),sheet=el('sheetx'),hint=el('hint'),home=all.findIndex(v=>v.a.includes(1)),by={},defaultDepth=()=>innerWidth<600?2:innerWidth<960?3:4;
@@ -14,14 +15,14 @@ function close(){if(sheet.open)sheet.close();hint.hidden=true;view=null;historyS
 sheet.addEventListener('cancel',()=>close())
 sheet.addEventListener('click',e=>{if(e.target===sheet){let r=sheet.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)close()}})
 function link(u){return '<a class="line" rel="noopener noreferrer" target="_blank" href="'+esc(u)+'">'+esc(archiefTitels[u])+' ↗</a>'}
-const family=k=>k===1?'Fabian Vroom':k===2?'Vaderzijde':k===3?'Moederzijde':['Opa Brecht','Oma Marie','Opa Paul','Oma Lygia'][Math.floor(k/2**(Math.floor(Math.log2(k))-2))-4]
+const family=k=>k===1?'Startpunt':k===2?'Vaderzijde':k===3?'Moederzijde':['Opa Brecht','Oma Marie','Opa Paul','Oma Lygia'][Math.floor(k/2**(Math.floor(Math.log2(k))-2))-4]
 function show(j,restore=false){
  if(!restore&&view)historyStack.push({...view,scroll:sheet.scrollTop})
  view={type:'person',j}
  const v=all[j],k=v.a[0],links=(v.links||[]).map(link).join('')
  const group=(title,nums)=>{const a=[...new Set(nums.map(n=>by[n]).filter(m=>m!=null))];return a.length?'<h3>'+title+'</h3>'+a.map(person).join(''):''}
  const g=Math.floor(Math.log2(k))
- panel(!g?'Startpunt':g+' generatie'+(g===1?'':'s')+' terug','<h2>'+esc(v.n)+'</h2>'+(g>1?'<p>'+[...new Set(v.a.map(x=>(x.toString(2)[1]==='0'?'Vaderzijde':'Moederzijde')+' · '+family(x)))].join('<br>')+'</p>':'')+(v.status?'<small>'+esc(v.status)+'</small>':g?'<p>Geen openbare persoonsgegevens op deze plaats.</p>':'<img width="90" height="90" class="photo" src="fabian.webp" alt="Fabian Vroom">')+[['Geboren',v.b,v.bp],['Overleden',v.d,v.dp]].map(([l,...xs])=>xs.some(Boolean)?'<p>'+l+' · '+esc(xs.filter(Boolean).join(' · '))+'</p>':'').join('')+group('Vorige generatie',v.a.flatMap(n=>[n*2,n*2+1]))+group('Volgende generatie',v.a.map(n=>n>>1))+(links?'<h3>Archiefstukken</h3><p>Een bron kan ook een mogelijke naamgenoot noemen. Open een stuk om de vermelding te vergelijken.</p>'+links:''))
+ panel(!k?'Familielid':!g?'Startpunt':g+' generatie'+(g===1?'':'s')+' terug','<h2>'+esc(v.n)+'</h2>'+(g>1?'<p>'+[...new Set(v.a.map(x=>(x.toString(2)[1]==='0'?'Vaderzijde':'Moederzijde')+' · '+family(x)))].join('<br>')+'</p>':'')+(v.status?'<small>'+esc(v.status)+'</small>':g?'<p>Geen openbare persoonsgegevens op deze plaats.</p>':'<p>Persoonsgegevens blijven privé.</p>')+[['Geboren',v.b,v.bp],['Overleden',v.d,v.dp]].map(([l,...xs])=>xs.some(Boolean)?'<p>'+l+' · '+esc(xs.filter(Boolean).join(' · '))+'</p>':'').join('')+group('Vorige generatie',v.a.flatMap(n=>[n*2,n*2+1]))+group('Volgende generatie',v.a.map(n=>n>>1))+(v.rel||[]).filter(([t,m])=>!v.a.some(n=>[n*2,n*2+1,n>>1].some(q=>by[q]===m))).map(([t,m])=>'<h3>'+esc(t)+'</h3>'+person(m)).join('')+(links?'<h3>Archiefstukken</h3><p>Een bron kan ook een mogelijke naamgenoot noemen. Open een stuk om de vermelding te vergelijken.</p>'+links:''))
 }
 const areas=['Nickerie','Coronie','Paramaribo','Commewijne']
 function mapView(entries,region){
@@ -65,14 +66,14 @@ function fan(){
  let start=a;kids.forEach((c,i)=>{let end=kids.length===1?b:i?b:a+(b-a)*(g<2?.5:.22+.56*c.w/n.w);arc(c,start,end,g===0?(c.k===2?'#d9cebb':'#d6cccb'):g===1?['#dbcebb','#bfe0be','#b8d4e2','#e1bebe'][c.k-4]:color);start=end})
  }
  arc(root,-1.79,1.79,'')
- wheel.innerHTML=items.join('')+'<g role="button" tabindex="0" aria-label="Fabian Vroom" data-j="'+focus+'"><circle r="49" fill="#fff" stroke="#deded3"/>'+(focus===home?'<defs><clipPath id="fvFoto"><circle r="47"/></clipPath></defs><image x="-47" y="-47" width="94" height="94" href="'+portret+'" clip-path="url(#fvFoto)" aria-label="Fabian Vroom"/>':'<text text-anchor="middle" y="12" font-family="Fraunces" font-size="35">'+esc(initials(all[focus]))+'</text>')+'</g>'
+ wheel.innerHTML=items.join('')+'<g role="button" tabindex="0" aria-label="Startpunt" data-j="'+focus+'"><circle r="49" fill="#fff" stroke="#deded3"/>'+'<text text-anchor="middle" y="6" font-family="Fraunces" font-size="17">Start</text></g>' 
  for(const t of wheel.querySelectorAll('text')){let m=Math.max(...Array.from(t.children,v=>v.getComputedTextLength()));if(m>99)t.setAttribute('font-size',Number(t.getAttribute('font-size'))*99/m)}
  el('keyx').hidden=!prec;el('keyx').querySelectorAll('button').forEach(b=>{b.classList.toggle('on',sideX===b.dataset.side);b.setAttribute('aria-pressed',String(sideX===b.dataset.side))})
  let bbox=wheel.getBBox()
  fit=Math.min(2.3,(innerWidth-(wide?42:16))/bbox.width,(ht-10)/bbox.height);z=fit
  x=innerWidth/2-(bbox.x+bbox.width/2)*z;y=(wide?73:108)+ht/2-(bbox.y+bbox.height/2)*z
  el('depthx').value=depth;place()
- el('families').innerHTML=[4,5,6,7].filter(k=>!sideX||((k<6)===(sideX==='V'))).map(k=>button(['Opa Brecht','Oma Marie','Opa Paul','Oma Lygia'][k-4],'data-j="'+by[k]+'" title="'+esc(all[by[k]].n)+'"','lineage c'+k)).join('')
+ el('families').innerHTML=[4,5,6,7].filter(k=>all[by[k]]?.status&&(!sideX||((k<6)===(sideX==='V')))).map(k=>button(['Opa Brecht','Oma Marie','Opa Paul','Oma Lygia'][k-4],'data-j="'+by[k]+'" title="'+esc(all[by[k]].n)+'"','lineage c'+k)).join('')
  
 }
 let fingers=new Map(),dist=()=>{let [a,b]=[...fingers.values()];return Math.hypot(a.x-b.x,a.y-b.y)},moved=0
@@ -117,3 +118,5 @@ window.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&sheet.open){e.preventDefault();close();return}if(['Enter',' '].includes(e.key)&&e.target.matches('g[data-j]')){e.preventDefault();show(+e.target.dataset.j)}})
 window.addEventListener('resize',()=>{if(!sheet.open)fan()});fan();document.fonts.ready.then(fan)
 })()
+
+});
