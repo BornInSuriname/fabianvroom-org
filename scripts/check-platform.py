@@ -1,11 +1,11 @@
-"""Browser checks for the eight routes. No external actions or sign-ins."""
+"""Browser checks for the nine routes. No external actions or sign-ins."""
 import os, threading, functools, json
 from pathlib import Path
 from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
 from playwright.sync_api import sync_playwright
 from urllib.parse import urlsplit
 root=Path(__file__).resolve().parents[1]
-routes=['/','/over-mij/','/fromu/','/stamboom/','/maatschappij/','/contact/','/verhalen/','/toegang/']
+routes=['/','/over-mij/','/fromu/','/stamboom/','/maatschappij/','/contact/','/verhalen/','/toegang/','/beheer/']
 live=os.environ.get('LIVE')=='1'
 origin='https://fabianvroom.org'
 class Quiet(SimpleHTTPRequestHandler):
@@ -69,6 +69,11 @@ with sync_playwright() as pw:
     assert not p.locator('iframe,input[type=file]').count()
     assert p.locator('#inloggen').get_attribute('href').startswith('https://script.google.com/macros/s/')
     assert p.locator('#inloggen').is_visible()
+    assert p.locator('a[href="../beheer/"]').is_visible()
+   if ix==8:
+    assert not p.locator('iframe,input').count()
+    assert p.locator('#beheer-open').is_visible()
+    assert p.locator('#beheer-open').get_attribute('href').startswith('https://script.google.com/macros/s/')
    if ix==5:
     for area in ['#algemeen-contact','#erfgoed-contact']:
      assert p.locator(area+' a.btn').evaluate_all('a=>a.map(e=>e.href)')==['https://wa.me/31619299232','mailto:fabianvroom@outlook.com']

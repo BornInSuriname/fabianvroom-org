@@ -3,7 +3,7 @@ from pathlib import Path
 import hashlib,re
 root=Path(__file__).resolve().parents[1]
 templates=root/'scripts/templates'
-routes=('home','over-mij','fromu','stamboom','maatschappij','contact','verhalen','toegang')
+routes=('home','over-mij','fromu','stamboom','maatschappij','contact','verhalen','toegang','beheer')
 def version(file):
  return '/'+file+'?v='+hashlib.sha256((root/file).read_bytes()).hexdigest()[:10]
 def page(slug):
@@ -12,7 +12,7 @@ def page(slug):
  prefix='../' if route else './'
  header=(templates/'header.html').read_text()
  if route=='':header=header.replace('<a href="/">Home','<a aria-current="page" href="/">Home')
- else:header=header.replace('href="'+('/stamboom/' if slug=='toegang' else url)+'"','aria-current="page" href="'+('/stamboom/' if slug=='toegang' else url)+'"',1)
+ else:header=header.replace('href="'+('/stamboom/' if slug in ('toegang','beheer') else url)+'"','aria-current="page" href="'+('/stamboom/' if slug in ('toegang','beheer') else url)+'"',1)
  footer=(templates/'footer.html').read_text()
  head,main=(templates/(slug+'.html')).read_text().split('<!-- page -->')
  if slug=='home':
@@ -41,4 +41,4 @@ for alias,dest in [('mifamiribuku','stamboom'),('familiekring','toegang')]:
  folder=root/alias
  folder.mkdir(exist_ok=True)
  (folder/'index.html').write_text(f'<!doctype html><html lang="nl"><meta charset="utf-8"><title>Stamboom | Fabian Vroom</title><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta http-equiv="refresh" content="0;url=../{dest}/"><a href="../{dest}/">Naar de stamboom</a></html>')
-(root/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>https://fabianvroom.org/'+('' if s=='home' else s+'/')+'</loc></url>' for s in routes if s!='toegang')+'</urlset>')
+(root/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>https://fabianvroom.org/'+('' if s=='home' else s+'/')+'</loc></url>' for s in routes if s not in ('toegang','beheer'))+'</urlset>')
