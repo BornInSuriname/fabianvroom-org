@@ -29,9 +29,15 @@ jobs:
               if not ok:
                   raise SystemExit(label)
 
+          # Bij een bewuste migratie van een ingang moeten pagina, sjabloon en controlewaarde samen veranderen.
+          entrances = {
+              'toegang': ('inloggen', '278924fb1c55250093a1b252e8bb62202a4285912d801a17d05e3391aa5cd773'),
+              'beheer': ('beheer-open', '14218a5e595ab1a3e2857c52099c9b1c321d4447f54a92413241b3f040bc8d74'),
+          }
           class Page(HTMLParser):
               def __init__(self):
                   super().__init__()
+                  self.entrances = []
                   self.meta, self.rules, self.links, self.inline = {}, {}, [], None
 
               def handle_starttag(self, tag, attrs):
@@ -53,6 +59,9 @@ jobs:
                                   self.rules[name] = fields[1:]
                   if tag == 'a':
                       self.links.append(a.get('href',''))
+                      if a.get('id') in {value[0] for value in entrances.values()}:
+                          require('noreferrer' in a.get('rel','').lower().split(), 'Verwijzend adres')
+                          self.entrances.append((a['id'],hashlib.sha256(a.get('href','').encode()).hexdigest()))
                   if tag == 'script' and a.get('type','').lower() != 'application/ld+json':
                       require(self.rules, 'Script voor beveiligingsbeleid')
                       if 'src' in a:
@@ -78,7 +87,8 @@ jobs:
           protected = {'familiekring/index.html','toegang/index.html','beheer/index.html'}
           require({'index.html', *protected} <= {p.as_posix() for p in pages}, 'Ingang ontbreekt')
           require(Path('CNAME').read_text().strip() == 'fabianvroom.org' and Path('.nojekyll').is_file(), 'Publicatiebron')
-          for path in pages:
+          templates = {Path('scripts/templates') / (name+'.html'): name for name in entrances}
+          for path in pages + list(templates):
               require(not path.is_symlink(), 'Onverwachte verwijzing')
               page = Page()
               page.feed(path.read_text(encoding='utf-8'))
@@ -89,7 +99,10 @@ jobs:
               require(not {'script-src-elem','script-src-attr'} & rules.keys() and
                       all(v == "'self'" or re.fullmatch("'sha256-[a-zA-Z0-9+/]{43}='",v)
                           for v in rules.get('script-src',[])), 'Scriptbeleid')
-              if path.as_posix() in protected:
+              key = templates.get(path) or (path.parent.name if path.name == 'index.html' else '')
+              if key in entrances:
+                  require(page.entrances == [entrances[key]], 'Onverwachte bestemming van de toegangslink')
+              if path.as_posix() in protected or path in templates:
                   require('noindex' in page.meta.get('robots','').lower() and
                           page.meta.get('referrer') == 'no-referrer', 'Privacy-instelling')
                   if path.as_posix() == 'familiekring/index.html':
