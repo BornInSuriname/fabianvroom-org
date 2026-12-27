@@ -37,7 +37,8 @@ def page(slug):
  (root/route).mkdir(exist_ok=True)
  (root/route/'index.html').write_text(html,encoding='utf-8')
 for slug in routes:page(slug)
-for alias,dest in [('mifamiribuku','stamboom'),('familiekring','toegang')]:
+# Mi Famiri Buku heeft een eigen startpagina. Laat die bij het bouwen intact.
+for alias,dest in [('familiekring','toegang')]:
  folder=root/alias
  folder.mkdir(exist_ok=True)
  (folder/'index.html').write_text(f'<!doctype html><html lang="nl"><meta charset="utf-8"><title>Stamboom | Fabian Vroom</title><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta http-equiv="refresh" content="0;url=../{dest}/"><a href="../{dest}/">Naar de stamboom</a></html>')
