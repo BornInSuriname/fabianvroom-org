@@ -20,9 +20,13 @@ function show(j,restore=false){
  if(!restore&&view)historyStack.push({...view,scroll:sheet.scrollTop})
  view={type:'person',j}
  const v=all[j],k=v.a[0],links=(v.links||[]).map(link).join('')
- const group=(title,nums)=>{const a=[...new Set(nums.map(n=>by[n]).filter(m=>m!=null))];return a.length?'<h3>'+title+'</h3>'+a.map(person).join(''):''}
+ const relation=m=>{
+  const note=bewijsVoorBand(v,all[m]);
+  return person(m)+(note?'<p data-evidence="scotland">'+esc(note)+'</p>':'')
+ }
+ const group=(title,nums)=>{const a=[...new Set(nums.map(n=>by[n]).filter(m=>m!=null))];return a.length?'<h3>'+title+'</h3>'+a.map(relation).join(''):''}
  const g=Math.floor(Math.log2(k))
- panel(!k?'Familielid':!g?'Startpunt':g+' generatie'+(g===1?'':'s')+' terug','<h2>'+esc(v.n)+'</h2>'+(g>1?'<p>'+[...new Set(v.a.map(x=>(x.toString(2)[1]==='0'?'Vaderzijde':'Moederzijde')+' · '+family(x)))].join('<br>')+'</p>':'')+(v.status?'<small>'+esc(v.status)+'</small>':g?'<p>Geen openbare persoonsgegevens op deze plaats.</p>':'<p>Persoonsgegevens blijven privé.</p>')+[['Geboren',v.b,v.bp],['Overleden',v.d,v.dp]].map(([l,...xs])=>xs.some(Boolean)?'<p>'+l+' · '+esc(xs.filter(Boolean).join(' · '))+'</p>':'').join('')+group('Vorige generatie',v.a.flatMap(n=>[n*2,n*2+1]))+group('Volgende generatie',v.a.map(n=>n>>1))+(v.rel||[]).filter(([t,m])=>!v.a.some(n=>[n*2,n*2+1,n>>1].some(q=>by[q]===m))).map(([t,m])=>'<h3>'+esc(t)+'</h3>'+person(m)).join('')+(links?'<h3>Archiefstukken</h3><p>Een bron kan ook een mogelijke naamgenoot noemen. Open een stuk om de vermelding te vergelijken.</p>'+links:''))
+ panel(!k?'Familielid':!g?'Startpunt':g+' generatie'+(g===1?'':'s')+' terug','<h2>'+esc(v.n)+'</h2>'+(g>1?'<p>'+[...new Set(v.a.map(x=>(x.toString(2)[1]==='0'?'Vaderzijde':'Moederzijde')+' · '+family(x)))].join('<br>')+'</p>':'')+(v.status?'<small>'+esc(v.status)+'</small>'+(schotsePlaats(v)?'<p><strong>Schotse tak. Deze familiebanden zijn onzeker en nog te controleren.</strong></p>':''):g?'<p>Geen openbare persoonsgegevens op deze plaats.</p>':'<p>Persoonsgegevens blijven privé.</p>')+[['Geboren',v.b,v.bp],['Overleden',v.d,v.dp]].map(([l,...xs])=>xs.some(Boolean)?'<p>'+l+' · '+esc(xs.filter(Boolean).join(' · '))+'</p>':'').join('')+group('Vorige generatie',v.a.flatMap(n=>[n*2,n*2+1]))+group('Volgende generatie',v.a.map(n=>n>>1))+(v.rel||[]).filter(([t,m])=>!v.a.some(n=>[n*2,n*2+1,n>>1].some(q=>by[q]===m))).map(([t,m])=>'<h3>'+esc(t)+'</h3>'+relation(m)).join('')+(links?'<h3>Archiefstukken</h3><p>Een bron kan ook een mogelijke naamgenoot noemen. Open een stuk om de vermelding te vergelijken.</p>'+links:''))
 }
 const areas=['Nickerie','Coronie','Paramaribo','Commewijne']
 function mapView(entries,region){

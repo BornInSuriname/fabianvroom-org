@@ -106,7 +106,7 @@ function treeBody(){
   personResults();return;
  }
  if(view==='waaier'){
-  $('#tree').innerHTML=`<iframe class="fan" title="Historische waaier" src="../stamboom/waaier.html?v=bead604276" allowfullscreen></iframe><a class="read" href="../stamboom/waaier.html" target="_blank" rel="noopener noreferrer">${ico('expand')} Open in nieuw tabblad</a>`;
+  $('#tree').innerHTML=`<iframe class="fan" title="Historische waaier" src="../stamboom/waaier.html?v=4e73a04d86" allowfullscreen></iframe><a class="read" href="../stamboom/waaier.html" target="_blank" rel="noopener noreferrer">${ico('expand')} Open in nieuw tabblad</a>`;
   return;
  }
  function node(k){
@@ -214,16 +214,21 @@ function panelContent(type,id,q){
  }
  if(type==='profile'){
   const p=people[id],links=references.map((r,i)=>r.ids.includes(id)?refRow(i):'').join('');
+  const relation=(j,label)=>{
+   const note=bewijsVoorBand(p,people[j]);
+   return row(j,label)+(note?'<p data-evidence="scotland">'+html(note)+'</p>':'');
+  };
   const group=(title,keys)=>{
    const ids=unique(keys.map(k=>by[k]).filter(j=>j!=null));
-   return ids.length?`<h3>${title}</h3>${ids.map(j=>row(j)).join('')}`:'';
+   return ids.length?`<h3>${title}</h3>${ids.map(j=>relation(j)).join('')}`:'';
   };
   return `<div class="identity">${avatar(id)}<div><div class="tag">${records[id].label}</div><h2>${html(p.n)}</h2></div></div>
+  ${schotsePlaats(p)?'<p><strong>Schotse tak. Deze familiebanden zijn onzeker en nog te controleren.</strong></p>':''}
   <dl>${[['Geboorte',[p.b,p.bp].filter(Boolean).join(' · ')],['Overlijden',[p.d,p.dp].filter(Boolean).join(' · ')],['Vermelding',p.status]].map(([k,v])=>v?`<dt>${k}</dt><dd>${html(v)}</dd>`:'').join('')}</dl>
   <button ${p.a.length?'':'hidden'} class="btn" data-center="${p.a[0]}">${ico('tree')}Zet centraal in de stamboom</button>
   ${group('Vorige generatie',p.a.flatMap(n=>[n*2,n*2+1]))}
   ${group('Volgende generatie',p.a.map(n=>Math.floor(n/2)))}
-  ${p.rel.filter(([t,m])=>!p.a.some(n=>[n*2,n*2+1,n>>1].some(q=>by[q]===pubIndex.get(all[m])))).map(([t,m])=>row(pubIndex.get(all[m]),t)).join('')}
+  ${p.rel.filter(([t,m])=>!p.a.some(n=>[n*2,n*2+1,n>>1].some(q=>by[q]===pubIndex.get(all[m])))).map(([t,m])=>relation(pubIndex.get(all[m]),t)).join('')}
   ${links?'<h3>Archiefstukken</h3>'+links:''}
   <p class="muted">Een vermelding bewijst op zichzelf geen biologische band.</p>`;
  }
