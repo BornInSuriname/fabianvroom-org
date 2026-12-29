@@ -28,3 +28,26 @@
   window.location.href=uri
  }
 })()
+
+;(() => {
+  const planned = document.getElementById('zo-gepland')
+  const archive = document.getElementById('zo-eerder')
+  if (!planned || !archive) return
+  // De hele vergaderdag blijft de link bovenaan staan, ook buiten de Nederlandse tijdzone.
+  const day = new Intl.DateTimeFormat('sv-SE', {
+    timeZone:'Europe/Amsterdam', year:'numeric', month:'2-digit', day:'2-digit'
+  })
+  function updateDates() {
+    const today = day.format(new Date())
+    for (const meeting of [...planned.children]) {
+      const date = meeting.querySelector('time')?.dateTime.slice(0,10)
+      if (date && date < today) archive.prepend(meeting)
+    }
+    planned.hidden = planned.childElementCount === 0
+  }
+  updateDates()
+  window.addEventListener('pageshow', updateDates)
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) updateDates()
+  })
+})()
