@@ -19,12 +19,12 @@
    return
   }
   const lines=['Beste Fabian,',place&&'Plek in Zuidoost · '+place,notice,idea&&'Mijn idee · '+idea,'Met vriendelijke groet,']
-  const uri='mailto:fabian@bij1.org?subject=Buurtsignaal%20Zuidoost&body='+encodeURIComponent(lines.filter(Boolean).join('\r\n\r\n'))
+  const uri='mailto:f.vroom@amsterdam.nl?subject=Buurtsignaal%20Zuidoost&body='+encodeURIComponent(lines.filter(Boolean).join('\r\n\r\n'))
   if(uri.length>1900){
-   status.textContent='Het bericht is te lang voor een maillink. Kort je tekst in of kopieer hem naar een mail aan fabian@bij1.org.'
+   status.textContent='Het bericht is te lang voor een maillink. Kort je tekst in of kopieer hem naar een mail aan f.vroom@amsterdam.nl.'
    return
   }
-  status.textContent='Geen mailapp geopend? Kopieer je tekst dan naar een mail aan fabian@bij1.org.'
+  status.textContent='Geen mailapp geopend? Kopieer je tekst dan naar een mail aan f.vroom@amsterdam.nl.'
   window.location.href=uri
  }
 })()
