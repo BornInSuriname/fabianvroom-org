@@ -24,6 +24,8 @@ def page(slug):
  for css in ['studio','vijf']+([module] if module in ['muziek','zuidoost'] else []):
   head+=f'<link rel="stylesheet" href="{version("assets/"+css+".css")}">\n'
  if module:head+=f'<script defer src="{version("assets/"+module+".js")}"></script>\n'
+ if slug=='over-mij':
+  head+=f'<link rel="stylesheet" href="{version("assets/over-mij.css")}">\n'
  if slug=='stamboom':
   head=head.replace('/stamboom/boom.css',version('stamboom/boom.css'))
   main=main.replace('/stamboom/waaier.html',version('stamboom/waaier.html'))
