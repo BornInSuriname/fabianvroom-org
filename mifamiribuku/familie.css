@@ -15,3 +15,81 @@ figcaption a{text-decoration:underline;text-underline-offset:.2em}
 @media(max-width:740px){.family-info{padding-block:2rem 3rem}.family-info p{font-size:1rem}.district{padding:.32rem .5rem}.mast{width:calc(100% - 2rem)}.wing .parent .gap{min-height:155px}.toegang{font-size:.84rem;padding:.4rem .64rem;gap:.28rem}.mast .brand{font-size:clamp(1.02rem,4.55vw,1.42rem);gap:.3rem}.tools{gap:.3rem}}
 @media(max-width:418px){.toegang svg{display:none}.toegang{min-height:36px}.mast .brand img{width:33px;height:33px}.tools{gap:.15rem}.mast{gap:.15rem}}
 @media(max-width:359px){.mast{width:calc(100% - 1.15rem)}.mast .brand{font-size:.98rem}.mast .brand img{width:28px;height:28px}.toegang{padding-inline:.4rem}.regions button{padding-inline:.4rem}.district{font-size:.7rem;padding:.3rem}.seg button{padding-inline:.65rem}}
+
+/* De webversie van het familie-embleem hoort alleen in de bovenbalk. */
+.mast .brand img{width:60px;height:60px;flex:none;object-fit:contain}
+@media(max-width:1260px){
+ .mast .brand img{width:52px;height:52px}
+ #search{justify-content:center;min-width:44px}
+}
+@media(max-width:1010px){
+ #burger{width:44px}
+}
+@media(max-width:740px){
+ .mast{width:94%;gap:2px}
+ .mast .brand img{width:clamp(39px,11.3vw,50px);height:auto}
+ .mast .brand{gap:6px;font-size:clamp(1rem,4.7vw,1.36rem)}
+ .mast .tools{gap:3px}
+ .mast .toegang{min-height:40px}
+}
+@media(max-width:374px){
+ .mast{width:96%;gap:0}
+ .mast .tools{gap:0}
+ .mast .brand{font-size:.96rem;gap:4px}
+ .mast .brand img{width:clamp(34px,10.8vw,40px)}
+ .mast .toegang{font-size:.8rem;padding-inline:.46rem}
+}
+@media(max-width:330px){
+ .mast .brand{white-space:normal;line-height:1.04}
+}
+
+/* Dezelfde opening tijdens het laden en bij het terugkeren naar Start. */
+.hero.portret{background:linear-gradient(96deg,#f4e7d7 40%,#faf2e2 76%,#fbf5e8);border-bottom:1px solid #2b2c1f24}
+.portret .wrap{
+ display:grid;grid-template-columns:45% minmax(0,1fr);column-gap:5%;
+ grid-template-areas:"beeld titel" "beeld uitleg";min-height:0;padding:0;
+ width:min(88%,1276px);align-items:center
+}
+.portret .kop-titel{grid-area:titel;align-self:end;padding-top:3rem}
+.portret .kop-tekst{grid-area:uitleg;align-self:start;padding:1.36rem 0 3.25rem}
+.portret h1{font-size:clamp(3.1rem,6.6vw,6.05rem);line-height:1.05;letter-spacing:-.065em;margin:1.2rem 0 0}
+.portret p{max-width:41ch;font-size:clamp(1.06rem,1.46vw,1.31rem);line-height:1.55}
+.portret .kop-beeld{
+ grid-area:beeld;justify-self:center;display:block;width:min(100%,476px);height:auto;
+ mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)
+}
+.portret .stats>*{min-height:36px}
+@media(min-width:741px) and (max-width:1080px){
+ .portret .wrap{width:94%;column-gap:3%;grid-template-columns:44% minmax(0,1fr)}
+ .portret .kop-titel{padding-top:2rem}
+ .portret .kop-tekst{padding-bottom:2rem}
+ .portret .actions{gap:.5rem}
+ .portret .btn{font-size:.88rem;padding:.65rem .82rem;min-height:46px;gap:.45rem}
+ .portret .stats{margin-top:1.4rem}
+ .portret .stats>*+*{margin-left:.78rem;padding-left:.78rem}
+ .portret .stats>*{font-size:.84rem}
+ .portret .stats svg{display:none}
+}
+@media(max-width:740px){
+ .hero.portret{background:linear-gradient(#fbf4e9,#f4e7d7 15%,#f4e7d7 74%,#fbf4e9)}
+ .portret .wrap{display:flex;align-items:center;width:100%;padding:1.6rem 5% 2rem;text-align:center}
+ .portret .kop-titel,.portret .kop-tekst{padding:0;align-self:center;width:100%}
+ .portret .eyebrow{justify-content:center;font-size:.7rem;gap:10px}
+ .portret .eyebrow:before,.portret .eyebrow:after{content:'';display:block;width:24px;height:1.5px;background:var(--gold)}
+ .portret h1{font-size:clamp(2.2rem,12.3vw,4.2rem);line-height:1.08;margin:.5rem 0 .65rem}
+ .portret .kop-beeld{
+   width:min(70vw,305px);
+   mask-image:linear-gradient(transparent,#000 3%,#000 94%,transparent),linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);
+   mask-composite:intersect
+ }
+ .portret p{font-size:1rem;line-height:1.45;max-width:39ch;margin:.8rem auto 0;text-wrap:balance}
+ .portret .actions,.portret .stats{justify-content:center;flex-wrap:wrap}
+ .portret .stats{margin-top:1rem}
+ .portret .actions{margin-top:1.15rem}
+ .portret .actions .btn{flex:none;padding:.75rem 1rem;min-height:46px;font-size:.93rem;white-space:normal}
+ .portret .btn svg{display:block;width:18px;height:18px}
+}
+@media(max-width:499px){
+ .portret .actions{max-width:340px;margin-inline:auto;gap:.55rem}
+ .portret .actions .btn{width:100%}
+}

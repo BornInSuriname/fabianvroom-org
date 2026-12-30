@@ -58,15 +58,15 @@ const family=(i)=>`<button class="family tone${i}" data-branch="${i+4}"><span cl
 let active='start', familySide='', center=1, view='boom', place='';
 const login=`<a href="../toegang/" class="btn">${ico('lock')}Inloggen voor familie</a>`;
 const familyInfo=`<section class="wrap family-info"><div><h2>De volledige familieatlas</h2><p>Hier zie je alleen de openbare stamboom. Sta je op de toegangslijst? Met je e-mailadres en een eenmalige code kun je alle profielen bekijken.</p></div>${login}</section>`;
+// Behoud het portret en de kop uit index.html bij laden en navigeren.
+const opening=main.querySelector('.hero');
 function start(){
- main.innerHTML=`<section class="hero"><div class="land"><img fetchpriority="high" src="oever.webp" alt="Illustratie van een kano en houten huizen tussen palmen aan een Surinaamse rivier"></div>
- <div class="wrap"><div class="eyebrow">Wi rutu, wi tori</div>
- <h1>Mi Famiri <em>Buku</em></h1>
- <p>Van Coronie tot Paramaribo. Ontdek de mensen en verhalen achter onze Surinaamse stamboom.</p>
+ main.replaceChildren(opening);
+ opening.querySelector('#laad').innerHTML=`
  <div class="actions"><a class="btn" href="#stamboom">${ico('tree')}Verken de stamboom</a><a class="btn soft" href="#verhalen">${ico('book')}Lees ons verhaal</a></div>
- <div class="stats"><button data-find>${ico('group')}<strong>${people.length}</strong> profielen</button><a href="#stamboom">${ico('tree')}<strong>${gens}</strong> generaties</a><a href="#archief">${ico('paper')}<strong>${references.length}</strong> bronnen</a></div></div></section>
- <section class="wrap families" aria-label="Onze familietakken"><div class="bar"><h2>Onze familietakken</h2>${seg({'':'Alle',V:'Vaderzijde',M:'Moederzijde'},familySide,'side','Familietakken filteren')}</div><div class="four" aria-live="polite"></div></section>
- ${familyInfo}`;
+ <div class="stats"><button data-find>${ico('group')}<strong>${people.length}</strong> profielen</button><a href="#stamboom">${ico('tree')}<strong>${gens}</strong> generaties</a><a href="#archief">${ico('paper')}<strong>${references.length}</strong> bronnen</a></div>`;
+ main.insertAdjacentHTML('beforeend',`<section class="wrap families" aria-label="Onze familietakken"><div class="bar"><h2>Onze familietakken</h2>${seg({'':'Alle',V:'Vaderzijde',M:'Moederzijde'},familySide,'side','Familietakken filteren')}</div><div class="four" aria-live="polite"></div></section>
+ ${familyInfo}`);
  showBranches();
 }
 function showBranches(){
