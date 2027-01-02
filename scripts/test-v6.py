@@ -25,7 +25,19 @@ DEMO = [
          rel=[], l={'ouder': []}, status='Bevestigd' if i else '')
     for i, a in enumerate(([1], [2], [3], [4], [5], [6], [7], [8, 12]))
 ]
-HISTORY = 'const geschiedenis=Promise.resolve(' + json.dumps(DEMO) + ');'
+# Keep the real display helpers. Substitute only the remote data loader.
+HELPERS, delimiter, _ = (ROOT / 'stamboom/historie.js').read_text(encoding='utf-8').partition('const geschiedenis=')
+assert delimiter and 'fetch(' not in HELPERS and 'schotsePlaats' in HELPERS and 'bewijsVoorBand' in HELPERS
+
+
+def synthetic_history(state):
+    rows = DEMO
+    if state.get('masked'):
+        rows = [{'a':[6], 'n':'Privé'} if p['a']==[6] else p for p in DEMO]
+    elif state.get('different'):
+        rows = [dict(p,n='Test 9') if p['n']=='Test 7' else p for p in DEMO]
+    return HELPERS + 'const geschiedenis=Promise.resolve(' + json.dumps(rows) + ');'
+
 def compact(obj):
     return json.dumps(obj, separators=(',', ':'))
 
@@ -330,6 +342,7 @@ def public_label(p, check, state, is_atlas):
     # A matched profile is the only source of the personal label.
     state['different']=False
     if is_atlas:
+        p.wait_for_load_state('networkidle')
         p.goto(p.url.split('#')[0]+'#start')
         label = p.locator('[data-branch="6"] .kin')
         expect(label).to_have_text('Opa Test')
@@ -340,6 +353,8 @@ def public_label(p, check, state, is_atlas):
         label.click()
         expect(frame.locator('#sheetx')).to_contain_text('Test 5')
         p.keyboard.press('Escape')
+    # Finish image and iframe loads before testing a new public selection.
+    p.wait_for_load_state('networkidle')
     state['masked']=True
     p.reload()
     if is_atlas:
@@ -348,6 +363,7 @@ def public_label(p, check, state, is_atlas):
     else:
         expect(frame.locator('#families button')).to_have_count(3)
         check(label.count()==0, 'fan-mask')
+    p.wait_for_load_state('networkidle')
 
 
 def run_case(context, base, path, width):
@@ -381,7 +397,7 @@ def run_case(context, base, path, width):
         if url.startswith(base + '/') and r.request.method == 'GET':
             if urlsplit(url).path == '/stamboom/historie.js':
                 state['history'] += 1
-                return r.fulfill(status=200, content_type='application/javascript', body=('const geschiedenis=Promise.resolve('+json.dumps([{'a':[6],'n':'Privé'} if p['a']==[6] else p for p in DEMO])+');') if state.get('masked') else HISTORY.replace('Test 7','Test 9') if state.get('different') else HISTORY)
+                return r.fulfill(status=200, content_type='application/javascript', body=synthetic_history(state))
             return r.continue_()
         if re.fullmatch(r'https://open[.]spotify[.]com/embed/track/[A-Za-z0-9]{22}', url):
             state['spotify'] += 1
