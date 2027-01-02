@@ -26,7 +26,7 @@ const paths={
 const ico=k=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${paths[k]}"/></svg>`;
 const routes={start:'Start',stamboom:'Stamboom',verhalen:'Verhalen',tijdlijn:'Tijdlijn',plaatsen:'Plaatsen',archief:'Archief'};
 const sides={V:'Vaderzijde',M:'Moederzijde'};
-const branchNames=['Vroom','Hasselbaïnk','Daniels','Sibelo'], kinNames=['Opa Brecht','Oma Marie','Opa Paul','Oma Lygia'];
+const branchNames=['Vroom','Hasselbaïnk','Daniels','Sibelo'], kinNames=['Opa Brecht','Oma Marie','Opa van moederskant','Oma Lygia'];
 const line=k=>{while(k>7)k=Math.floor(k/2);return k;};
 const people=all.filter(p=>p.status),pubIndex=new Map(people.map((v,i)=>[v,i]));
 const by={},unique=arr=>[...new Set(arr)];
@@ -112,7 +112,7 @@ function treeBody(){
   personResults();return;
  }
  if(view==='waaier'){
-  $('#tree').innerHTML=`<iframe id="atlas-waaier" class="fan" title="Historische waaier" src="../stamboom/waaier.html?v=7156db743b" allowfullscreen></iframe><a class="read" href="../stamboom/waaier.html" target="_blank" rel="noopener noreferrer">${ico('expand')} Open in nieuw tabblad</a>`;
+  $('#tree').innerHTML=`<iframe id="atlas-waaier" class="fan" title="Historische waaier" src="../stamboom/waaier.html?v=9b8d6546dc" allowfullscreen></iframe><a class="read" href="../stamboom/waaier.html" target="_blank" rel="noopener noreferrer">${ico('expand')} Open in nieuw tabblad</a>`;
   const frame=$('#atlas-waaier');
   const compare=async()=>{
    const code=await window.openbareLijstcode;

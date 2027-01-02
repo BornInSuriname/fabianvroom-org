@@ -15,7 +15,7 @@ function close(){if(sheet.open)sheet.close();hint.hidden=true;view=null;historyS
 sheet.addEventListener('cancel',()=>close())
 sheet.addEventListener('click',e=>{if(e.target===sheet){let r=sheet.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)close()}})
 function link(u){return '<a class="line" rel="noopener noreferrer" target="_blank" href="'+esc(u)+'">'+esc(archiefTitels[u])+' ↗</a>'}
-const family=k=>k===1?'Startpunt':k===2?'Vaderzijde':k===3?'Moederzijde':['Opa Brecht','Oma Marie','Opa Paul','Oma Lygia'][Math.floor(k/2**(Math.floor(Math.log2(k))-2))-4]
+const family=k=>k===1?'Startpunt':k===2?'Vaderzijde':k===3?'Moederzijde':['Opa Brecht','Oma Marie','Opa van moederskant','Oma Lygia'][Math.floor(k/2**(Math.floor(Math.log2(k))-2))-4]
 function show(j,restore=false){
  if(!restore&&view)historyStack.push({...view,scroll:sheet.scrollTop})
  view={type:'person',j}
@@ -77,7 +77,7 @@ function fan(){
  fit=Math.min(2.3,(innerWidth-(wide?42:16))/bbox.width,(ht-10)/bbox.height);z=fit
  x=innerWidth/2-(bbox.x+bbox.width/2)*z;y=(wide?73:108)+ht/2-(bbox.y+bbox.height/2)*z
  el('depthx').value=depth;place()
- el('families').innerHTML=[4,5,6,7].filter(k=>all[by[k]]?.status&&(!sideX||((k<6)===(sideX==='V')))).map(k=>button(['Opa Brecht','Oma Marie','Opa Paul','Oma Lygia'][k-4],'data-j="'+by[k]+'" title="'+esc(all[by[k]].n)+'"','lineage c'+k)).join('')
+ el('families').innerHTML=[4,5,6,7].filter(k=>all[by[k]]?.status&&(!sideX||((k<6)===(sideX==='V')))).map(k=>button(['Opa Brecht','Oma Marie','Opa van moederskant','Oma Lygia'][k-4],'data-j="'+by[k]+'" title="'+esc(all[by[k]].n)+'"','lineage c'+k)).join('')
  
 }
 let fingers=new Map(),dist=()=>{let [a,b]=[...fingers.values()];return Math.hypot(a.x-b.x,a.y-b.y)},moved=0
