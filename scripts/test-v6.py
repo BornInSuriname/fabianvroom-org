@@ -353,8 +353,14 @@ def public_label(p, check, state, is_atlas):
         label.click()
         expect(frame.locator('#sheetx')).to_contain_text('Test 5')
         p.keyboard.press('Escape')
-    # Finish image and iframe loads before testing a new public selection.
-    p.wait_for_load_state('networkidle')
+    # Verify the exact visible state before reloading. The accessibility
+    # audit can leave the frame's network-idle marker unset after a reload.
+    if is_atlas:
+        p.wait_for_load_state('networkidle')
+    else:
+        expect(frame.locator('#sheetx')).not_to_be_visible()
+        expect(frame.locator('#families button')).to_have_count(4)
+        expect(p.locator('#waaiercode')).to_contain_text(SAMPLE_CODE)
     state['masked']=True
     p.reload()
     if is_atlas:
@@ -363,7 +369,9 @@ def public_label(p, check, state, is_atlas):
     else:
         expect(frame.locator('#families button')).to_have_count(3)
         check(label.count()==0, 'fan-mask')
-    p.wait_for_load_state('networkidle')
+        expect(p.locator('#waaierstand')).to_contain_text('6 vermeldingen')
+    if is_atlas:
+        p.wait_for_load_state('networkidle')
 
 
 def run_case(context, base, path, width):
