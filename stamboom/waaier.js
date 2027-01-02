@@ -15,7 +15,11 @@ function close(){if(sheet.open)sheet.close();hint.hidden=true;view=null;historyS
 sheet.addEventListener('cancel',()=>close())
 sheet.addEventListener('click',e=>{if(e.target===sheet){let r=sheet.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)close()}})
 function link(u){return '<a class="line" rel="noopener noreferrer" target="_blank" href="'+esc(u)+'">'+esc(archiefTitels[u])+' ↗</a>'}
-const family=k=>k===1?'Startpunt':k===2?'Vaderzijde':k===3?'Moederzijde':['Opa Brecht','Oma Marie','Opa Paul','Oma Lygia'][Math.floor(k/2**(Math.floor(Math.log2(k))-2))-4]
+const maternalGrandfather=all.find(p=>p.status && p.a.includes(6))
+const firstName=String(maternalGrandfather?.n || '').trim().split(/\s+/)[0]
+const grandfatherLabel=firstName ? 'Opa '+firstName : 'Opa van moederskant'
+const kinNames=['Opa Brecht','Oma Marie',grandfatherLabel,'Oma Lygia']
+const family=k=>k===1?'Startpunt':k===2?'Vaderzijde':k===3?'Moederzijde':kinNames[Math.floor(k/2**(Math.floor(Math.log2(k))-2))-4]
 function show(j,restore=false){
  if(!restore&&view)historyStack.push({...view,scroll:sheet.scrollTop})
  view={type:'person',j}
@@ -26,7 +30,7 @@ function show(j,restore=false){
  }
  const group=(title,nums)=>{const a=[...new Set(nums.map(n=>by[n]).filter(m=>m!=null))];return a.length?'<h3>'+title+'</h3>'+a.map(relation).join(''):''}
  const g=Math.floor(Math.log2(k))
- panel(!k?'Familielid':!g?'Startpunt':g+' generatie'+(g===1?'':'s')+' terug','<h2>'+esc(v.n)+'</h2>'+(g>1?'<p>'+[...new Set(v.a.map(x=>(x.toString(2)[1]==='0'?'Vaderzijde':'Moederzijde')+' · '+family(x)))].join('<br>')+'</p>':'')+(v.status?'<small>'+esc(v.status)+'</small>'+(schotsePlaats(v)?'<p><strong>Schotse tak. Deze familiebanden zijn onzeker en nog te controleren.</strong></p>':''):g?'<p>Geen openbare persoonsgegevens op deze plaats.</p>':'<p>Persoonsgegevens blijven privé.</p>')+[['Geboren',v.b,v.bp],['Overleden',v.d,v.dp]].map(([l,...xs])=>xs.some(Boolean)?'<p>'+l+' · '+esc(xs.filter(Boolean).join(' · '))+'</p>':'').join('')+group('Vorige generatie',v.a.flatMap(n=>[n*2,n*2+1]))+group('Volgende generatie',v.a.map(n=>n>>1))+(v.rel||[]).filter(([t,m])=>!v.a.some(n=>[n*2,n*2+1,n>>1].some(q=>by[q]===m))).map(([t,m])=>'<h3>'+esc(t)+'</h3>'+relation(m)).join('')+(links?'<h3>Archiefstukken</h3><p>Een bron kan ook een mogelijke naamgenoot noemen. Open een stuk om de vermelding te vergelijken.</p>'+links:''))
+ panel(!k?'Familielid':!g?'Startpunt':g+' generatie'+(g===1?'':'s')+' terug','<h2>'+esc(v.n)+'</h2>'+(g>1?'<p>'+[...new Set(v.a.map(x=>(x.toString(2)[1]==='0'?'Vaderzijde':'Moederzijde')+' · '+esc(family(x))))].join('<br>')+'</p>':'')+(v.status?'<small>'+esc(v.status)+'</small>'+(schotsePlaats(v)?'<p><strong>Schotse tak. Deze familiebanden zijn onzeker en nog te controleren.</strong></p>':''):g?'<p>Geen openbare persoonsgegevens op deze plaats.</p>':'<p>Persoonsgegevens blijven privé.</p>')+[['Geboren',v.b,v.bp],['Overleden',v.d,v.dp]].map(([l,...xs])=>xs.some(Boolean)?'<p>'+l+' · '+esc(xs.filter(Boolean).join(' · '))+'</p>':'').join('')+group('Vorige generatie',v.a.flatMap(n=>[n*2,n*2+1]))+group('Volgende generatie',v.a.map(n=>n>>1))+(v.rel||[]).filter(([t,m])=>!v.a.some(n=>[n*2,n*2+1,n>>1].some(q=>by[q]===m))).map(([t,m])=>'<h3>'+esc(t)+'</h3>'+relation(m)).join('')+(links?'<h3>Archiefstukken</h3><p>Een bron kan ook een mogelijke naamgenoot noemen. Open een stuk om de vermelding te vergelijken.</p>'+links:''))
 }
 const areas=['Nickerie','Coronie','Paramaribo','Commewijne']
 function mapView(entries,region){
@@ -77,7 +81,7 @@ function fan(){
  fit=Math.min(2.3,(innerWidth-(wide?42:16))/bbox.width,(ht-10)/bbox.height);z=fit
  x=innerWidth/2-(bbox.x+bbox.width/2)*z;y=(wide?73:108)+ht/2-(bbox.y+bbox.height/2)*z
  el('depthx').value=depth;place()
- el('families').innerHTML=[4,5,6,7].filter(k=>all[by[k]]?.status&&(!sideX||((k<6)===(sideX==='V')))).map(k=>button(['Opa Brecht','Oma Marie','Opa Paul','Oma Lygia'][k-4],'data-j="'+by[k]+'" title="'+esc(all[by[k]].n)+'"','lineage c'+k)).join('')
+ el('families').innerHTML=[4,5,6,7].filter(k=>all[by[k]]?.status&&(!sideX||((k<6)===(sideX==='V')))).map(k=>button(esc(kinNames[k-4]),'data-j="'+by[k]+'" title="'+esc(all[by[k]].n)+'"','lineage c'+k)).join('')
  
 }
 let fingers=new Map(),dist=()=>{let [a,b]=[...fingers.values()];return Math.hypot(a.x-b.x,a.y-b.y)},moved=0

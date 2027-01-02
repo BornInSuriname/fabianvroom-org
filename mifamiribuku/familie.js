@@ -26,7 +26,10 @@ const paths={
 const ico=k=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${paths[k]}"/></svg>`;
 const routes={start:'Start',stamboom:'Stamboom',verhalen:'Verhalen',tijdlijn:'Tijdlijn',plaatsen:'Plaatsen',archief:'Archief'};
 const sides={V:'Vaderzijde',M:'Moederzijde'};
-const branchNames=['Vroom','Hasselbaïnk','Daniels','Sibelo'], kinNames=['Opa Brecht','Oma Marie','Opa Paul','Oma Lygia'];
+const maternalGrandfather=all.find(p=>p.status && p.a.includes(6))
+const firstName=String(maternalGrandfather?.n || '').trim().split(/\s+/)[0]
+const grandfatherLabel=firstName ? 'Opa '+firstName : 'Opa van moederskant'
+const branchNames=['Vroom','Hasselbaïnk','Daniels','Sibelo'], kinNames=['Opa Brecht','Oma Marie',grandfatherLabel,'Oma Lygia'];
 const line=k=>{while(k>7)k=Math.floor(k/2);return k;};
 const people=all.filter(p=>p.status),pubIndex=new Map(people.map((v,i)=>[v,i]));
 const by={},unique=arr=>[...new Set(arr)];
@@ -54,7 +57,7 @@ const filters=()=>select('side','Familiezijde',{'':'Alle personen',...sides});
 const nothing=`<div class="empty"><p>Geen resultaten gevonden. Probeer een andere spelling of pas de filters aan.</p><button class="btn soft" data-reset>Wis filters</button></div>`;
 const seg=(set,cur,key,label)=>`<div class="seg" role="group" aria-label="${label}">${Object.entries(set).map(([v,t])=>`<button data-${key}="${v}" aria-pressed="${v===cur}">${t}</button>`).join('')}</div>`;
 const header=(title,desc,buttons='')=>`<div class="lead wrap"><div><div class="eyebrow">Mi Famiri Buku</div><h1>${title}</h1><p>${desc}</p></div>${buttons}</div>`;
-const family=(i)=>`<button class="family tone${i}" data-branch="${i+4}"><span class="tag">${i<2?'Vaderzijde':'Moederzijde'}</span><span class="surname">${branchNames[i]}</span><span class="kin">${kinNames[i]}</span><span class="read">Bekijk tak ${ico('next')}</span></button>`;
+const family=(i)=>`<button class="family tone${i}" data-branch="${i+4}"><span class="tag">${i<2?'Vaderzijde':'Moederzijde'}</span><span class="surname">${branchNames[i]}</span><span class="kin">${html(kinNames[i])}</span><span class="read">Bekijk tak ${ico('next')}</span></button>`;
 let active='start', familySide='', center=1, view='boom', place='';
 const login=`<a href="../toegang/" class="btn">${ico('lock')}Inloggen voor familie</a>`;
 const familyInfo=`<section class="wrap family-info"><div><h2>De volledige familieatlas</h2><p>Hier zie je alleen de openbare stamboom. Sta je op de toegangslijst? Met je e-mailadres en een eenmalige code kun je alle profielen bekijken.</p></div>${login}</section>`;
@@ -112,7 +115,7 @@ function treeBody(){
   personResults();return;
  }
  if(view==='waaier'){
-  $('#tree').innerHTML=`<iframe id="atlas-waaier" class="fan" title="Historische waaier" src="../stamboom/waaier.html?v=7156db743b" allowfullscreen></iframe><a class="read" href="../stamboom/waaier.html" target="_blank" rel="noopener noreferrer">${ico('expand')} Open in nieuw tabblad</a>`;
+  $('#tree').innerHTML=`<iframe id="atlas-waaier" class="fan" title="Historische waaier" src="../stamboom/waaier.html?v=71f7aea355" allowfullscreen></iframe><a class="read" href="../stamboom/waaier.html" target="_blank" rel="noopener noreferrer">${ico('expand')} Open in nieuw tabblad</a>`;
   const frame=$('#atlas-waaier');
   const compare=async()=>{
    const code=await window.openbareLijstcode;
@@ -222,7 +225,7 @@ function panelContent(type,id,q){
  if(type==='search')return `<div class="sticky">${input('lookup','Naam, plaats of jaartal',q)}</div><div id="matches"></div>`;
  if(type==='branch'){
   const i=id-4,group=records.filter(r=>r.branches.includes(id)).sort((a,b)=>Math.min(...people[a.j].a)-Math.min(...people[b.j].a));
-  return `<div class="intro tone${i}"><span class="tag">${i<2?'Vaderzijde':'Moederzijde'}</span><h2>${branchNames[i]}</h2><p>${kinNames[i]}</p><span class="flower"></span></div>
+  return `<div class="intro tone${i}"><span class="tag">${i<2?'Vaderzijde':'Moederzijde'}</span><h2>${branchNames[i]}</h2><p>${html(kinNames[i])}</p><span class="flower"></span></div>
   ${by[id]==null?'':row(by[id])}<div class="actions"><button data-center="${id}" class="btn">${ico('tree')}Volg deze tak</button></div>
   <h3>Verder terug in de tijd</h3><p class="muted">De familielijn bevat ook mogelijke verwanten. Bekijk per profiel wat er bekend is.</p>${group.filter(r=>r.j!==by[id]).map(r=>row(r.j,dates(people[r.j])+' · '+people[r.j].status)).join('')}`;
  }
