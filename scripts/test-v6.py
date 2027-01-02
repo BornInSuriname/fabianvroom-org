@@ -17,6 +17,7 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parents[1]
 ROUTES = ('/', '/over-mij/', '/fromu/', '/stamboom/', '/maatschappij/',
           '/contact/', '/verhalen/', '/toegang/', '/beheer/')
+FEATURED = json.loads((ROOT/'scripts/redactie.json').read_text(encoding='utf-8'))['startnummer']
 WIDTHS = (320, 360, 390, 768, 1440)
 # The masked start is excluded. Four on each side with one shared record.
 DEMO = [
@@ -50,10 +51,10 @@ def extra(page, path, width, check):
         if path=='/fromu/':
             check(len(schema['mainEntity']['itemListElement'])==23,'structured-songs')
         if path=='/':
-            check(page.locator('.today a').nth(1).get_attribute('href').endswith('/fromu/#mi-sabi-mi-warti'),'start-song')
+            check(page.locator('.today a').nth(1).get_attribute('href').endswith('/fromu/#'+FEATURED),'start-song')
             check(page.locator('.vista img[srcset]').count()==2,'image-candidates')
             size=page.evaluate("() => performance.getEntriesByType('resource').filter(x=>x.initiatorType==='img').reduce((n,x)=>n+x.encodedBodySize,0)")
-            print('HOME_IMAGE_BYTES',width,size,flush=True)
+            print('HOME_IMAGE_BYTES',width,size,'DPR',page.evaluate('devicePixelRatio'),flush=True)
             if width<400:check(0<size<200000,'mobile-image-budget')
         if path=='/stamboom/':
             check(page.locator('.treehead h1 em').evaluate("e=>getComputedStyle(e).display==='inline'"),'single-line-period')
@@ -154,7 +155,7 @@ def music_links(p, check):
           c.querySelector('a[href^="https://www.youtube.com/watch?v="]') ? d.id : null
     })""")
     check(len(ids) == len(set(ids)) == 23 and None not in ids, '23-links')
-    check('mi-sabi-mi-warti' in ids, 'featured-target')
+    check(FEATURED in ids, 'featured-target')
     for nr, key in enumerate(ids, 1):
         if not key:
             continue
@@ -290,11 +291,20 @@ def family_ui(p, check):
     check(tree.locator('#families button').count() == 4, 'tree-reset')
 
 
+def accessibility(page, check):
+    page.evaluate(Path(os.environ['AXE_PATH']).read_text(encoding='utf-8'))
+    violations = page.evaluate('''async () => (await axe.run({runOnly:{type:'tag',
+      values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}})).violations.map(v =>
+        [v.id,v.nodes.slice(0,4).map(n=>n.target.join('>'))])''')
+    for rule, selectors in violations:
+        check(False, 'axe-'+rule+'('+','.join(selectors)+')')
+
+
 def run_case(context, base, path, width):
     issues, complete = [], []
     state = {'history': 0, 'spotify': 0}
     p = context.new_page()
-    p.set_default_timeout(2200)
+    p.set_default_timeout(3500)
     p.set_default_navigation_timeout(7000)
 
     def check(ok, code):
@@ -336,10 +346,19 @@ def run_case(context, base, path, width):
         run('load', lambda: check(p.goto(base + path).status == 200, 'navigation'))
         if 'load' in complete:
             run('dom', lambda: overview(p, width, check))
+            if os.environ.get('AXE_PATH') and width in (320, 1440):
+                run('axe', lambda: accessibility(p,check))
             run('width', lambda: overflow(p, width, check, 'start'))
             run('skip', lambda: skip(p, check))
             run('menu', lambda: menu(p, width, check))
             run('extra', lambda: extra(p, path, width, check))
+            if path == '/over-mij/':
+                check(p.locator('.life summary').count()==5, 'timeline')
+                for summary in p.locator('.life summary').all():
+                    initial=summary.evaluate('e=>e.parentElement.open')
+                    for expected in [not initial,initial]:
+                        summary.press('Enter')
+                        check(summary.evaluate('e=>e.parentElement.open')==expected,'toggle-details')
             if path == '/fromu/':
                 run('23-links', lambda: music_links(p, check))
                 run('music-filter', lambda: music_filters(p, check))
@@ -375,7 +394,7 @@ def main():
         try:
             for width in WIDTHS:
                 ctx = browser.new_context(viewport={'width': width, 'height': 900},
-                    is_mobile=width < 500, has_touch=width < 500, service_workers='block',
+                    is_mobile=width < 500, has_touch=width < 500, device_scale_factor=2 if width==390 else 1, service_workers='block',
                     locale='nl-NL', timezone_id='Europe/Amsterdam', reduced_motion='reduce')
                 ctx.route('**/*', lambda r: r.abort())  # block any popup or other unhandled request
                 ctx.route_web_socket('**/*', lambda ws: ws.close())

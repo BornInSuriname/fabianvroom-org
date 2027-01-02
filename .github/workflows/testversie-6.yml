@@ -23,5 +23,7 @@ jobs:
         if: ${{ hashFiles('scripts/test-v6.py') != '' }}
         run: |
           set -eu
+          npm install --ignore-scripts --no-audit --no-fund --prefix "$RUNNER_TEMP/extra" axe-core@4.10.3
+          export AXE_PATH="$RUNNER_TEMP/extra/node_modules/axe-core/axe.min.js"
           export CHROMIUM="$(command -v google-chrome)"
           "$RUNNER_TEMP/venv/bin/python" -IB scripts/test-v6.py
