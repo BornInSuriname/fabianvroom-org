@@ -25,7 +25,19 @@ DEMO = [
          rel=[], l={'ouder': []}, status='Bevestigd' if i else '')
     for i, a in enumerate(([1], [2], [3], [4], [5], [6], [7], [8, 12]))
 ]
-HISTORY = 'const geschiedenis=Promise.resolve(' + json.dumps(DEMO) + ');'
+# Keep the real display helpers. Substitute only the remote data loader.
+HELPERS, delimiter, _ = (ROOT / 'stamboom/historie.js').read_text(encoding='utf-8').partition('const geschiedenis=')
+assert delimiter and 'fetch(' not in HELPERS and 'schotsePlaats' in HELPERS and 'bewijsVoorBand' in HELPERS
+
+
+def synthetic_history(state):
+    rows = DEMO
+    if state.get('masked'):
+        rows = [{'a':[6], 'n':'Privé'} if p['a']==[6] else p for p in DEMO]
+    elif state.get('different'):
+        rows = [dict(p,n='Test 9') if p['n']=='Test 7' else p for p in DEMO]
+    return HELPERS + 'const geschiedenis=Promise.resolve(' + json.dumps(rows) + ');'
+
 def compact(obj):
     return json.dumps(obj, separators=(',', ':'))
 
@@ -326,6 +338,42 @@ def atlas(p, check, state, width):
     check(state['history']==5,'atlas-refresh')
 
 
+def public_label(p, check, state, is_atlas):
+    # A matched profile is the only source of the personal label.
+    state['different']=False
+    if is_atlas:
+        p.wait_for_load_state('networkidle')
+        p.goto(p.url.split('#')[0]+'#start')
+        label = p.locator('[data-branch="6"] .kin')
+        expect(label).to_have_text('Opa Test')
+    else:
+        frame = p.frame_locator('#historische-waaier')
+        label = frame.locator('#families .c6')
+        expect(label).to_have_text('Opa Test')
+        label.click()
+        expect(frame.locator('#sheetx')).to_contain_text('Test 5')
+        p.keyboard.press('Escape')
+    # Verify the exact visible state before reloading. The accessibility
+    # audit can leave the frame's network-idle marker unset after a reload.
+    if is_atlas:
+        p.wait_for_load_state('networkidle')
+    else:
+        expect(frame.locator('#sheetx')).not_to_be_visible()
+        expect(frame.locator('#families button')).to_have_count(4)
+        expect(p.locator('#waaiercode')).to_contain_text(SAMPLE_CODE)
+    state['masked']=True
+    p.reload()
+    if is_atlas:
+        expect(label).to_have_text('Opa van moederskant')
+        check('Opa Test' not in p.locator('main').inner_text(), 'atlas-mask')
+    else:
+        expect(frame.locator('#families button')).to_have_count(3)
+        check(label.count()==0, 'fan-mask')
+        expect(p.locator('#waaierstand')).to_contain_text('6 vermeldingen')
+    if is_atlas:
+        p.wait_for_load_state('networkidle')
+
+
 def run_case(context, base, path, width):
     issues, complete = [], []
     state = {'history': 0, 'spotify': 0}
@@ -357,7 +405,7 @@ def run_case(context, base, path, width):
         if url.startswith(base + '/') and r.request.method == 'GET':
             if urlsplit(url).path == '/stamboom/historie.js':
                 state['history'] += 1
-                return r.fulfill(status=200, content_type='application/javascript', body=HISTORY.replace('Test 7','Test 9') if state.get('different') else HISTORY)
+                return r.fulfill(status=200, content_type='application/javascript', body=synthetic_history(state))
             return r.continue_()
         if re.fullmatch(r'https://open[.]spotify[.]com/embed/track/[A-Za-z0-9]{22}', url):
             state['spotify'] += 1
@@ -375,6 +423,7 @@ def run_case(context, base, path, width):
         if 'load' in complete and path.startswith('/mifamiribuku/'):
             run('atlas-width',lambda: overflow(p,width,check,'atlas-start'))
             run('sync',lambda: atlas(p,check,state,width))
+            run('atlas-label',lambda: public_label(p,check,state,True))
             run('end',lambda: overflow(p,width,check,'atlas-end'))
         elif 'load' in complete:
             run('dom', lambda: overview(p, width, check))
@@ -401,6 +450,7 @@ def run_case(context, base, path, width):
             elif path == '/stamboom/':
                 run('mock-status', lambda: family_status(p, check, state))
                 run('tree', lambda: family_ui(p, check))
+                run('fan-label',lambda: public_label(p,check,state,False))
             elif path == '/toegang/':
                 check(p.locator('#inloggen').is_visible() and not p.locator('iframe,input').count(),
                       'public-gate')
