@@ -12,7 +12,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright, expect
 
 ROOT = Path(__file__).resolve().parents[1]
 ROUTES = ('/', '/over-mij/', '/fromu/', '/stamboom/', '/maatschappij/',
@@ -258,7 +258,7 @@ def family_status(p, check, state):
     check(p.locator('#meer-dan-een-familienaam').is_visible(), 'family-explanation')
     check(p.locator('.heritage-sources a').count() == 3, 'family-sources')
     p.locator('.boomstatus summary').press('Enter')
-    p.wait_for_function("document.getElementById('waaiercode').textContent.length > 0")
+    expect(p.locator('#waaiercode')).to_contain_text(SAMPLE_CODE)
     check(p.locator('#waaierstand').inner_text().startswith('7 vermeldingen'), 'tree-count')
     check(p.locator('#waaierzijden').inner_text() ==
           'Vaderzijde 4 · Moederzijde 4 · Aan beide kanten 1', 'tree-overlap')
@@ -269,7 +269,7 @@ def family_status(p, check, state):
     if refresh.is_visible():
         with p.expect_response(lambda r: urlsplit(r.url).path == '/stamboom/historie.js'):
             refresh.click()
-        p.wait_for_function("document.getElementById('waaiercode').textContent.length > 0")
+        expect(p.locator('#waaiercode')).to_contain_text(SAMPLE_CODE)
         check(state['history'] == 2, 'refresh-count')
         check(p.locator('#waaiercode').inner_text().endswith(SAMPLE_CODE), 'refresh-version')
 
@@ -301,7 +301,7 @@ def accessibility(page, check):
 
 
 def atlas(p, check, state, width):
-    p.wait_for_function("document.getElementById('atlas-code')?.textContent.length > 0")
+    expect(p.locator('#atlas-code')).to_contain_text(SAMPLE_CODE)
     check(SAMPLE_CODE in p.locator('#atlas-code').inner_text(),'atlas-version')
     check('7 openbare vermeldingen' in p.locator('#atlas-stand').inner_text(),'atlas-count')
     check('noindex' in p.locator('meta[name=robots]').get_attribute('content'),'atlas-noindex')
@@ -310,17 +310,19 @@ def atlas(p, check, state, width):
     p.locator('#query').fill('Test 7')
     check(p.locator('#list .linkrow').count()==1,'atlas-search')
     p.locator('[data-tree="waaier"]').click()
-    p.wait_for_function("document.getElementById('atlas-melding').textContent.includes('dezelfde')")
+    expect(p.locator('#atlas-melding')).to_contain_text('dezelfde')
     check(state['history']==2,'atlas-two-sources')
     overflow(p, width, check, 'atlas-fan')
     p.locator('[data-tree="boom"]').click()
     state['different']=True
     p.locator('[data-tree="waaier"]').click()
-    p.wait_for_function("document.getElementById('atlas-melding').textContent.includes('verschillen')")
-    p.locator('#atlas-ververs').click()
-    p.wait_for_function("document.getElementById('atlas-code')?.textContent.length > 0 && !document.getElementById('atlas-code').textContent.includes('"+SAMPLE_CODE+"')")
+    expect(p.locator('#atlas-melding')).to_contain_text('verschillen')
+    with p.expect_response(lambda r: urlsplit(r.url).path == '/mifamiribuku/'):
+        p.locator('#atlas-ververs').click()
+    expect(p.locator('#atlas-code')).to_have_text(re.compile(r'.+[0-9a-f]{12}\.'))
+    check(SAMPLE_CODE not in p.locator('#atlas-code').inner_text(),'atlas-updated')
     p.locator('[data-tree="waaier"]').click()
-    p.wait_for_function("document.getElementById('atlas-melding').textContent.includes('dezelfde')")
+    expect(p.locator('#atlas-melding')).to_contain_text('dezelfde')
     check(state['history']==5,'atlas-refresh')
 
 
@@ -343,6 +345,8 @@ def run_case(context, base, path, width):
                 complete.append(label)
         except Exception as exc:
             # A location and a type are sufficient. Never print page data, URLs or user input.
+            typ=next((k for k in ['Execution context','detached','strict mode','Content Security','Timeout','ReferenceError','EvalError','TypeError','intercepts pointer','SyntaxError','Cannot read properties','not visible','Target closed'] if k.lower() in str(exc).lower()),'unknown')
+            issues.append(typ+'-loads-'+str(state['history']))
             tb = exc.__traceback__
             while tb.tb_next and tb.tb_next.tb_frame.f_code.co_filename == __file__:
                 tb = tb.tb_next
