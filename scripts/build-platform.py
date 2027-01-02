@@ -1,6 +1,7 @@
 """Generate static pages. Keep the private atlas and credentials outside this repository."""
 from pathlib import Path
 import hashlib,re
+from publicatie import render
 root=Path(__file__).resolve().parents[1]
 templates=root/'scripts/templates'
 routes=('home','over-mij','fromu','stamboom','maatschappij','contact','verhalen','toegang','beheer')
@@ -15,13 +16,13 @@ def page(slug):
  else:header=header.replace('href="'+('/stamboom/' if slug in ('toegang','beheer') else url)+'"','aria-current="page" href="'+('/stamboom/' if slug in ('toegang','beheer') else url)+'"',1)
  footer=(templates/'footer.html').read_text()
  head,main=(templates/(slug+'.html')).read_text().split('<!-- page -->')
+ head,main=render(head,main,slug,prefix)
  if slug=='home':
-  for token,source,pattern in [('NUMMER','fromu',r'<article data-catalogue="YouTube [^"]*">.*?<h3>([^<]+)</h3>'),('DOSSIER','maatschappij',r'class="zo-dossier".*?<h3>([^<]+)</h3>'),('VERHAAL','verhalen',r'<article id="rode-draad">.*?<h2>([^<]+)</h2>')]:
-   title=re.search(pattern,(templates/(source+'.html')).read_text(),re.S)[1]
-   main=main.replace('@@'+token+'@@',title)
+  story=re.search(r'<article id="rode-draad">.*?<h2>([^<]+)</h2>',(templates/'verhalen.html').read_text(),re.S)
+  main=main.replace('@@VERHAAL@@',story[1])
  theme='dark' if slug=='fromu' else 'light'
- module={'maatschappij':'zuidoost','fromu':'muziek'}.get(slug)
- for css in ['studio','vijf']+([module] if module in ['muziek','zuidoost'] else []):
+ module={'maatschappij':'zuidoost','fromu':'muziek','beheer':'beheer'}.get(slug)
+ for css in ['studio','vijf']+([module] if module else []):
   head+=f'<link rel="stylesheet" href="{version("assets/"+css+".css")}">\n'
  if module:head+=f'<script defer src="{version("assets/"+module+".js")}"></script>\n'
  if slug=='over-mij':
@@ -36,6 +37,7 @@ def page(slug):
 <div id="inhoud" tabindex="-1">{main}</div>{footer}</div></body></html>
 '''
  html=re.sub(r'(href|src)="/(?!/)',lambda m:m[1]+'="'+prefix,html)
+ if '@@' in html:raise ValueError('Sjabloonveld ontbreekt in '+slug)
  (root/route).mkdir(exist_ok=True)
  (root/route/'index.html').write_text(html,encoding='utf-8')
 for slug in routes:page(slug)

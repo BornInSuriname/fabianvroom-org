@@ -1,9 +1,18 @@
-# FabianVroom.org 5.0
+# FabianVroom.org 6.0
 
-De zeven publieke pagina’s, de toegangspagina en twee doorverwijzingen komen uit scripts/templates via python3 scripts/build-platform.py. De muziekselectie, het dossier en het uitgelichte verhaal op de homepage volgen de lokale inhoud bij het bouwen. Plaats de nieuwste gecontroleerde bijdrage bovenaan. Externe diensten publiceren hier niet zelfstandig.
+De publicatiebranch is `release/fabianvroom-org-2.0`. De domeinnaam en de publicatieroute zijn ongewijzigd.
 
-Run scripts/check-platform.py met Python, Playwright en CHROMIUM ingesteld op de lokale browser. De publieke tests gebruiken geen persoonsgegevens uit de besloten atlas. De ingebouwde speler maakt uitsluitend na keuze verbinding met Spotify.
+## Redactie
 
-De historische waaier staat in stamboom/. De link op /toegang/ opent de persoonlijke e-mailcontrole bij Google Apps Script. Alleen vooraf toegelaten adressen kunnen een code ontvangen. Bewaar geen toegangslijst, export, sleutel, testkopie, privéfoto of toegangscode in deze repository. Controleer bij updates de atlas en de integriteitscontrole samen. Eerder verstrekte lokale kopieën zijn niet op afstand intrekbaar.
+1. Open `/beheer/#redactie` om voor de zeven openbare pagina’s titels, zoekbeschrijvingen en inleidingen te bewerken. Kies daar ook een uitgelicht nummer. De tekst staat alleen in het venster. Download het voorstel voor je de pagina sluit.
+2. Laat het volledige voorstel eerst privé controleren. Vergelijk het met de nieuwste versie, zodat je latere wijzigingen behoudt. Plaats uitsluitend goedgekeurde openbare tekst in `scripts/redactie.json` in een lokale werkkopie. Dossiers, datums, bronnen, liedjes en verhalen staan in de gelijknamige pagina’s van `scripts/templates/`. Behoud bestaande deellinks.
+3. Bouw met `python3 -B scripts/build-platform.py`. Controleer het verschil en test de gewijzigde pagina’s. De generator bouwt ook de kaart op de startpagina, de metadata en de sitemap. Bewerk de gegenereerde pagina’s niet los.
+4. Maak voor een publicatie een herstelpunt van de actuele publicatiebranch. Open daarna een pull request en controleer de tests en de publicatiebron. Elke branch en de geschiedenis zijn openbaar. Publiceer nooit privéconcepten, exports, toegangslijsten of sleutels.
 
-Het vorige publicatiepunt staat op checkpoint/voor-v5-18721f6. Draai bij problemen de publicatiecommit terug met een nieuwe commit. Controleer voor een terugkeer eerst de oude verwijzingen naar externe diensten.
+## Controle
+
+Gebruik Python met Playwright en zet CHROMIUM op het pad naar een geïnstalleerde Chrome- of Chromium-browser. Voer `python3 -IB scripts/test-v6.py` uit in een volledige werkkopie. De controle gebruikt lokaal fictieve familiegegevens en een nagebootste speler. Met AXE_PATH naar een lokale axe.min.js worden ook de automatische toegankelijkheidsregels uitgevoerd. Bij een bewuste uitbreiding van de muziekcatalogus moeten de verwachte aantallen en zoekproeven mee veranderen.
+
+De publieke waaier en de openbare atlas halen dezelfde vrijgegeven gegevens op. Het archief op het subdomein heeft een eigen selectie. Het besloten familiebeheer blijft bij Google. Controleer voor een bronwijziging ook de integriteit van beide bestaande toegangslinks en houd de besloten boom buiten deze publicatie.
+
+Herstel door de publicatiecommit in een nieuwe wijziging terug te draaien. Vergelijk met het laatste herstelpunt en controleer tussentijdse wijzigingen. Herhaal de tests en controleer na publicatie het domein, de privacytekst bij het buurtbericht en beide toegangsroutes.
