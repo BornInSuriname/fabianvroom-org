@@ -39,7 +39,10 @@ with sync_playwright() as pw:
    assert p.locator('header nav').is_visible()==(width>1040)
    assert p.evaluate("!document.getAnimations().length")
    if ix in (4,5):
-    assert p.evaluate('getComputedStyle(document.querySelector(".panel"),"::before").backgroundImage.includes("verhalen.webp")')
+    expected='bijlmer-arena-hoekenrode-b153da5633.webp' if path=='/maatschappij/' else 'verhalen.webp'
+    assert p.evaluate('file=>getComputedStyle(document.querySelector(".panel"),"::before").backgroundImage.includes(file)',expected)
+    if path=='/maatschappij/':
+     assert p.evaluate("""async file=>{const img=new Image();img.src='../assets/'+file;await img.decode();return img.naturalWidth===1120 && img.naturalHeight===630}""",expected)
    if os.getenv('CAPTURE') and width in (390,1440):
     p.screenshot(path=os.environ['CAPTURE']+'/'+str(width)+'-'+str(ix)+'.png',full_page=True)
    p.keyboard.press('Tab');assert p.evaluate('document.activeElement.matches(".skip:focus-visible")')

@@ -65,3 +65,4 @@
  #maatschappij .zo-keuze{grid-template-columns:minmax(0,1fr);gap:10px}
  #maatschappij #zo-herstel{padding-inline:0}
 }
+#maatschappij .hero .art .panel::before{background:url("bijlmer-arena-hoekenrode-b153da5633.webp") center center/cover no-repeat}
