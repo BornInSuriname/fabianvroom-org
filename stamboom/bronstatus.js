@@ -1,8 +1,36 @@
-/* Alleen voor de ingebedde waaier. Gebruik de al gevalideerde openbare lijst.
+/* Voor beide openbare weergaven. Gebruik de al gevalideerde openbare lijst.
    Geen tweede gegevensaanvraag, geen opslag en geen toegang tot de familieversie. */
 (() => {
   'use strict';
+  async function lijstcode(rows) {
+    if (!window.crypto?.subtle) return;
+    const visible = rows.map(r => JSON.stringify([r.n, r.b || '', r.d || ''])).sort();
+    const bytes = new TextEncoder().encode(JSON.stringify(visible));
+    const hash = new Uint8Array(await window.crypto.subtle.digest('SHA-256', bytes));
+    return Array.from(hash.slice(0, 6), n => n.toString(16).padStart(2, '0')).join('');
+  }
+
+  // De openbare atlas en de ingesloten waaier kunnen op verschillende momenten laden.
+  // Geef alleen de lijstcode door, nooit de gegevens zelf.
   const frame = window.frameElement;
+  if (frame?.id === 'atlas-waaier') {
+    if (typeof geschiedenis !== 'undefined') geschiedenis.then(async rows => {
+      if (!Array.isArray(rows)) return;
+      const code = await lijstcode(rows.filter(r => r.status));
+      if (code && frame.contentDocument === document) {
+        frame.dataset.lijstcode = code;
+        frame.dispatchEvent(new Event('lijstklaar'));
+      }
+    }).catch(() => {});
+    return;
+  }
+  if (!frame && document.querySelector?.('script[data-atlascode]')) {
+    if (typeof geschiedenis !== 'undefined') {
+      window.openbareLijstcode = geschiedenis.then(rows => Array.isArray(rows)
+        ? lijstcode(rows.filter(r => r.status)) : null).catch(() => null);
+    }
+    return;
+  }
   if (!frame || frame.id !== 'historische-waaier') return;
   const host = frame.ownerDocument;
   const line = host.getElementById('waaierstand');
@@ -44,12 +72,8 @@
   // De code identificeert de zichtbare lijst, niet de achterliggende GEDCOM.
   // Geen afgeschermde plaatsen, persoonsgegevens uit andere velden of interne ID’s.
   async function signature(rows) {
-    if (!window.crypto?.subtle) return;
-    const visible = rows.map(r => JSON.stringify([r.n, r.b || '', r.d || ''])).sort();
-    const bytes = new TextEncoder().encode(JSON.stringify(visible));
-    const hash = new Uint8Array(await window.crypto.subtle.digest('SHA-256', bytes));
-    if (pending || !current()) return;
-    const code = Array.from(hash.slice(0, 6), n => n.toString(16).padStart(2, '0')).join('');
+    const code = await lijstcode(rows);
+    if (!code || pending || !current()) return;
     version.textContent = 'Versie van de getoonde namen en datums · ' + code;
   }
 

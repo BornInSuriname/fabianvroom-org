@@ -16,7 +16,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 ROUTES = ('/', '/over-mij/', '/fromu/', '/stamboom/', '/maatschappij/',
-          '/contact/', '/verhalen/', '/toegang/', '/beheer/')
+          '/contact/', '/verhalen/', '/toegang/', '/beheer/', '/mifamiribuku/#stamboom')
 FEATURED = json.loads((ROOT/'scripts/redactie.json').read_text(encoding='utf-8'))['startnummer']
 WIDTHS = (320, 360, 390, 768, 1440)
 # The masked start is excluded. Four on each side with one shared record.
@@ -300,6 +300,30 @@ def accessibility(page, check):
         check(False, 'axe-'+rule+'('+','.join(selectors)+')')
 
 
+def atlas(p, check, state, width):
+    p.wait_for_function("document.getElementById('atlas-code')?.textContent.length > 0")
+    check(SAMPLE_CODE in p.locator('#atlas-code').inner_text(),'atlas-version')
+    check('7 openbare vermeldingen' in p.locator('#atlas-stand').inner_text(),'atlas-count')
+    check('noindex' in p.locator('meta[name=robots]').get_attribute('content'),'atlas-noindex')
+    p.locator('[data-tree="lijst"]').click()
+    check(p.locator('#list .linkrow').count()==7,'atlas-public-only')
+    p.locator('#query').fill('Test 7')
+    check(p.locator('#list .linkrow').count()==1,'atlas-search')
+    p.locator('[data-tree="waaier"]').click()
+    p.wait_for_function("document.getElementById('atlas-melding').textContent.includes('dezelfde')")
+    check(state['history']==2,'atlas-two-sources')
+    overflow(p, width, check, 'atlas-fan')
+    p.locator('[data-tree="boom"]').click()
+    state['different']=True
+    p.locator('[data-tree="waaier"]').click()
+    p.wait_for_function("document.getElementById('atlas-melding').textContent.includes('verschillen')")
+    p.locator('#atlas-ververs').click()
+    p.wait_for_function("document.getElementById('atlas-code')?.textContent.length > 0 && !document.getElementById('atlas-code').textContent.includes('"+SAMPLE_CODE+"')")
+    p.locator('[data-tree="waaier"]').click()
+    p.wait_for_function("document.getElementById('atlas-melding').textContent.includes('dezelfde')")
+    check(state['history']==5,'atlas-refresh')
+
+
 def run_case(context, base, path, width):
     issues, complete = [], []
     state = {'history': 0, 'spotify': 0}
@@ -329,7 +353,7 @@ def run_case(context, base, path, width):
         if url.startswith(base + '/') and r.request.method == 'GET':
             if urlsplit(url).path == '/stamboom/historie.js':
                 state['history'] += 1
-                return r.fulfill(status=200, content_type='application/javascript', body=HISTORY)
+                return r.fulfill(status=200, content_type='application/javascript', body=HISTORY.replace('Test 7','Test 9') if state.get('different') else HISTORY)
             return r.continue_()
         if re.fullmatch(r'https://open[.]spotify[.]com/embed/track/[A-Za-z0-9]{22}', url):
             state['spotify'] += 1
@@ -344,7 +368,11 @@ def run_case(context, base, path, width):
         p.on('response', lambda r: check(r.status < 400, f'http-{r.status}-{r.request.resource_type}'))
         p.on('requestfailed', lambda r: issues.append('failed-' + r.resource_type))
         run('load', lambda: check(p.goto(base + path).status == 200, 'navigation'))
-        if 'load' in complete:
+        if 'load' in complete and path.startswith('/mifamiribuku/'):
+            run('atlas-width',lambda: overflow(p,width,check,'atlas-start'))
+            run('sync',lambda: atlas(p,check,state,width))
+            run('end',lambda: overflow(p,width,check,'atlas-end'))
+        elif 'load' in complete:
             run('dom', lambda: overview(p, width, check))
             if os.environ.get('AXE_PATH') and width in (320, 1440):
                 run('axe', lambda: accessibility(p,check))
@@ -414,7 +442,7 @@ def main():
             browser.close()
             server.shutdown()
     print(f'{count} cases, {failed} failed, {time.monotonic()-start:.1f}s', flush=True)
-    return int(bool(failed) or count != 45)
+    return int(bool(failed) or count != len(ROUTES)*len(WIDTHS))
 
 
 if __name__ == '__main__':
