@@ -20,7 +20,7 @@ with sync_playwright() as pw:
  opts={}
  if live and os.getenv('HTTPS_PROXY'):opts['proxy']={'server':os.environ['HTTPS_PROXY']}
  b=pw.chromium.launch(executable_path=os.environ.get('CHROMIUM','/usr/bin/chromium'),args=['--no-sandbox'],**opts)
- for width in map(int,os.getenv('WIDTHS','360,390,768,1440').split(',')):
+ for width in map(int,os.getenv('WIDTHS','320,360,390,768,1440').split(',')):
   c=b.new_context(viewport={'width':width,'height':900},ignore_https_errors=live and os.getenv('PROXY_TLS')=='1',reduced_motion='reduce',is_mobile=width<500,has_touch=width<500)
   for ix,path in enumerate(routes):
    p=c.new_page();p.set_default_timeout(6000)
@@ -54,7 +54,7 @@ with sync_playwright() as pw:
    if ix==0:
     assert p.locator('.today a').count()==3
     assert p.locator('.vista img').count()==2
-   if ix==1:assert p.locator('.life summary').count()==4
+   if ix==1:assert p.locator('.life summary').count()==5
    if ix==2:
     assert p.locator('[data-catalogue]').count()==23
     assert p.locator('.cover').count()==4
@@ -62,7 +62,7 @@ with sync_playwright() as pw:
    if ix==3:
     assert p.locator('.start a').first.get_attribute('href')=='../toegang/'
     assert p.locator('#meer-dan-een-familienaam').is_visible() and p.locator('.heritage-sources a').count()==3
-    assert p.frame_locator('iframe').locator('#wheel image').count()==1
+    p.frame_locator('#historische-waaier').locator('#wheel g[aria-label="Startpunt"]').wait_for(state='visible',timeout=20000)
    if ix==4:assert p.locator('#zo-open').is_visible()
    if ix==6:assert p.locator('.journal article').count()==4
    if ix==7:

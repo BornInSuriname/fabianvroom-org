@@ -96,17 +96,31 @@ function stories(){
  main.innerHTML=header('Ons familieverhaal','Wi Rutu, Wi Tori — Onze wortels, ons verhaal. Door Fabian Vroom.')+`<section class="wrap page story">${chapters.map(([tag,title,pars,url,label],i)=>`<article class="storyrow tone${i}"><div class="painting"><span class="flower"></span></div><div><span class="tag">${tag}</span><h2>${title}</h2>${pars.map(p=>`<p>${p}</p>`).join('')}<a class="read" href="${url}">${label} ${ico('next')}</a></div></article>`).join('')}</section>`;
 }
 function tree(){
- main.innerHTML=header('Onze stamboom','Volg de openbare familielijnen. Een lege plek kan betekenen dat gegevens ontbreken of privé zijn.',login)+`<section class="wrap page"><div class="bar">${seg({boom:'Stamboom',lijst:'Namen',waaier:'Waaier'},view,'tree','Weergave')}<button class="read" data-find>${ico('search')}Zoek een persoon</button></div><div id="tree"></div></section>`;
+ main.innerHTML=header('Onze stamboom','Volg de openbare familielijnen. Een lege plek kan betekenen dat gegevens ontbreken of privé zijn.',login)+`<section class="wrap page"><div class="bar">${seg({boom:'Stamboom',lijst:'Namen',waaier:'Waaier'},view,'tree','Weergave')}<button class="read" data-find>${ico('search')}Zoek een persoon</button></div><div id="tree"></div>
+ <p class="muted" id="atlas-stand">${people.length} openbare vermeldingen. <span id="atlas-code"></span> <button type="button" class="read" id="atlas-ververs">Atlas verversen</button></p>
+ <p role="status" id="atlas-melding"></p></section>`;
+ const label=$('#atlas-code');
+ window.openbareLijstcode?.then(code=>{if(code)label.textContent='Versie van de getoonde namen en datums · '+code+'.'});
+ $('#atlas-ververs').onclick=()=>location.reload();
  treeBody();
 }
 function treeBody(){
+ $('#atlas-melding').textContent='';
  $$('[data-tree]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tree===view)));
  if(view==='lijst'){
   $('#tree').innerHTML=`<div class="filters">${input('query','Zoek op naam, plaats of jaar')}${filters()}</div><div id="list"></div>`;
   personResults();return;
  }
  if(view==='waaier'){
-  $('#tree').innerHTML=`<iframe class="fan" title="Historische waaier" src="../stamboom/waaier.html?v=4e73a04d86" allowfullscreen></iframe><a class="read" href="../stamboom/waaier.html" target="_blank" rel="noopener noreferrer">${ico('expand')} Open in nieuw tabblad</a>`;
+  $('#tree').innerHTML=`<iframe id="atlas-waaier" class="fan" title="Historische waaier" src="../stamboom/waaier.html?v=7156db743b" allowfullscreen></iframe><a class="read" href="../stamboom/waaier.html" target="_blank" rel="noopener noreferrer">${ico('expand')} Open in nieuw tabblad</a>`;
+  const frame=$('#atlas-waaier');
+  const compare=async()=>{
+   const code=await window.openbareLijstcode;
+   if(!frame.isConnected || !code || !frame.dataset.lijstcode)return;
+   $('#atlas-melding').textContent=frame.dataset.lijstcode===code?'De waaier en de atlas tonen dezelfde namen en datums.':'De namen of datums verschillen. Ververs de atlas om de lijst opnieuw op te halen.';
+  };
+  frame.addEventListener('lijstklaar',compare);
+  compare();
   return;
  }
  function node(k){

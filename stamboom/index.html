@@ -1,17 +1,19 @@
 <!doctype html>
 <html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Stamboom | Fabian Vroom</title><meta name="description" content="Surinaamse wortels, familieverhalen en onderzoek. Voor wie wil weten waar we vandaan komen.">
+<title>Surinaamse stamboom en familiearchief | Mi Famiri Buku</title><meta name="description" content="Verken mijn Surinaamse familielijnen in de interactieve waaier. Zoek op naam, bekijk historische bronnen en ontdek hoe je een correctie doorgeeft.">
 <link rel="canonical" href="https://fabianvroom.org/stamboom/"><meta name="theme-color" content="#243A32">
-<meta property="og:type" content="website"><meta property="og:title" content="Stamboom | Fabian Vroom"><meta property="og:description" content="Surinaamse wortels, familieverhalen en onderzoek. Voor wie wil weten waar we vandaan komen."><meta property="og:url" content="https://fabianvroom.org/stamboom/">
+<meta property="og:type" content="website"><meta property="og:title" content="Surinaamse stamboom en familiearchief | Mi Famiri Buku"><meta property="og:description" content="Verken mijn Surinaamse familielijnen in de interactieve waaier. Zoek op naam, bekijk historische bronnen en ontdek hoe je een correctie doorgeeft."><meta property="og:url" content="https://fabianvroom.org/stamboom/">
 
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; frame-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'self'">
 <meta property="og:locale" content="nl_NL"><meta property="og:site_name" content="Fabian Vroom">
 <meta property="og:image" content="https://fabianvroom.org/assets/paramaribo-amsterdam.jpg"><meta property="og:image:alt" content="Fabian Vroom · Paramaribo en Amsterdam aan het water"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<link rel="stylesheet" href="../stamboom/boom.css?v=43d0576b3a">
+<link rel="stylesheet" href="../stamboom/boom.css?v=ae84539717">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://fabianvroom.org/#site","url":"https://fabianvroom.org/","name":"Fabian Vroom","inLanguage":"nl-NL","publisher":{"@id":"https://fabianvroom.org/#fabian"}},{"@type":"Person","@id":"https://fabianvroom.org/#fabian","name":"Fabian Vroom","alternateName":"FROMU","url":"https://fabianvroom.org/","sameAs":["https://open.spotify.com/artist/5mSbaJEE18XgHTsqCXowx8","https://www.youtube.com/@iamfabianvroom","https://www.tiktok.com/@iamfromu"]},{"@type":"CollectionPage","@id":"https://fabianvroom.org/stamboom/#pagina","url":"https://fabianvroom.org/stamboom/","name":"Surinaamse stamboom en familiearchief | Mi Famiri Buku","description":"Verken mijn Surinaamse familielijnen in de interactieve waaier. Zoek op naam, bekijk historische bronnen en ontdek hoe je een correctie doorgeeft.","author":{"@id":"https://fabianvroom.org/#fabian"},"isPartOf":{"@id":"https://fabianvroom.org/#site"},"inLanguage":"nl-NL"}]}</script>
+<meta name="generator" content="FabianVroom.org 6.0">
 <link rel="stylesheet" href="../assets/studio.css?v=c3f17fbf7e">
-<link rel="stylesheet" href="../assets/vijf.css?v=d1b51c81f4">
+<link rel="stylesheet" href="../assets/vijf.css?v=3a5050a807">
 <link rel="icon" href="../assets/fv.svg" type="image/svg+xml">
 </head><body data-page="stamboom" class="light">
 <a class="skip" href="#inhoud">Direct naar de inhoud</a>
@@ -20,9 +22,23 @@
 <div id="inhoud" tabindex="-1">
 <main id="mifamiribuku"><div class="treehead"><div><p class="meta">Wi Rutu, Wi Tori</p><h1>Stamboom<em>.</em></h1></div>
 <div class="start"><a href="../toegang/">Toegang voor familie</a><a href="#bronnen">Bronnen</a></div></div>
-<p class="introboom">Kies een familiezijde of tik op een naam. Met het menu voor generaties ga je verder terug. Onder Namen vind je de lijst met historische profielen.</p>
-<iframe title="Interactieve historische stamboom van Fabian Vroom" src="../stamboom/waaier.html?v=4e73a04d86" allowfullscreen></iframe>
-<p class="onderboom">De waaier volgt mijn familieonderzoek. Een lege plek kan betekenen dat gegevens ontbreken of privé zijn. <a href="#bijdragen">Deel een correctie</a></p>
+<p class="introboom">Hier zie je mijn overleden voorouders. Kies een familiezijde of tik op een naam. Met <strong>Generaties</strong> kijk je verder terug. Kies <strong>Namen</strong> voor de lijst of zoek in het <a href="#familiearchief">familiearchief</a> op plaats en jaar.</p>
+<iframe id="historische-waaier" title="Interactieve historische stamboom van Fabian Vroom" src="../stamboom/waaier.html?v=7156db743b" allowfullscreen></iframe>
+<div class="boomstatus">
+  <div class="boomregel">
+    <p id="waaierstand" role="status">Bij het openen halen we de openbare namenlijst op.</p>
+    <button id="waaierververs" type="button" aria-controls="historische-waaier" hidden>Waaier verversen</button>
+  </div>
+  <details>
+    <summary>Wie telt er mee?</summary>
+    <p id="waaierzijden"></p>
+    <p>De telling gaat over de hele namenlijst. Een voorouder kan in beide familielijnen voorkomen en telt dan in de hele lijst één keer mee. Het aantal zichtbare generaties verandert de lijst niet.</p>
+    <p>De waaier en de openbare familieatlas gebruiken dezelfde bron. De ophaaltijd laat zien wanneer je de lijst hebt geladen. Een wijziging in de familieversie verschijnt hier pas na vrijgave.</p>
+    <p id="waaiercode"></p>
+  </details>
+</div>
+<noscript><p>Schakel JavaScript in voor de waaier of lees verder naar <a href="#bronnen">de bronnen</a>.</p></noscript>
+<p class="onderboom">Een lege plek kan betekenen dat gegevens ontbreken of privé zijn. <a href="../mifamiribuku/#stamboom">Open de openbare familieatlas</a> of <a href="#bijdragen">deel een correctie</a>.</p>
 <section class="podium" id="familie"><div><h2>De volledige familieatlas</h2><p>Sta je op de toegangslijst? Met je e-mailadres en een eenmalige code kun je alle profielen bekijken.</p></div><a class="go" href="../toegang/">Inloggen voor familie →</a></section><div class="sections"><div class="heritage-stack">
 <section class="about" aria-labelledby="erfgoed">
   <div class="reading">
@@ -69,6 +85,8 @@
     <li><a href="https://www.nationaalarchief.nl/onderzoeken/zoekhulpen/suriname-en-de-nederlandse-antillen-vrijverklaarde-slaafgemaakten">emancipatie in 1863</a></li>
     <li><a href="https://www.nationaalarchief.nl/onderzoeken/index/nt00453">Surinaamse volkstelling van 1921</a></li>
   </ul></details>
+  <h3 id="familiearchief">Verder zoeken in het familiearchief</h3>
+  <p>In het aparte archief kun je ook zoeken op plaats en jaar. Het bevat een eigen selectie van openbare profielen. Op 2 januari 2027 telde het archief 139 profielen in versie 1.17 van 18 december 2026. De aantallen kunnen daardoor verschillen van de waaier.</p>
   <p><a class="action" href="https://mifamiribuku.fabianvroom.org/">Open het openbare familiearchief</a></p>
 </section>
 

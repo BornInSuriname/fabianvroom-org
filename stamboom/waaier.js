@@ -1,6 +1,6 @@
 geschiedenis.then(all=>{if(!all)return;
 ;(()=>{
-const portret='fabian.webp',esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''),stamp=v=>[v.b,v.d].filter(Boolean).join(' – '),displayName=j=>esc(all[j].n)+'<small>'+esc(stamp(all[j]))+'</small>',choice=(n,t)=>'<option value="'+n+'">'+t+'</option>'
+const portret='fabian.webp',esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''),stamp=v=>[v.b,v.d].filter(Boolean).join(' – '),displayName=j=>esc(all[j].n)+'<small>'+esc([stamp(all[j]),all[j].status && (all[j].bp || all[j].dp)].filter(Boolean).join(' · '))+'</small>',choice=(n,t)=>'<option value="'+n+'">'+t+'</option>'
 const el=id=>document.getElementById(id),sky=el('sky'),field=el('field'),wheel=el('wheel'),sheet=el('sheetx'),hint=el('hint'),home=all.findIndex(v=>v.a.includes(1)),by={},defaultDepth=()=>innerWidth<600?2:innerWidth<960?3:4;
 all.forEach((v,j)=>v.a.forEach(k=>by[k]=j))
 let focus=home,depth=defaultDepth(),x=0,y=0,z=1,fit=1,sideX='',historyStack=[],view=null
@@ -113,7 +113,7 @@ sky.addEventListener('click',e=>{
  if('close'in d)close()
 })
 el('drag').onclick=()=>el('drag').setAttribute('aria-pressed',field.classList.toggle('drag'))
-el('help').onclick=()=>panel('De waaier lezen','<p>Mijn portret staat in het midden. Elke ring brengt je een generatie verder terug. Kies een familiezijde om ook de namen, tijdlijn, kaart en bronnen te filteren. Tik nogmaals om beide kanten te zien.</p><p>Met + en − zoom je in en uit. Gebruik het generatiemenu om meer ringen te tonen. Druk op het percentage voor het overzicht. Kies Slepen om met twee vingers te zoomen en de boom te verplaatsen. Zet Slepen weer uit om door de pagina te scrollen.</p><p>De lijst bevat alleen overleden voorouders. Bij een open plek kunnen gegevens ontbreken of privé zijn. Vermeldingen komen uit de familiestamboom. Een archiefstuk kan ook alleen een deel van de gegevens bevestigen.</p>')
+el('help').onclick=()=>panel('De waaier lezen','<p>Bij Start in het midden begint de waaier. Elke ring brengt je een generatie verder terug. Kies een familiezijde om ook de namen, tijdlijn, kaart en bronnen te filteren. Tik nogmaals om beide kanten te zien.</p><p>Met + en − zoom je in en uit. Gebruik het generatiemenu om meer ringen te tonen. Druk op het percentage voor het overzicht. Kies Slepen om met twee vingers te zoomen en de boom te verplaatsen. Zet Slepen weer uit om door de pagina te scrollen.</p><p>De lijst bevat alleen overleden voorouders. Bij een open plek kunnen gegevens ontbreken of privé zijn. Vermeldingen komen uit de familiestamboom. Een archiefstuk kan ook alleen een deel van de gegevens bevestigen.</p>')
 window.addEventListener('keydown',e=>{
  if(!sheet.open&&!e.target.matches('select,input')){
   if(e.key==='+'||e.key==='-'){e.preventDefault();zoom(e.key==='+'?1.5:1/1.5);return}
