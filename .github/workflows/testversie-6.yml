@@ -1,0 +1,27 @@
+name: Testversie 6
+on:
+  push:
+    branches: ['verify/fv6-269d64556']
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - name: Controleer de testomgeving
+        run: |
+          set -eu
+          google-chrome --version
+          test -f CNAME
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/python" -m pip install --no-cache-dir --disable-pip-version-check playwright==1.56.0
+      - name: Controleer alle routes met Chromium
+        if: ${{ hashFiles('scripts/test-v6.py') != '' }}
+        run: |
+          set -eu
+          export CHROMIUM="$(command -v google-chrome)"
+          "$RUNNER_TEMP/venv/bin/python" -IB scripts/test-v6.py
