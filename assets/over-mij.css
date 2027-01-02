@@ -136,3 +136,7 @@ body{background:white;color:#103d35}
   }
 }
 @media print{.reis .dubbelportret,.reis .lees{display:none}.reis .meta .route:before{content:" → "}}
+@supports (width:1cqw) {
+  body[data-page="over-mij"] {container-type:inline-size}
+  body[data-page="over-mij"] .hero.reis::before {inset-inline:calc((100% - 100cqw) / 2)}
+}

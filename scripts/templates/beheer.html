@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Familiebeheer | Fabian Vroom</title><meta name="description" content="Beheer de toegang tot de besloten stamboom als eigenaar.">
+<title>Websitebeheer | Fabian Vroom</title><meta name="description" content="Beheer de website en open het afgeschermde familiebeheer.">
 <link rel="canonical" href="https://fabianvroom.org/beheer/"><meta name="theme-color" content="#243A32">
-<meta property="og:type" content="website"><meta property="og:title" content="Familiebeheer | Fabian Vroom"><meta property="og:description" content="Beheer de toegang tot de besloten stamboom als eigenaar."><meta property="og:url" content="https://fabianvroom.org/beheer/">
+<meta property="og:type" content="website"><meta property="og:title" content="Websitebeheer | Fabian Vroom"><meta property="og:description" content="Beheer de website en open het afgeschermde familiebeheer."><meta property="og:url" content="https://fabianvroom.org/beheer/">
 
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; script-src 'self' 'sha256-3G7mlFC5528MVlvrqH/D9shlOYwuxlvTo/GoZmSrieg=' 'sha256-t3BEJ6hGzzJdOKW2TU59MW1/jz8g73y4FfrmU8C1dzc='; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'; frame-src blob:">
 <meta property="og:locale" content="nl_NL"><meta property="og:site_name" content="Fabian Vroom">
@@ -11,13 +11,36 @@
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <!-- page -->
-<main id="toegang">
+<main id="beheer">
 <section class="gate">
-<div><p class="meta">Voor de eigenaar</p><h1>Familie<em>beheer.</em></h1>
-<p>Voeg familieleden toe, bewerk profielen en koppel verwanten. Onder E-mailtoegang bepaal je wie de volledige stamboom mag bekijken.</p>
-<a class="under" href="/toegang/">Naar de inlogpagina voor familie</a></div>
-<div class="card" data-tone="green"><h2>Privé openen</h2>
-<p>Kies je Google-account als eigenaar. Na het opslaan zien familieleden de wijzigingen zodra ze opnieuw inloggen.</p>
+<div><p class="meta">FabianVroom.org · 6.0</p><h1>Beheer<em>.</em></h1>
+<p>Pas de openbare teksten aan of ga naar de familieadministratie. Op deze pagina staat geen besloten informatie.</p>
+<a class="under" href="#redactie">Naar de webredactie ↓</a></div>
+<div class="card" data-tone="green"><h2>Familiebeheer</h2>
+<p>Beheer profielen, familiebanden en e-mailtoegang met je Google-account als eigenaar. Na het opslaan zien familieleden de wijzigingen zodra ze opnieuw inloggen.</p>
 <a id="beheer-open" style="display:inline-block;background:#f6eddc;color:#163e33;border:1px solid currentColor;padding:15px 20px;border-radius:12px;font-weight:700;margin:16px 0;text-decoration:none" href="https://script.google.com/macros/s/AKfycby2zZLX0IVlK7z_WCtNL5ZnjDma9icOTVoPPDarHSFXniOBBuDpwSI9nLdTfTT9pBK2/exec" rel="noreferrer">Beheer openen →</a>
 <small style="display:block">Het beheer opent bij Google. Log op een gedeeld apparaat na afloop ook uit bij Google.</small></div>
+</section>
+<section class="redactie" id="redactie" aria-labelledby="webkop">
+<p class="meta">Openbare site</p><h2 id="webkop">Webredactie</h2>
+<p>Bekijk de openbare inhoud en maak een voorstel op dit apparaat. Je wijzigt de site pas via een goedgekeurde publicatie in GitHub. Vul hier geen familiegegevens of informatie van bewoners in.</p>
+<div id="werkblad" hidden>
+<label for="kies-pagina">Pagina</label><select id="kies-pagina">@@PAGINAS@@</select>
+<div id="redactievelden">@@VELDEN@@</div>
+<label for="kies-nummer">Nummer op de startpagina</label>
+<select id="kies-nummer">@@NUMMERS@@</select>
+<div class="proef"><strong>Voorbeeld voor zoekmachines</strong><h3 id="proeftitel"></h3><p id="proeftekst"></p></div>
+<div class="werkknoppen"><button type="button" id="bewaar">Download voorstel</button><button type="button" id="herstel">Herstel deze pagina</button></div>
+<p role="status" id="redactiestatus" aria-live="polite"></p>
+<p>Het bestand <strong>redactie.json</strong> bevat alle zeven pagina’s. Wijzigingen blijven in dit venster totdat je het sluit of herlaadt. Download het bestand om je voorstel te bewaren. Stuur het alleen via een privéroute voor beoordeling.</p>
+</div>
+<noscript>Schakel JavaScript in voor de lokale teksteditor. De beheerlinks hieronder blijven werken.</noscript>
+<details><summary>Hoe komt een voorstel online?</summary>
+<p>Controleer het gedownloade bestand eerst privé. Houd nieuwe politieke bijdragen apart tot Fabian ze vrijgeeft. Een tak in het openbare GitHub-project is voor iedereen zichtbaar.</p>
+<p>Vervang na goedkeuring <code>scripts/redactie.json</code> in een werkkopie, bouw de pagina’s opnieuw en test het resultaat. Alleen een beheerder met de juiste GitHub-rechten kan het voorstel samenvoegen met de publicatieversie.</p>
+<a href="https://github.com/BornInSuriname/fabianvroom-org/pulls" rel="noreferrer">Publicatievoorstellen bekijken</a></details>
+</section>
+<section class="redactie" aria-labelledby="bronkop"><h2 id="bronkop">Pagina’s en bronnen</h2><p>De bronbestanden zijn openbaar. Voor aanpassen en publiceren heb je de juiste GitHub-rechten nodig.</p>
+<ul class="bronlijst">@@BRONNEN@@</ul>
+<p><a href="/toegang/">Familie-inlog bekijken</a> · <a href="/mifamiribuku/">Openbare familieatlas</a> · <a href="https://github.com/BornInSuriname/fabianvroom-org/actions" rel="noreferrer">Publicatiecontroles</a></p>
 </section></main>

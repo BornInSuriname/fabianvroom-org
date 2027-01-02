@@ -1,20 +1,21 @@
 <!doctype html>
 <html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Maatschappij &amp; Politiek | Fabian Vroom</title><meta name="description" content="Als stadsdeelcommissielid namens BIJ1 zet ik me in voor Amsterdam Zuidoost.">
+<title>@@TITEL@@</title><meta name="description" content="@@OMSCHRIJVING@@">
 <link rel="canonical" href="https://fabianvroom.org/maatschappij/"><meta name="theme-color" content="#243A32">
-<meta property="og:type" content="website"><meta property="og:title" content="Maatschappij &amp; Politiek | Fabian Vroom"><meta property="og:description" content="Als stadsdeelcommissielid namens BIJ1 zet ik me in voor Amsterdam Zuidoost."><meta property="og:url" content="https://fabianvroom.org/maatschappij/">
+<meta property="og:type" content="website"><meta property="og:title" content="@@TITEL@@"><meta property="og:description" content="@@OMSCHRIJVING@@"><meta property="og:url" content="https://fabianvroom.org/maatschappij/">
 
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'self'">
 <meta property="og:locale" content="nl_NL"><meta property="og:site_name" content="Fabian Vroom">
 <meta property="og:image" content="https://fabianvroom.org/assets/paramaribo-amsterdam.jpg"><meta property="og:image:alt" content="Fabian Vroom · Paramaribo en Amsterdam aan het water"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 
 <meta name="referrer" content="strict-origin-when-cross-origin">
+@@SCHEMA@@
 <!-- page -->
 <main class="page" id="maatschappij">
 <section class="hero">
 <div class="copy"><p class="meta">Amsterdam · BIJ1</p>
 <h1>Mijn werk in <em>Zuidoost.</em></h1>
-<p>Als lid van de stadsdeelcommissie wil ik weten wat jij in je buurt merkt. Waar loop je tegenaan? Wat werkt juist goed en verdient een plek in meer buurten?</p>
+<p>@@INLEIDING@@</p>
 <div class="start"><a href="#buurtbericht">Deel je buurtsignaal</a><a href="#agenda">Vergaderagenda</a></div>
 </div><div class="art" aria-hidden="true"><div class="panel"></div></div>
 </section>
@@ -25,11 +26,23 @@
 <a href="#open-punten"><span aria-hidden="true">03</span> Open punten</a>
 <a href="#agenda"><span aria-hidden="true">04</span> Vergaderagenda</a>
 </div>
+<div id="dossiers" tabindex="-1">
+<fieldset id="zo-filter" hidden>
+<legend>Filter de berichten</legend>
+<div class="zo-keuze">
+<label>Onderwerp<select id="zo-onderwerp" data-keuze="onderwerp"><option value="">Alle onderwerpen</option></select></label>
+<label>Soort bericht<select id="zo-soort" data-keuze="soort"><option value="">Alle berichten</option></select></label>
+<label>Status op die datum<select id="zo-stand" data-keuze="stand"><option value="">Alle statussen</option></select></label>
+<button id="zo-herstel" type="button" disabled>Wis filters</button>
+</div>
+<p role="status" id="zo-aantal" aria-atomic="true"></p>
+</fieldset>
+</div>
 <section id="bijdragen" aria-labelledby="bijdragen-titel" tabindex="-1">
 <p class="eyebrow">01 · Stadsdeelcommissie Zuidoost</p>
 <h2 id="bijdragen-titel">Mijn bijdragen</h2>
-<article class="zo-dossier" id="thales">
-<div><p class="eyebrow">Mijn bijdrage</p><a class="under" href="https://zuidoost.notubiz.nl/vergadering/1485981"><time datetime="2026-11-24">24 november 2026</time></a><span>Besproken in de commissie</span></div>
+<article class="zo-dossier" id="thales" data-onderwerp="Thales" data-soort="Mijn bijdrage" data-stand="Besproken" tabindex="-1">
+<div><p class="eyebrow">Mijn bijdrage</p><a class="under" href="https://zuidoost.notubiz.nl/vergadering/1485981"><time datetime="2026-11-24">24 november 2026</time></a><span>Besproken in de commissie</span><p class="zo-controle">Verslag van AT5 nagekeken op <time datetime="2027-01-02">2 januari 2027</time>.</p></div>
 <div><h3>Wat betekent de komst van Thales voor de buurt?</h3>
 <p>In de stadsdeelcommissie vroeg ik aandacht voor de veiligheid van de omgeving als de vestiging van Thales volledig in gebruik is. Ik heb daarbij gezegd dat er geen bewijs is dat deze vestiging een doelwit is.</p>
 <div class="zo-links"><a class="action" href="#antwoord-thales">Lees het antwoord van het bestuur</a>
@@ -39,7 +52,7 @@
 <section class="zo-blok" id="antwoorden" aria-labelledby="antwoorden-titel" tabindex="-1">
 <p class="eyebrow">02 · Dagelijks bestuur</p>
 <h2 id="antwoorden-titel">Wat heeft het bestuur geantwoord?</h2>
-<article class="zo-dossier" id="antwoord-thales" tabindex="-1">
+<article class="zo-dossier" id="antwoord-thales" data-onderwerp="Thales" data-soort="Antwoord" data-stand="Beantwoord" tabindex="-1">
 <div><p class="eyebrow">Thales</p><time datetime="2026-11-24">24 november 2026</time><span>Mondeling antwoord</span></div>
 <div><h3>Wie ging er over de locatie?</h3>
 <p>Stadsdeelbestuurder Tyas Bijlholt zei dat de centrale stad over de vestiging en de locatie ging. Het stadsdeelbestuur deelde de zorgen niet.</p>
@@ -49,16 +62,17 @@
 </section>
 <section class="zo-blok" id="open-punten" aria-labelledby="open-titel" tabindex="-1">
 <p class="eyebrow">03 · Vervolg</p>
-<h2 id="open-titel">Wat staat nog open?</h2>
+<h2 id="open-titel">Wat stond toen nog open?</h2>
 <p>Bij ieder onderwerp lees je welke vragen op de genoemde datum nog openstonden.</p>
-<article class="zo-dossier" id="open-thales" tabindex="-1">
-<div><p class="eyebrow">Thales</p><time datetime="2026-11-24">24 november 2026</time></div>
+<article class="zo-dossier" id="open-thales" data-onderwerp="Thales" data-soort="Vervolgvraag" data-stand="Vraag nog open" tabindex="-1">
+<div><p class="eyebrow">Thales</p><time datetime="2026-11-24">24 november 2026</time><span>Vraag nog open op die datum</span></div>
 <div><h3>Komt er extra onderzoek naar de veiligheid?</h3>
 <p>Uit het verslag van de vergadering blijkt geen toezegging over een aanvullend onderzoek naar de veiligheid van de omgeving.</p>
-<a class="action" href="#thales">Terug naar mijn bijdrage over Thales</a></div>
+<div class="zo-links"><a class="action" href="#thales">Terug naar mijn bijdrage over Thales</a>
+<a class="action" href="https://zuidoost.notubiz.nl/vergadering/1485981">Vergadering van 24 november</a></div></div>
 </article>
-<article class="zo-dossier" id="h-buurt">
-<div><p class="eyebrow">Uit de commissie</p><time datetime="2026-11-19">19 november 2026</time><span>Tijdelijke maatregel</span></div>
+<article class="zo-dossier" id="h-buurt" data-onderwerp="H-buurt" data-soort="Bewonerssignaal" data-stand="Tijdelijke maatregel" tabindex="-1">
+<div><p class="eyebrow">Uit de commissie</p><time datetime="2026-11-19">19 november 2026</time><span>Tijdelijke maatregel</span><p class="zo-controle">Bericht in Zuidoost &amp; Meer nagekeken op <time datetime="2027-01-02">2 januari 2027</time>.</p></div>
 <div><h3>Veilig thuiskomen in de H-buurt</h3>
 <p>Bewoners meldden overlast en onveilige situaties in hun flat. Rochdale zette vanaf 1 oktober voor een halfjaar nachtbeveiliging in. De gemeente zette onder andere buurtwachten in.</p>
 <p><strong>Wat gebeurt er na dat halfjaar?</strong> De commissie wilde van bewoners horen wat zij van die maatregelen merkten. Het dagelijks bestuur werkte nog aan een aanpak voor de langere termijn. Hoe het na dat halfjaar verdergaat, was toen nog niet duidelijk.</p>
@@ -98,18 +112,25 @@
 <article class="card"><h3>Onderwijs en sport</h3><p>Ik wil dat kinderen in Zuidoost de kans krijgen om te leren en te sporten, ook als er thuis weinig geld is.</p></article>
 </div></section>
 <section class="zo-blok grid" id="buurtbericht">
-<div><p class="eyebrow">Contact met Fabian</p><h2>Deel je buurtsignaal</h2>
-<p>Beschrijf de plek en wat je hebt gezien. Laat namen, huisnummers en gevoelige gegevens van anderen weg.</p>
-<p>Je maakt hier een concept. Je kiest in je eigen mailapp of je het verstuurt. De website bewaart je tekst niet. Dit is geen officiële melding bij de gemeente.</p>
-<p>Mail je liever direct? <a href="mailto:f.vroom@amsterdam.nl">f.vroom@amsterdam.nl</a></p></div>
+<div><p class="eyebrow">Contact met Fabian</p><h2>Wat speelt er in jouw buurt?</h2>
+<p>Wat merk je in Zuidoost? Wat gaat goed en wat zou je graag anders zien? Je signaal helpt mij te bepalen wat ik in de stadsdeelcommissie aankaart.</p>
+<p id="zo-privacy"><strong>Houd het algemeen.</strong> Laat namen, huisnummers en gevoelige gegevens van jezelf en anderen weg. Stuur geen foto’s of persoonlijke dossiers mee.</p>
+<p>Je mail aan mij is geen officiële melding bij de gemeente. Wil je bijvoorbeeld een kapotte lantaarnpaal melden? <a href="https://www.amsterdam.nl/melden" rel="noreferrer">Doe een melding bij de gemeente Amsterdam</a>.</p>
+<details id="privacy-buurtbericht"><summary>Wat gebeurt er met je gegevens?</summary>
+<p>Deze website slaat je tekst niet op. Als je de mailapp opent, krijgt die je tekst en kan de app een concept bewaren. Met ‘Wis mijn tekst’ maak je alleen de velden op deze pagina leeg.</p>
+<p>Na verzending ontvang ik je bericht en je afzendergegevens in mijn gemeentelijke mailbox. Ik gebruik je bericht om je signaal te beoordelen en zo nodig te reageren. Ik bespreek signalen in de commissie zonder herkenbare persoonsgegevens.</p>
+<p>Wie naast mij toegang heeft tot deze mailbox en hoelang de berichten bewaard blijven, kan ik nog niet bevestigen.</p>
+<p>Heb je een vraag over je gegevens? Je kunt me mailen via het adres hieronder. In de <a href="https://www.amsterdam.nl/privacyverklaring-gemeente-amsterdam" rel="noreferrer">privacyverklaring van de gemeente Amsterdam</a> lees je hoe je bij de gemeente inzage of correctie kunt vragen en waar je een klacht kunt indienen.</p>
+</details>
+<p id="zo-mail">Je maakt hier een concept voor <a href="mailto:f.vroom@amsterdam.nl">f.vroom@amsterdam.nl</a>. Je kiest zelf in je mailapp of je het verstuurt. Dan is je e-mailadres zichtbaar.</p></div>
 <div id="zo-concept" hidden>
-<label for="zo-waar">Om welke buurt of plek gaat het?</label>
-<input id="zo-waar" type="text" maxlength="70" autocomplete="off" placeholder="Bijvoorbeeld bij station Ganzenhoef">
+<label for="zo-waar">Buurt of openbare plek (optioneel)</label>
+<input id="zo-waar" type="text" maxlength="70" autocomplete="off" aria-describedby="zo-privacy" placeholder="Bijvoorbeeld bij station Ganzenhoef">
 <label for="zo-wat">Wat merk je daar?</label>
-<textarea id="zo-wat" rows="4" maxlength="450" required placeholder="Beschrijf kort wat er speelt."></textarea>
+<textarea id="zo-wat" rows="4" maxlength="450" required autocomplete="off" aria-describedby="zo-privacy" placeholder="Beschrijf kort wat er speelt."></textarea>
 <label for="zo-idee">Wat zou helpen? (optioneel)</label>
-<textarea id="zo-idee" rows="2" maxlength="180"></textarea>
-<div class="start"><button type="button" id="zo-open">Open mijn mailapp</button><button type="button" id="zo-wis">Wis tekst</button></div>
+<textarea id="zo-idee" rows="2" maxlength="180" autocomplete="off"></textarea>
+<div class="start"><button type="button" id="zo-open" aria-describedby="zo-mail">Open mijn mailapp</button><button type="button" id="zo-wis">Wis mijn tekst</button></div>
 <p role="status" id="zo-status"></p></div>
 </section>
 <section class="references"><h2>Meer over de stadsdeelcommissie</h2>

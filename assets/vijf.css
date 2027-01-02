@@ -49,3 +49,36 @@ footer{gap:20px;flex-wrap:wrap}
 @media(max-width:900px){.welcome,.storytop,.gate{grid-template-columns:1fr;gap:25px}.vista{width:min(100%,520px);justify-self:center;padding:0 0 7% 5%}.vista .steden{aspect-ratio:1.8}.vista .studio{width:37%}.welcome h1{font-size:clamp(45px,11vw,90px)}.welcome h1 em,.gate h1 em,.storytop h1 em{display:inline}.welcome .tekst p{max-width:55ch}.today,.journal{grid-template-columns:1fr;gap:16px}.today a{border-top:1px solid var(--line);padding-top:18px}.journal aside{position:static;margin-bottom:25px}.storytop img{max-height:300px;object-fit:cover}.welcome .start{gap:12px 16px}.welcome .start a{font-size:14px}.welcome .start a:first-child{padding:12px 15px}.gate h1,.storytop h1{font-size:clamp(40px,10.5vw,70px)}}
 @media(max-width:450px){.welcome .start a:first-child:after{display:none}.welcome .start{gap:12px}.welcome .start a:first-child{padding:13px}.welcome .start a{font-size:13px}.welcome .tekst>p{margin:10px 0}.welcome p.intro5{font-size:21px}.welcome{padding:26px 0 34px}.welcome .start{margin-top:19px}.gate .card{padding:17px}footer{font-size:14px}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}.vista{animation:intro .52s ease-out}.today a{transition:transform .23s}.today a:hover{transform:translateY(-4px)}@keyframes intro{from{transform:translateY(12px)}to{transform:none}}}
+
+/* 6.0 – hetzelfde palet, ruimere bediening en een zichtbare toetsenbordfocus. */
+[hidden]{display:none!important}
+:focus-visible {outline:3px solid var(--hot);outline-offset:4px}
+:where(main,nav,footer) :is(a,button,summary,select,textarea,input){scroll-margin-block:22px}
+header .menu:focus-visible, .skip:focus-visible {outline-offset:2px}
+header nav a,footer a {display:inline-flex;align-items:center;min-height:44px}
+.welcome .start a:not(:first-child), .contactnav a,.life a{min-height:44px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:4px;border:0}
+.welcome .tekst .under{display:inline-block;min-height:36px;line-height:1.5;padding-block:6px;text-decoration:underline;text-underline-offset:4px;border:0}
+.welcome .tekst,.gate>div,.storytop>div,.today a,.journal>div {min-width:0}
+.welcome .start {flex-wrap:wrap}
+@media(max-width:1040px){
+  header nav:not([hidden]) a {display:block;min-height:44px}
+  header:has(nav:not([hidden]):not(.open)){height:auto}
+  header .contact {min-height:44px}
+}
+@media(max-width:420px) {
+  .right {gap:12px}
+  header{gap:7px}
+  header .contact{padding:7px 10px;gap:4px}
+  header .menu{gap:4px}
+  .welcome .start a{font-size:14px}
+  .welcome .start{gap:4px 12px}
+  footer{gap:4px 18px}
+}
+@media(max-width:345px){
+  .welcome .start{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .welcome .start a:first-child{grid-column:1 / -1;justify-content:center}
+  .welcome .start a:not(:first-child){justify-content:center}
+  .dark .brand{font-size:31px}
+  header .contact svg{display:none}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}body *{animation:none!important;transition:none!important}}

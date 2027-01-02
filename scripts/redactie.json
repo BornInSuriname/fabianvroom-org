@@ -1,0 +1,41 @@
+{
+  "versie": 6,
+  "startnummer": "mi-sabi-mi-warti",
+  "paginas": {
+    "home": {
+      "titel": "Fabian Vroom | Paramaribo, muziek en Amsterdam Zuidoost",
+      "omschrijving": "Ontdek mijn Surinaamse familiegeschiedenis, luister naar mijn muziek als FROMU en volg mijn werk in de stadsdeelcommissie van Amsterdam Zuidoost.",
+      "inleiding": "Ik rijd op de tram, schrijf muziek en zet me als stadsdeelcommissielid in voor mijn buurt. Hier deel ik wat me bezighoudt, van mijn Surinaamse wortels tot de verhalen die ik in Amsterdam tegenkom."
+    },
+    "over-mij": {
+      "titel": "Van Paramaribo naar Amsterdam Zuidoost | Fabian Vroom",
+      "omschrijving": "Van het NATIN en basketbal in Paramaribo tot de tram in Amsterdam. Mijn verhaal over familie, muziek en een eigen plek in Zuidoost.",
+      "inleiding": "Toen ik in september 2002 vanuit Suriname naar Nederland vertrok, wist ik al waar ik daarna naartoe wilde. Naar Dubai."
+    },
+    "stamboom": {
+      "titel": "Surinaamse stamboom en familiearchief | Mi Famiri Buku",
+      "omschrijving": "Verken mijn Surinaamse familielijnen in de interactieve waaier. Zoek op naam, bekijk historische bronnen en ontdek hoe je een correctie doorgeeft.",
+      "inleiding": "Hier zie je mijn overleden voorouders. Kies een familiezijde of tik op een naam."
+    },
+    "fromu": {
+      "titel": "FROMU | Muziek van Fabian Vroom op Spotify en YouTube",
+      "omschrijving": "Zoek een nummer van FROMU, luister via Spotify of YouTube en lees het verhaal achter Een Dosis Suriname. Hiphop, gospel, dancehall en meer.",
+      "inleiding": "Je spreekt het uit als FROH-MOE. Ik schrijf over geloof, gemis en de band met Suriname."
+    },
+    "maatschappij": {
+      "titel": "Stadsdeelcommissie Amsterdam Zuidoost | Fabian Vroom",
+      "omschrijving": "Volg mijn bijdragen namens BIJ1, antwoorden van het bestuur en open vragen in Amsterdam Zuidoost. Bekijk de vergaderagenda of deel wat er speelt.",
+      "inleiding": "Als lid van de stadsdeelcommissie wil ik weten wat jij in je buurt merkt. Waar loop je tegenaan? Wat werkt juist goed en verdient een plek in meer buurten?"
+    },
+    "verhalen": {
+      "titel": "Verhalen over Suriname, familie en Zuidoost | Fabian Vroom",
+      "omschrijving": "Lees over de mensen achter de namen, een eigen plek in Zuidoost en het lied dat ontstond uit het gemis van Suriname.",
+      "inleiding": "Over de mensen van wie ik afstam, het land dat ik mis en de buurt waar ik nu woon."
+    },
+    "contact": {
+      "titel": "Contact met Fabian Vroom | Muziek, familie en Zuidoost",
+      "omschrijving": "Neem contact op over FROMU, een familieverhaal, toegang tot de stamboom of een vraag over Amsterdam Zuidoost.",
+      "inleiding": "Voor muziek, familieverhalen en vragen over Zuidoost."
+    }
+  }
+}
