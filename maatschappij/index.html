@@ -107,18 +107,25 @@
 <article class="card"><h3>Onderwijs en sport</h3><p>Ik wil dat kinderen in Zuidoost de kans krijgen om te leren en te sporten, ook als er thuis weinig geld is.</p></article>
 </div></section>
 <section class="zo-blok grid" id="buurtbericht">
-<div><p class="eyebrow">Contact met Fabian</p><h2>Deel je buurtsignaal</h2>
-<p>Beschrijf de plek en wat je hebt gezien. Laat namen, huisnummers en gevoelige gegevens van anderen weg.</p>
-<p>Je maakt hier een concept. Je kiest in je eigen mailapp of je het verstuurt. De website bewaart je tekst niet. Dit is geen officiële melding bij de gemeente.</p>
-<p>Mail je liever direct? <a href="mailto:f.vroom@amsterdam.nl">f.vroom@amsterdam.nl</a></p></div>
+<div><p class="eyebrow">Contact met Fabian</p><h2>Wat speelt er in jouw buurt?</h2>
+<p>Wat merk je in Zuidoost? Wat gaat goed en wat zou je graag anders zien? Je signaal helpt mij te bepalen wat ik in de stadsdeelcommissie aankaart.</p>
+<p id="zo-privacy"><strong>Houd het algemeen.</strong> Laat namen, huisnummers en gevoelige gegevens van jezelf en anderen weg. Stuur geen foto’s of persoonlijke dossiers mee.</p>
+<p>Je mail aan mij is geen officiële melding bij de gemeente. Wil je bijvoorbeeld een kapotte lantaarnpaal melden? <a href="https://www.amsterdam.nl/melden" rel="noreferrer">Doe een melding bij de gemeente Amsterdam</a>.</p>
+<details id="privacy-buurtbericht"><summary>Wat gebeurt er met je gegevens?</summary>
+<p>Deze website slaat je tekst niet op. Als je de mailapp opent, krijgt die je tekst en kan de app een concept bewaren. Met ‘Wis mijn tekst’ maak je alleen de velden op deze pagina leeg.</p>
+<p>Na verzending ontvang ik je bericht en je afzendergegevens in mijn gemeentelijke mailbox. Ik gebruik je bericht om je signaal te beoordelen en zo nodig te reageren. Ik bespreek signalen in de commissie zonder herkenbare persoonsgegevens.</p>
+<p>Wie naast mij toegang heeft tot deze mailbox en hoelang de berichten bewaard blijven, kan ik nog niet bevestigen.</p>
+<p>Heb je een vraag over je gegevens? Je kunt me mailen via het adres hieronder. In de <a href="https://www.amsterdam.nl/privacyverklaring-gemeente-amsterdam" rel="noreferrer">privacyverklaring van de gemeente Amsterdam</a> lees je hoe je bij de gemeente inzage of correctie kunt vragen en waar je een klacht kunt indienen.</p>
+</details>
+<p id="zo-mail">Je maakt hier een concept voor <a href="mailto:f.vroom@amsterdam.nl">f.vroom@amsterdam.nl</a>. Je kiest zelf in je mailapp of je het verstuurt. Dan is je e-mailadres zichtbaar.</p></div>
 <div id="zo-concept" hidden>
-<label for="zo-waar">Om welke buurt of plek gaat het?</label>
-<input id="zo-waar" type="text" maxlength="70" autocomplete="off" placeholder="Bijvoorbeeld bij station Ganzenhoef">
+<label for="zo-waar">Buurt of openbare plek (optioneel)</label>
+<input id="zo-waar" type="text" maxlength="70" autocomplete="off" aria-describedby="zo-privacy" placeholder="Bijvoorbeeld bij station Ganzenhoef">
 <label for="zo-wat">Wat merk je daar?</label>
-<textarea id="zo-wat" rows="4" maxlength="450" required placeholder="Beschrijf kort wat er speelt."></textarea>
+<textarea id="zo-wat" rows="4" maxlength="450" required autocomplete="off" aria-describedby="zo-privacy" placeholder="Beschrijf kort wat er speelt."></textarea>
 <label for="zo-idee">Wat zou helpen? (optioneel)</label>
-<textarea id="zo-idee" rows="2" maxlength="180"></textarea>
-<div class="start"><button type="button" id="zo-open">Open mijn mailapp</button><button type="button" id="zo-wis">Wis tekst</button></div>
+<textarea id="zo-idee" rows="2" maxlength="180" autocomplete="off"></textarea>
+<div class="start"><button type="button" id="zo-open" aria-describedby="zo-mail">Open mijn mailapp</button><button type="button" id="zo-wis">Wis mijn tekst</button></div>
 <p role="status" id="zo-status"></p></div>
 </section>
 <section class="references"><h2>Meer over de stadsdeelcommissie</h2>
